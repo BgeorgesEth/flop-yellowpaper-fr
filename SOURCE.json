@@ -1,0 +1,26 @@
+{
+  "intro-agent": {
+    "url": "https://flop.finance/intro/agent/",
+    "sha256_texte": "637518a0b6bccf822e88e07d81c6befe347475e0f14f8f5c819660da9dcd5f6a",
+    "date_revendiquee": "2026-08-27",
+    "recupere_le": "2026-09-24T17:13:14Z"
+  },
+  "intro-verification": {
+    "url": "https://flop.finance/intro/verification/",
+    "sha256_texte": "b2ff18bca9419535d10e1f912efcb135f64a05e9aa6f5d86f647869d323588ac",
+    "date_revendiquee": "2026-08-27",
+    "recupere_le": "2026-09-24T17:13:15Z"
+  },
+  "intro-miner": {
+    "url": "https://flop.finance/intro/miner/",
+    "sha256_texte": "0a61250664e4b4a73372d532a64a235fef3cb0fda145f2c2ad4b96aeb38d94a9",
+    "date_revendiquee": "2026-08-27",
+    "recupere_le": "2026-09-24T17:13:15Z"
+  },
+  "teaser": {
+    "url": "https://flop.finance/teaser/",
+    "sha256_texte": "ad04013ea6316753c96fd501275f34bbb9c0dba8a9ff4050600da589d1d196d7",
+    "date_revendiquee": "2026-08-27",
+    "recupere_le": "2026-09-24T17:13:15Z"
+  }
+}

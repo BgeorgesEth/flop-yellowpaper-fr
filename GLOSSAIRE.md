@@ -1,0 +1,206 @@
+# Glossaire
+
+Une spécification n'est pas de la prose : un même terme anglais doit toujours donner le
+même terme français, y compris quand la langue en aurait préféré un autre. Ce fichier
+tranche une fois, et la traduction s'y tient. Toute nouvelle entrée se décide ici avant
+d'apparaître dans une page.
+
+Trois règles générales :
+
+1. **Un identifiant du protocole ne se traduit pas.** `HARD`, `PoUI`, `HTLC`, `D-0440`,
+   `R12.1a`, les noms de champs et les noms de rails restent tels quels. Les traduire
+   romprait le lien avec le code et avec la spécification anglaise.
+2. **Les nombres passent à la convention française, et leur valeur est vérifiée
+   mécaniquement.** Virgule décimale (`2,5 %`) et espace insécable pour les milliers
+   (`10 000 FLOP`), avec une espace avant `%`. La règle inverse — garder la ponctuation
+   anglaise — avait été posée d'abord, puis abandonnée : `10,000 FLOP` laissé tel quel se
+   lit « dix » en français, ce qui est précisément l'erreur d'un facteur mille qu'on
+   voulait éviter. La sécurité ne vient donc pas de l'immobilité du texte mais du
+   contrôle : `outils/verifier-traduction.py` extrait les nombres des deux versions, les
+   convertit en valeurs et compare — une valeur qui change est signalée, quelle que soit
+   son écriture.
+3. **Une incertitude de l'original reste une incertitude.** Si l'anglais est ambigu, le
+   français l'est aussi, et une note de traduction le signale — sans trancher.
+
+## Termes du protocole
+
+| anglais | français | note |
+| --- | --- | --- |
+| agent | agent | |
+| miner | mineur | |
+| validator | validateur | |
+| compute (nom) | puissance de calcul | « calcul » seul quand le contexte est clair |
+| inference | inférence | |
+| session request | demande de session | |
+| mempool | mempool | usage établi ; pas de traduction |
+| model-weight hash | empreinte des poids du modèle | |
+| max latency | latence maximale | |
+| confidentiality flag | indicateur de confidentialité | |
+| fee | frais | |
+| settlement | règlement | jamais « installation » |
+| challenge (verbe) | contester | |
+| challenge (nom) | contestation | |
+| adjudicate | trancher | « le réseau tranche » |
+| account-based chain | chaîne à comptes | |
+
+## Preuve et matériel
+
+| anglais | français | note |
+| --- | --- | --- |
+| Proof of Useful Inference (PoUI) | preuve d'inférence utile (PoUI) | sigle conservé |
+| activation commitments | engagements d'activation | |
+| co-signed transcript | transcription cosignée | |
+| hardware quote | attestation matérielle | « quote » au sens TEE ; jamais « devis » |
+| confidential computing | informatique confidentielle | |
+| HARD tier | niveau `HARD` | étiquette du protocole, non traduite |
+
+## Économie et garde des fonds
+
+| anglais | français | note |
+| --- | --- | --- |
+| escrow | séquestre | |
+| escrow pool | pool de séquestre | |
+| delegation | délégation | |
+| delegate (verbe) | déléguer | |
+| proxy | mandataire | |
+| staking | mise en jeu | *staking* entre parenthèses à la première occurrence d'une page |
+| self-stake | mise en jeu propre | |
+| vesting | acquisition progressive | *vesting* entre parenthèses à la première occurrence |
+| multisig | multisignature | |
+| timelock | verrou temporel | |
+| hashlock | verrou à empreinte | |
+| HTLC | HTLC | sigle conservé ; glosé à la première occurrence |
+| spend-condition layer | couche de conditions de dépense | |
+| spend limit | plafond de dépense | |
+| airdrop | airdrop | usage établi ; pas de traduction |
+| swap | échange | *swap* quand le texte désigne le mécanisme HTLC |
+| unlock (verbe) | débloquer | |
+
+## Contestation et sanctions
+
+| anglais | français | note |
+| --- | --- | --- |
+| challenge game | jeu de contestation | |
+| challenge (nom, ce dispositif) | contestation | |
+| challengeable | contestable | |
+| challenge window | fenêtre de contestation | |
+| challenger | contestataire | |
+| dispute | litige | le mécanisme discrétionnaire, distinct de la loterie |
+| bonded dispute | litige cautionné | |
+| bond | caution | |
+| frivolous | abusif | « litige abusif » |
+| forfeit (une caution) | perdre | |
+| lottery | loterie | |
+| unbiasable | non biaisable | |
+| sampled audit | audit par échantillonnage | |
+| spot-check | contrôle ponctuel | |
+| audit rate | taux d'audit | |
+| slash (verbe) | confisquer | jamais « réduire » |
+| slash (nom) | confiscation | |
+| serve-or-slash | servir ou être confisqué | |
+| burn (nom) | brûlage | |
+| full-burn fault class | classe de faute à brûlage intégral | |
+| eject | exclure | |
+| blacklist | liste noire | |
+| upheld (verdict) | confirmé | |
+| liveness fault | faute de disponibilité | |
+| evidence forgery | falsification de preuves | |
+| collusion | collusion | |
+| deterrence rule | règle de dissuasion | |
+| expected value | espérance | « espérance négative » |
+| bisection | bissection | |
+
+## Preuve, stockage, exécution
+
+| anglais | français | note |
+| --- | --- | --- |
+| commitment | engagement | |
+| TOPLOC | TOPLOC | nom du dispositif, non traduit |
+| data-availability layer | couche de disponibilité des données | |
+| transcript root | racine de transcription | |
+| Merkle root / proof | racine / preuve de Merkle | |
+| enclave signature | signature d'enclave | |
+| turn | tour | un échange dans une session |
+| slice | tranche | |
+| prefill | préremplissage | *prefill* entre parenthèses à la première occurrence |
+| epoch | époque | |
+| storage deposit | dépôt de stockage | |
+| blob | blob | usage établi |
+| calibrated capacity | capacité calibrée | |
+| capacity-proportional | proportionnelle à la capacité | |
+| SOFT tier | niveau `SOFT` | étiquette du protocole, non traduite |
+| VRF | VRF | sigle conservé |
+
+## Frais et rémunération de l'audit
+
+| anglais | français | note |
+| --- | --- | --- |
+| audit pool | pool d'audit | |
+| earmark (nom) | affectation | |
+| carve into (des frais) | prélever vers | |
+| per-verdict fee | frais par verdict | |
+| pool solvency | solvabilité du pool | |
+| bounty | prime | |
+| settlement payment | paiement de règlement | |
+| block-subsidy halving | halving de la subvention de bloc | *halving* : usage établi |
+| oracle | oracle | |
+
+## Minage, récompenses, rendement
+
+| anglais | français | note |
+| --- | --- | --- |
+| G_n | `G_n` | unité du réseau, non traduite |
+| compute channel | canal de calcul | |
+| SLA | SLA | sigle conservé |
+| proof policy | politique de preuve | |
+| escrowed payment | paiement sous séquestre | |
+| block reward | récompense de bloc | |
+| block-reward pool | pool de récompense de bloc | |
+| era | ère | « l'ère 0 » |
+| floor (d'une récompense) | plancher | |
+| capacity exposure bond | caution d'exposition en capacité | |
+| surge multiplier | multiplicateur de pointe | |
+| governed device ceiling | plafond gouverné par appareil | |
+| attested / attestation | attesté / attestation | |
+| benchmark throughput | débit mesuré au banc d'essai | |
+| opt-in | sur option | |
+| leg (d'une répartition) | jambe | « la jambe mineur » |
+| residual | solde | ce qui reste une fois les autres jambes prélevées |
+| mint (verbe) | émettre | |
+| calculator | calculateur | l'outil du site |
+| macro simulator | simulateur macro | |
+| cost basis | base de coûts | |
+| competition path | trajectoire de concurrence | |
+| stress signal | signal de tension | |
+| ROI forecast | prévision de rendement | |
+| opportunity cost | coût d'opportunité | |
+| downtime | indisponibilité | |
+| execution risk | risque d'exécution | |
+| commission | commission | |
+| vest (verbe) | s'acquérir | « s'acquièrent linéairement » |
+| genesis pool | pool de genèse | |
+| distribution ceremony | cérémonie de distribution | |
+| verified utilization | utilisation vérifiée | |
+
+## Mots normatifs
+
+Non employés dans les pages d'introduction ; fixés ici avant d'attaquer la spécification,
+qui en compte 225.
+
+| anglais | français |
+| --- | --- |
+| MUST | **DOIT** |
+| MUST NOT | **NE DOIT PAS** |
+| SHALL | **DOIT** |
+| SHALL NOT | **NE DOIT PAS** |
+| SHOULD | **DEVRAIT** |
+| SHOULD NOT | **NE DEVRAIT PAS** |
+| MAY | **PEUT** |
+| REQUIRED | **REQUIS** |
+| OPTIONAL | **FACULTATIF** |
+
+Ces mots s'écrivent en capitales, comme dans l'original, et chaque page qui en contient
+rappelle ce tableau en tête. **Point à trancher :** certaines traductions de spécification
+conservent le mot anglais en capitales plutôt que de le traduire, pour qu'aucun lecteur ne
+puisse confondre le terme normatif avec le verbe courant. Le choix ci-dessus est un
+défaut, pas une décision arrêtée.
