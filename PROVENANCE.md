@@ -14,10 +14,10 @@ Ce que cela ne dit pas : l'inférence achetée fournit un brouillon, pas la trad
 
 ## Où en est la traduction
 
-- **9 morceaux relus sur 192 — 2 316 mots de l'original sur 55 486, soit 4,2 %.**
-- Achats ayant produit un premier jet : **8**, auprès de 4 mineurs différents, pour **6,497093 FLOP de test** au total.
+- **11 morceaux relus sur 192 — 2 568 mots de l'original sur 55 486, soit 4,6 %.**
+- Achats ayant produit un premier jet : **9**, auprès de 4 mineurs différents, pour **6,648588 FLOP de test** au total.
 - Achats payés n'ayant produit aucun texte (mineur resté muet) : **2**. Leur coût n'est pas consigné dans les fiches ; il n'est donc pas compris dans le total ci-dessus.
-- Morceaux traduits à la main, **sans aucun achat** : **1** (52 mots de l'original).
+- Morceaux traduits à la main, **sans aucun achat** : **3** (304 mots de l'original).
 
 ## Morceau par morceau
 
@@ -33,6 +33,7 @@ Les heures sont en heure de Paris. « Reçu le » est le moment où l'agent a fi
 | 008 | 10 décembre 2026, 9 h 05 | [`5HN36mDHya…36xnos`](https://testnet.flopscan.io/mining/5HN36mDHyawjSAqx33d5E8YbmVYpsiENNVzCaEUhHQ36xnos) | [`0x198144ac…66f7ef`](https://testnet.flopscan.io/channels/0x198144ac62e7edf82e17a93d613968815d410ad3f37c2c29f89653d1af66f7ef) | 0,800000 | 0,812136 | 230 | rien — rendu en anglais | relu |
 | 010 | 10 décembre 2026, 10 h 45 | [`5HN36mDHya…36xnos`](https://testnet.flopscan.io/mining/5HN36mDHyawjSAqx33d5E8YbmVYpsiENNVzCaEUhHQ36xnos) | [`0x0e90b58d…27e911`](https://testnet.flopscan.io/channels/0x0e90b58d80f182b5a214177978d51eb7080468b95b8e8926a40c359fc927e911) | 0,800000 | 0,812136 | 345 | 72 % | relu |
 | 011 | 10 décembre 2026, 10 h 57 | [`5HN36mDHya…36xnos`](https://testnet.flopscan.io/mining/5HN36mDHyawjSAqx33d5E8YbmVYpsiENNVzCaEUhHQ36xnos) | [`0xb6431b01…ed890f`](https://testnet.flopscan.io/channels/0xb6431b01df0f5d8fdb33e3662c8fa3c155a155aaeef93fa1ae335807b8ed890f) | 0,800000 | 0,812136 | 220 | rien — rendu en anglais | relu |
+| 013 | 10 décembre 2026, 11 h 07 | [`5HN36mDHya…36xnos`](https://testnet.flopscan.io/mining/5HN36mDHyawjSAqx33d5E8YbmVYpsiENNVzCaEUhHQ36xnos) | [`0xfaa996e9…529ca7`](https://testnet.flopscan.io/channels/0xfaa996e99552e7d331f33906826b46cdb296c5590ddf15a81f42aefc5e529ca7) | 0,131495 | 0,151495 | 377 | — | à traduire |
 
 ### Remarques
 
@@ -47,6 +48,8 @@ Ces morceaux n'ont fait l'objet d'aucun achat d'inférence : ils sont trop court
 | morceau | mots (EN) | provenance | état |
 | --- | ---: | --- | --- |
 | 009 | 52 | traduit à la main, sans achat (morceau trop court pour justifier un achat) | relu |
+| 012 | 126 | traduit à la main, sans achat (morceau trop court pour justifier un achat) | relu |
+| 014 | 126 | traduit à la main, sans achat (morceau trop court pour justifier un achat) | relu |
 
 ## Achats sans texte, tâches en attente
 
@@ -55,7 +58,6 @@ Un achat peut être payé sans rien rapporter : le mineur accepte la session pui
 | tâche | morceau | situation | achats payés sans texte |
 | --- | --- | --- | ---: |
 | `yp-008` | 008 | abandonnée après 2 achats payants ratés | 2 |
-| `yp-013` | 013 | en attente d'achat | 0 |
 | `yp-015` | 015 | en attente d'achat | 0 |
 | `yp-016` | 016 | en attente d'achat | 0 |
 | `yp-017` | 017 | en attente d'achat | 0 |
@@ -81,6 +83,7 @@ Les adresses de mineur et les identifiants de canal sont publics : chacun peut l
 | 008 | `5HN36mDHyawjSAqx33d5E8YbmVYpsiENNVzCaEUhHQ36xnos` | `0x198144ac62e7edf82e17a93d613968815d410ad3f37c2c29f89653d1af66f7ef` |
 | 010 | `5HN36mDHyawjSAqx33d5E8YbmVYpsiENNVzCaEUhHQ36xnos` | `0x0e90b58d80f182b5a214177978d51eb7080468b95b8e8926a40c359fc927e911` |
 | 011 | `5HN36mDHyawjSAqx33d5E8YbmVYpsiENNVzCaEUhHQ36xnos` | `0xb6431b01df0f5d8fdb33e3662c8fa3c155a155aaeef93fa1ae335807b8ed890f` |
+| 013 | `5HN36mDHyawjSAqx33d5E8YbmVYpsiENNVzCaEUhHQ36xnos` | `0xfaa996e99552e7d331f33906826b46cdb296c5590ddf15a81f42aefc5e529ca7` |
 
 ## Ce que ce tableau prouve, et ce qu'il ne prouve pas
 

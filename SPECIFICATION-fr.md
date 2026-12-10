@@ -1,6 +1,6 @@
 # Spécification du protocole FLOP — traduction française en cours
 
-> **Traduction non officielle**, ni relue ni approuvée par FLOP Labs. En cas de divergence, **l'original anglais fait foi**. **Traduction inachevée : 9 morceaux relus sur 192 — 2 316 mots de l'original sur 55 486, soit 4,2 %.** Seuls les morceaux relus figurent ici, dans l'ordre de l'original ; les passages manquants sont signalés. Pour la plupart des morceaux, le premier jet est acheté à un mineur du testnet FLOP, puis contrôlé, relu et corrigé ; les plus courts sont traduits directement. Le détail, morceau par morceau, est dans `PROVENANCE.md`. Les mentions légales sont en fin de document.
+> **Traduction non officielle**, ni relue ni approuvée par FLOP Labs. En cas de divergence, **l'original anglais fait foi**. **Traduction inachevée : 11 morceaux relus sur 192 — 2 568 mots de l'original sur 55 486, soit 4,6 %.** Seuls les morceaux relus figurent ici, dans l'ordre de l'original ; les passages manquants sont signalés. Pour la plupart des morceaux, le premier jet est acheté à un mineur du testnet FLOP, puis contrôlé, relu et corrigé ; les plus courts sont traduits directement. Le détail, morceau par morceau, est dans `PROVENANCE.md`. Les mentions légales sont en fin de document.
 
 <small>Morceaux 001 et 002 : pas encore publiés (à traduire ou en cours de relecture).</small>
 
@@ -228,7 +228,44 @@ futur avant de l'épingler ; une épingle d'usage empêche l'élagage mais **NE 
 horloge plus longue qu'elle protège : les litiges tiennent dans la rétention, la mise en jeu survit aux litiges, les points de contrôle
 survivent aux sorties, l'entrée en vigueur survit à la sortie de mise en jeu. Toute modification de l'une de ces valeurs DOIT revérifier la colonne des couplages.
 
-<small>Morceaux 012 à 192 : pas encore publiés (à traduire ou en cours de relecture).</small>
+<small>Morceau 012 — traduit à la main, sans achat.</small>
+
+#### 1.3 Sigles et termes techniques
+
+Chaque sigle et chaque terme technique peu évident employé dans cette spécification, développé une fois. Les identifiants
+internes au protocole (`open_channel`, `report_data`, …) sont définis là où ils sont employés et dans les annexes F–G ;
+les rôles et les symboles sont au §1.1.
+
+**Consensus et exécution**
+
+| Terme | Développement / signification |
+| --- | --- |
+| BABE | Blind Assignment for Blockchain Extension — le moteur de production de blocs par créneaux de Substrate |
+| Siège disponible (*live seat*) | un siège de l'ensemble actif qui satisfait le prédicat de disponibilité de session de R15.4d, lu dans l'état finalisé ; seuls les sièges disponibles sont tirés pour le comité de finalité |
+| AlephBFT | le protocole de finalité BFT asynchrone, à diffusion atomique, qu'adopte FLOP (Aleph, AFT 2019) |
+| BFT | Byzantine Fault Tolerant/Tolerance (tolérant / tolérance aux fautes byzantines) — la sûreté d'AlephBFT suppose strictement **PoI et vérification**
+
+<small>Morceau 013 : pas encore publié (à traduire ou en cours de relecture).</small>
+
+<small>Morceau 014 — traduit à la main, sans achat.</small>
+
+| Terme | Développement / signification |
+| --- | --- |
+| SLA | Service-Level Agreement (accord de niveau de service) — politique de latence des sessions (§12), et prédicats par fenêtre des sièges de validateur de R15.5c |
+
+**Disponibilité des données et stockage**
+
+| Terme | Développement / signification |
+| --- | --- |
+| DA | Data Availability (disponibilité des données) — la couche de stockage souveraine, hébergée par les validateurs (§5.3) |
+| RS / Reed–Solomon | le code d'effacement de rendement ½ (R=6 fragments, k=3 quelconques suffisent à reconstruire) |
+| Merkle | arbre / racine de hachage de Merkle (accumulateur de transcription, dm-verity, agrégation) |
+| SHA256 / blake2_256 / keccak256 | les fonctions de hachage à 32 octets employées pour la liaison / l'identité / l'agrégation |
+| Tâche fantôme (*Ghost Task*) | tâche canari chiffrée, à graine fixe et à réponse connue (disponibilité + exactitude + plancher de demande, §8.1) |
+
+**Économie, gouvernance et cryptographie**
+
+<small>Morceaux 015 à 192 : pas encore publiés (à traduire ou en cours de relecture).</small>
 
 ---
 
