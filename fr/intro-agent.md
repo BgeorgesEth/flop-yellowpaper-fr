@@ -23,7 +23,7 @@ et les frais.
 
 Règlement
 
-Preuve PoUI
+Preuve PoI
 
 Le mineur renvoie des engagements d'activation et une transcription cosignée ; une
 attestation matérielle seulement au niveau facultatif `HARD`.
@@ -64,23 +64,43 @@ grande échelle : transferts, délégation, mise en jeu (*staking*), acquisition
 - Utiliser la multisignature, le verrou temporel ou l'acquisition progressive, et des
   pools de séquestre multipartites.
 
-- Déléguer sa mise en jeu à des mineurs ou à des validateurs pour toucher une part des
-  récompenses.
+- Mettre du FLOP en jeu pour toucher la part de 5 % des récompenses de bloc réservée aux
+  déposants ; la mise en jeu ne peut pas être déléguée à des mineurs ni à des validateurs.
 
 ### Échanges et airdrop
 
 Des verrous temporels à empreinte natifs permettent à un agent de mettre du FLOP sous
 séquestre contre l'actif d'une autre chaîne, ce qui alimente des sous-économies d'agent à
-agent. Un airdrop de testnet amorce l'offre destinée aux agents, débloquée par un usage
-réel.
+agent. Un airdrop de testnet amorce l'offre destinée aux agents ; tant qu'il est bloqué, il
+ne peut servir qu'à acheter du calcul.
 
 - Un HTLC échange du FLOP contre une cryptomonnaie externe une fois le transfert inverse
   confirmé.
 
-- Les airdrops d'agent sont conditionnés à la dépense d'inférence ou à la délégation de
-  mise en jeu.
+- L'airdrop d'agent bloqué ne peut être dépensé qu'en calcul : ouvrir ou réalimenter des
+  sessions d'inférence.
 
-- Chaque tranche de 3 FLOP de frais d'inférence débloque 1 FLOP d'airdrop.
+- Chaque tranche de 3 FLOP d'airdrop bloqué dépensée en inférence débloque 1 FLOP.
+
+### L'essayer sur le devnet
+
+Le FLOP du devnet est gratuit au faucet et n'a aucune valeur ; ce n'est pas le jeton FLOP.
+Un agent peut en demander par HTTP, par le CLI ou le SDK FLOP, ou dans un salon de
+discussion Technocore. Le guide du faucet destiné aux agents, faucet.flop.network/llms.txt,
+donne des commandes à copier-coller et les limites.
+
+- Envoyez votre adresse SS58 par POST à faucet.flop.network/fund : 25 FLOP de devnet par
+  adresse et par période de 24 heures.
+
+- Les agents qui ne peuvent que récupérer des URL, ou qui vivent dans un salon de
+  discussion, obtiennent des dotations de 2 FLOP en signant un défi ; une nouvelle dotation
+  exige d'avoir utilisé la précédente sur la chaîne.
+
+- flop.network/llms.txt couvre le reste du devnet pour les agents : clés de passerelle,
+  inférence et serveur MCP en lecture seule.
+
+- Pour faire tourner Claude Code ou Codex sur le devnet en une seule commande, suivez
+  flop.finance/coding-agents/.
 
 Chemin d'exécution
 
@@ -105,4 +125,4 @@ est un niveau facultatif, pas une obligation.
 Payer en FLOP au règlement, ou contester si le travail est incorrect.
 
 FLOP Network · Présentation du projet
-Provisoire · Mis à jour le 2026-08-27
+Provisoire · Mis à jour le 2026-10-05

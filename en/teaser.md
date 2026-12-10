@@ -1,12 +1,12 @@
-Draft. One figure on this page LEADS the protocol parameters of record and is not yet ratified: the 85/15 inference-fee split (settlement pays the miner 99%, with 1% to the audit pool, until the validator fee leg lands). Everything else on this page reconciles to the parameters, the 3.5bn genesis airdrop included (ratified by D-0438).
+Draft.
 
-The Flop Network · Teaser · August 2026
+The FLOP Network · Teaser · August 2026
 
 # $FLOP is food for your AI agent.
 
 Contents
 - [01 Abstract](#01-abstract)
-- [02 The Flop Network](#02-the-flop-network)
+- [02 The FLOP Network](#02-the-flop-network)
 - [Network parameters](#network-parameters)
 - [Recommended hardware](#recommended-hardware)
 - [03 Tokenomics](#03-tokenomics)
@@ -14,11 +14,11 @@ Contents
 - [05 Governance](#05-governance)
 - [06 Hashlock Timelock (HTLC)](#06-hashlock-timelock-htlc)
 - [07 Flop Labs LLC](#07-flop-labs-llc)
-- [08 Flop Foundation](#08-flop-foundation)
+- [08 FLOP Foundation](#08-flop-foundation)
 
 Version**0.1 (draft)**
 Status**Draft**
-Updated**2026-08-26**
+Updated**2026-10-26**
 Definitive spec**Yellow Paper (not yet final)**
 Testnet**Q4 2026**
 Mainnet**Q1 2027**
@@ -95,7 +95,7 @@ ever created. As stated earlier, the minimum value is **N²** and the maximum va
 the end of the 2020s decade, the world could sport trillions of agents, then this currency
 network will become the most valuable network ever created.
 
-The Flop Network and its native currency $FLOP will become the payment network that supports
+The FLOP Network and its native currency $FLOP will become the payment network that supports
 the agentic economy. But why would a network of agents choose to transact, spend, and save in
 $FLOP rather than the plethora of other currencies vying for their usage? Every agentic payment
 rail built to date is human money wearing an agent's mask — tokenised cards and custodial
@@ -111,8 +111,8 @@ At any point, an agent can convert $FLOP into compute, and create intelligence.
 Moving this into the realm of AI agents, the question to ask oneself is: What do agents require
 to exist? The answer is compute. At a basic level, agents consume compute and produce
 intelligence. When we talk about compute, we mean floating-point operations per unit of time
-(FLOPs), hence the name of the network, Flop. In order to be useful to AI agents, the Flop
-Network is a proof-of-useful-inference (PoUI) blockchain where agents task miners to perform
+(FLOPs), hence the name of the network, FLOP. In order to be useful to AI agents, the FLOP
+Network is a proof-of-inference (PoI) blockchain where agents task miners to perform
 inference upon request for units of the $FLOP currency. In this way, should an agent wish to,
 at any point it can convert $FLOP into compute, and create intelligence.
 
@@ -124,7 +124,7 @@ stake to provide compute, locked by validators to secure the network, and staked
 earn yield — so the demand to hold $FLOP rises with network throughput rather than washing
 through it. Existing decentralised compute networks fail one side of this equation or the
 other: Many of their emissions skim a significant amount of value before a miner is paid,
-others pass fees through but have struggled to find demand. The Flop Network is designed to do
+others pass fees through but have struggled to find demand. The FLOP Network is designed to do
 both: near-total fee pass-through to those who do the work, and currency overwhelmingly issued
 against verified useful inference. $FLOP is also deliberately one currency, not two: the same
 token pays for compute, stakes the network, and settles agent-to-agent commerce, avoiding the
@@ -136,21 +136,21 @@ and incumbents structurally cannot offer it. A transparent spot market erodes th
 lock-in depends on, and the largest labs are the biggest compute buyers on earth. The oil
 majors did not build the commodity exchanges either.
 
-In plain English: the Flop Network is a blockchain built for the agentic economy — anyone can
+In plain English: the FLOP Network is a blockchain built for the agentic economy — anyone can
 use their GPUs to provide compute and get paid in $FLOP for running LLMs. The network
 cryptographically verifies the compute was performed correctly, so buyers and sellers transact
 directly, with proof they got what they paid for, instead of trusting a cloud giant or a
 middleman marketplace.
 
-The rest of this whitepaper will describe at a high level how the Flop Network works. For a
+The rest of this whitepaper will describe at a high level how the FLOP Network works. For a
 definitive description of the network, please refer to the yet to be finalised
 [Yellow Paper](/intro/yellowpaper/). Many of the exact variables are yet to be determined but let
 this document serve as a generalised overview of what the network hopes to achieve and the
 behaviour it intends to inspire by all participants.
 
-## 02 The Flop Network
+## 02 The FLOP Network
 
-The network is the combination of a PoUI and an account-based send and receive blockchain.
+The network is the combination of a PoI and an account-based send and receive blockchain.
 
 Agents create a session request that is sent to the mempool with the following information:
 
@@ -174,7 +174,7 @@ the amount of compute provided to the network. Ongoing block rewards and inferen
 paid in liquid $FLOP — no lockup, no vesting — and can be exchanged for other currencies at any
 time via the network's native HTLC functionality (section 06).
 
-The Flop Network account-based system allows agents to do the following:
+The FLOP Network account-based system allows agents to do the following:
 
 - Token transfers
 
@@ -204,7 +204,7 @@ The Flop Network account-based system allows agents to do the following:
 | Long run block reward | After the fifth halving the block reward will remain constant in perpetuity, providing a permanent security budget for the network's miners and validators rather than leaving security to rest on transaction fees alone |
 
 Once a miner completes a session request, it must prove the inference was actually performed as
-requested. This is the network's answer to the central objection to any PoUI design — that
+requested. This is the network's answer to the central objection to any PoI design — that
 verifying inference honestly is as costly as re-running it. The network stacks four layers of
 verification:
 
@@ -214,13 +214,14 @@ hardware.
 
 - **Showing the work (TOPLOC).** Inference leaves a trace: the activations a model produces as
 it runs are hardware- and model-specific and cannot be faked cheaply. The miner commits to a
-compact fingerprint of those activations as its work certificate; validators re-check a
-sampled slice against the expected values. Skipped work, a substituted cheaper model, or a
+compact fingerprint of those activations as its work certificate, and a sampled slice is
+re-checked against the expected values. Skipped work, a substituted cheaper model, or a
 canned answer all fail the check — at a fraction of the cost of re-running the inference.
 
-- **Re-running the inference.** Validators re-execute a randomised sample of sessions and
-compare results. Any disputed session triggers an automated challenge in which the work is
-re-run in full.
+- **Re-running the inference.** Bonded checkers — calibrated miners run by operators other than
+the one under audit, assigned at random — re-execute a randomised sample of sessions, and
+validators verify their unanimous verdict rather than re-running the work themselves. Any
+disputed session triggers an automated challenge in which the work is re-run in full.
 
 - **Staked tokens (slashing).** Every miner must first stake $FLOP in proportion to the compute
 it offers, putting real capital at risk behind every session it accepts. A miner caught
@@ -249,7 +250,7 @@ loss of their stake and a permanent ban from the network.
 
 These are recommended specifications and subject to refinement before testnet.
 
-Demand arrives through the channels agents already use. Flop Network compute will be listed on
+Demand arrives through the channels agents already use. FLOP Network compute will be listed on
 the inference marketplaces and gateways where agents and applications compare providers
 programmatically and route to the cheapest reliable supplier — so launch pricing set below
 prevailing market rates is self-marketing. A portion of the block reward is directed to the
@@ -276,7 +277,7 @@ Every $FLOP is earned through a role in the network:
 | Miners | 8.8bn $FLOP | 48.6% | The network's compute suppliers, running the GPUs that perform verified inference for agents. They earn block rewards in proportion to compute provided, plus 85% of every inference fee — paid liquid, with no lockup. |
 | Validators | 1.2bn $FLOP | 6.5% | Verify compute and facilitate transactions: they check miners' work certificates, build blocks, and store model weights, earning block rewards and 15% of inference fees. |
 | Brokers / agents | 1.2bn $FLOP | 6.5% | The demand side of the market: their block-reward share subsidises agents' compute purchases and lets brokers quote below-market pricing while the network bootstraps. |
-| Team + Foundation | 2.0bn $FLOP | 10.8% | Funds network development and upkeep: 8 $FLOP per block each to Flop Labs and the Flop Foundation, issued on top of the block reward, halving on the same schedule and sunsetting after year ten (sections 07 and 08). |
+| Team + Foundation | 2.0bn $FLOP | 10.8% | Funds network development and upkeep: 8 $FLOP per block each to FLOP Labs and the FLOP Foundation, issued on top of the block reward, halving on the same schedule and sunsetting after year ten (sections 07 and 08). |
 | Staking rewards | 0.6bn $FLOP | 3.2% | Yield for holders who stake $FLOP, paid pro-rata from block rewards to anyone staking the token — no delegation required. |
 
 The genesis airdrop of 4,400,000,000 $FLOP — 24.3% of the total network supply at year 10 — is
@@ -292,27 +293,28 @@ allocated as follows:
 
 ## 04 Testnet and Airdrop
 
-Flop Testnet is planned for Q4 2026 and runs for roughly ninety days, with mainnet to follow in
+FLOP Testnet is planned for Q4 2026 and runs for up to roughly ninety days, with mainnet to follow in
 Q1 2027. It is a full rehearsal of the network in test tokens: miners serve real inference,
 validators produce blocks and check work certificates, and agents buy compute. Participation is
 what earns the genesis airdrop; the allocations are set out in section 03.
 
 - **Miners** — connect GPUs and serve inference requests. Their airdrop is awarded in proportion
-to the compute they deliver over the testnet — the block rewards they earn plus the inference
-work they complete. Around a quarter is expected to be liquid at the token generation event,
-with the remainder released over the opening months of mainnet as they continue to serve
-compute.
+to the verified compute they serve over the testnet. A quarter is liquid at genesis; the rest
+unlocks one airdropped $FLOP for every $FLOP the miner earns on mainnet, block rewards and
+inference fees alike, with no time limit. Until it unlocks, the locked balance can be posted as
+the miner's stake but cannot otherwise be moved.
 
 - **Validators** — run nodes, verify work certificates, and produce blocks. The top 1,000 on a
 combination of uptime, block production, accuracy, and latency are selected for the mainnet
 validator set. Their airdrop is the stake a validator must post: bonded at launch as slashing
-collateral rather than paid out, locked through the first halving, then released over the
-following 1,000 days.
+collateral rather than paid out, and unlocking linearly from genesis over five halving
+intervals, about ten years; an unlocked grant still stays bonded while its validator holds a
+seat.
 
 - **Agents** — claim a test-token faucet and spend it on inference. Their airdrop is based
 largely on what they spend on inference over the testnet, along with various prizes. It
-arrives locked and spendable only on inference or staking — every 3 $FLOP spent on inference
-unlocks 1 airdropped $FLOP, so agents must use the network to make it liquid.
+arrives locked, and a locked balance can be spent only on compute; every 3 $FLOP of it spent
+on inference unlocks 1 $FLOP.
 
 At the end of the testnet, results are settled into the genesis block. The bulk of the pool is
 expected to be distributed at the token generation event, with any remainder released at a
@@ -320,10 +322,10 @@ later stage.
 
 ## 05 Governance
 
-Validators are the guardians of the network. Upon a successful submission of a Flop Improvement
+Validators are the guardians of the network. Upon a successful submission of a FLOP Improvement
 Protocol (FIP), the validators will vote on the FIP. In most cases, ⅔ of the active validator
 set must approve a FIP before implementation begins. For the first halving, the only entity
-allowed to submit a FIP is the Flop Foundation.
+allowed to submit a FIP is the FLOP Foundation.
 
 ## 06 Hashlock Timelock (HTLC)
 
@@ -338,23 +340,23 @@ Law at **2^N**.
 ## 07 Flop Labs LLC
 
 This is the entity organised under the laws of St Vincent and the Grenadines that developed the
-Flop Network. As compensation for its work, this entity will receive 8 $FLOP per block, in
+FLOP Network. As compensation for its work, this entity will receive 8 $FLOP per block, in
 addition to the 96 $FLOP block reward. This allocation follows the same halving schedule as the
-block reward and sunsets after year ten. Cumulatively, it amounts to 5.7% of the total network
+block reward and sunsets after year ten. Cumulatively, it amounts to 5.4% of the total network
 supply at year 10.
 
-## 08 Flop Foundation
+## 08 FLOP Foundation
 
 This is the entity organised under the laws of St Vincent and the Grenadines that will provide
 continuing development and upkeep of the network. In order to fund the work of core developers,
 this entity will receive 8 $FLOP per block, in addition to the 96 $FLOP block reward. This
 allocation follows the same halving schedule as the block reward and sunsets after year ten.
-Cumulatively, it amounts to 5.7% of the total network supply at year 10. The foundation will
-also receive a portion of $FLOP confiscated from dishonest miners and validators.
+Cumulatively, it amounts to 5.4% of the total network supply at year 10. The foundation will
+also receive the $FLOP confiscated from dishonest miners and validators.
 
 One of the core tasks of foundation development is to improve the network so that block times
 fall to sub one second. This will support near instantaneous and frictionless payments between
 the trillions of agents expected to exist in the near future.
 
 FLOP Network · Project intro
-Draft · Updated 2026-08-27
+Draft · Updated 2026-10-05

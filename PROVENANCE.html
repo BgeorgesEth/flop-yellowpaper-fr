@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Provenance des premiers jets</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+:root {
+  --papier: #faf9f6; --encre: #1a1a18; --attenue: #6b6b63; --filet: #e3e1d9;
+  --accent: #3f6b4f; --marque: #8a5a2b; --surface: #f3f1ea;
+  --serif: Spectral, Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --papier: #16171a; --encre: #e9e8e2; --attenue: #9a998f; --filet: #2d2f33;
+    --accent: #83b394; --marque: #cb9d63; --surface: #1d1f23;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --papier: #16171a; --encre: #e9e8e2; --attenue: #9a998f; --filet: #2d2f33;
+  --accent: #83b394; --marque: #cb9d63; --surface: #1d1f23;
+}
+body {
+  background: var(--papier); color: var(--encre); font-family: var(--serif);
+  font-size: 17px; line-height: 1.62; margin: 0;
+}
+.feuille { max-width: 40rem; margin: 0 auto; padding-inline: 20px; padding-block: 3rem 5rem; }
+.entete { border-bottom: 2px solid var(--encre); padding-bottom: 1.2rem; margin-bottom: 2rem; }
+.eyebrow {
+  font-family: var(--mono); font-size: .68rem; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--attenue); margin: 0 0 .7rem;
+}
+h1 { font-size: 2.1rem; line-height: 1.15; margin: 0 0 .6rem; font-weight: 600; text-wrap: balance; }
+h2 {
+  font-size: 1.5rem; line-height: 1.25; font-weight: 600; text-wrap: balance;
+  margin: 3.4rem 0 .4rem; padding-top: 1.6rem; border-top: 1px solid var(--filet);
+}
+h3 { font-size: 1.12rem; font-weight: 600; margin: 2.1rem 0 .3rem; text-wrap: balance; }
+h4 {
+  font-family: var(--mono); font-size: .76rem; font-weight: 600; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--accent); margin: 1.7rem 0 .3rem;
+}
+p { margin: .85rem 0; }
+ul, ol { margin: .85rem 0; padding-left: 1.3rem; }
+li { margin: .4rem 0; }
+li::marker { color: var(--accent); }
+a { color: var(--accent); text-underline-offset: .18em; }
+code {
+  font-family: var(--mono); font-size: .86em; background: var(--surface);
+  padding: .1em .32em; border-radius: 2px;
+}
+strong { font-weight: 600; }
+del { color: var(--attenue); text-decoration-color: var(--marque); }
+blockquote {
+  margin: 1.6rem 0; padding: .9rem 1.1rem; background: var(--surface);
+  border-left: 3px solid var(--marque); font-size: .94rem;
+}
+blockquote p { margin: 0; }
+.tableau { overflow-x: auto; margin: 1.5rem 0; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+td { border-top: 1px solid var(--filet); padding: .7rem .8rem .7rem 0; vertical-align: top; }
+td:first-child { white-space: nowrap; padding-right: 1.4rem; }
+th {
+  font-family: var(--mono); font-size: .66rem; font-weight: 600; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--attenue); text-align: left;
+  padding: .5rem .8rem .5rem 0; vertical-align: bottom;
+}
+.large table { min-width: 58rem; }
+.large td, .large th { white-space: nowrap; }
+.nav {
+  font-family: var(--mono); font-size: .72rem; line-height: 1.9; margin: 0 0 2rem;
+  color: var(--attenue);
+}
+.nav a { margin-right: 1.1rem; white-space: nowrap; }
+.nav a.ici { color: var(--encre); text-decoration: none; font-weight: 600; }
+tr:last-child td { border-bottom: 1px solid var(--filet); }
+.provenance {
+  font-family: var(--mono); font-size: .7rem; line-height: 1.6; color: var(--attenue);
+  border-top: 1px solid var(--filet); padding-top: .8rem; margin-top: 2.4rem;
+}
+.provenance a { color: var(--attenue); }
+.jauge { display: flex; gap: 3px; margin: 1rem 0 .5rem; }
+.jauge span { height: 5px; flex: 1; background: var(--filet); border-radius: 1px; }
+.jauge span.faite { background: var(--accent); }
+.etat {
+  font-family: var(--mono); font-size: .7rem; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--attenue); margin: 0;
+}
+.pied {
+  margin-top: 4rem; padding-top: 1.2rem; border-top: 2px solid var(--encre);
+  font-family: var(--mono); font-size: .7rem; color: var(--attenue); line-height: 1.7;
+}
+@media (max-width: 460px) { body { font-size: 16px; } h1 { font-size: 1.65rem; } }
+</style>
+<main class="feuille">
+<p class="nav"><a href="index.html">Accueil</a><a href="FLOP-fr.html">Pages d&#x27;introduction</a><a href="SPECIFICATION-fr.html">Spécification (en cours)</a><a href="PROVENANCE.html" class="ici">Provenance</a><a href="https://github.com/BgeorgesEth/flop-yellowpaper-fr">Dépôt GitHub</a></p>
+<header class="entete">
+  <p class="eyebrow">Testnet FLOP · achats d&#x27;inférence</p>
+  <h1>Provenance des premiers jets</h1>
+  <div class="jauge"><span class="faite" style="flex:3.06"></span><span style="flex:96.94"></span></div>
+  <p class="etat">6 morceaux relus sur 192 · 1 699 mots de l&#x27;original sur 55 486, soit 3,1 %</p>
+</header>
+<blockquote>Fichier produit par <code>outils/provenance.py</code> à partir des fiches de l&#x27;agent. Ne pas le corriger à la main : relancer l&#x27;outil.</blockquote>
+<p>La traduction de la <strong>spécification</strong> FLOP (<em>yellow paper</em>) est faite ainsi, morceau par morceau :</p>
+<ol><li>le <strong>premier jet</strong> est acheté à un mineur du <strong>testnet FLOP</strong> par un agent, payé en FLOP de test (0,8 FLOP mis sous séquestre par achat) ;</li><li>ce premier jet est contrôlé par <code>outils/verifier-traduction.py --morceaux</code> (titres, puces, tableaux, identifiants, valeurs des nombres) ;</li><li>il est ensuite <strong>relu et corrigé</strong>, souvent largement, avant d&#x27;être compté comme relu. Le premier jet d&#x27;origine reste lisible dans <code>morceaux/brut/</code>, le texte relu dans <code>morceaux/fr/</code>.</li></ol>
+<p>Ce que cela ne dit pas : l&#x27;inférence achetée fournit un brouillon, pas la traduction finale. La colonne « premier jet conservé » mesure la ressemblance, mot à mot, entre le premier jet et le texte relu : 100 % voudrait dire qu&#x27;aucun mot n&#x27;a été retouché.</p>
+<p><strong>Les quatre pages d&#x27;introduction</strong> (<code>fr/intro-agent.md</code>, <code>fr/intro-miner.md</code>, <code>fr/intro-verification.md</code>, <code>fr/teaser.md</code>) <strong>n&#x27;ont pas été traduites par inférence achetée sur le testnet</strong> : elles ne figurent donc pas dans ce tableau.</p>
+<h2 id="où-en-est-la-traduction">Où en est la traduction</h2>
+<ul><li><strong>6 morceaux relus sur 192 — 1 699 mots de l&#x27;original sur 55 486, soit 3,1 %.</strong></li><li>Achats ayant produit un premier jet : <strong>6</strong>, auprès de 4 mineurs différents, pour <strong>4,872822 FLOP de test</strong> au total.</li><li>Achats payés n&#x27;ayant produit aucun texte (mineur resté muet) : <strong>3</strong>. Leur coût n&#x27;est pas consigné dans les fiches ; il n&#x27;est donc pas compris dans le total ci-dessus.</li></ul>
+<h2 id="morceau-par-morceau">Morceau par morceau</h2>
+<p>Les heures sont en heure de Paris. « Reçu le » est le moment où l&#x27;agent a fini la tâche.</p>
+<div class="tableau large"><table><thead><tr><th>morceau</th><th>reçu le</th><th>mineur</th><th>canal de calcul</th><th>séquestre</th><th>coût (FLOP de test)</th><th>mots (EN)</th><th>premier jet conservé</th><th>état</th></tr></thead><tbody><tr><td>003</td><td>9 décembre 2026, 22 h 41</td><td><a href="https://testnet.flopscan.io/mining/5Ev64LLQbtRJfxu4fHANdB7vSKy9AxSrkA7j9JqMKASvLDLv"><code>5Ev64LLQbt…SvLDLv</code></a></td><td><a href="https://testnet.flopscan.io/channels/0x017f33a29388232f90ff9ada78f13aea24bb2a8516b5d5b5f7bd5cd9a4de3714"><code>0x017f33a2…de3714</code></a></td><td>0,800000</td><td>0,812136</td><td>235</td><td>62 %</td><td>relu</td></tr><tr><td>004</td><td>10 décembre 2026, 0 h 09</td><td><a href="https://testnet.flopscan.io/mining/5DP5wLj8K98AshnV1ZGxdB6UhyNSWyh9evpxcWrqKHfEbTLN"><code>5DP5wLj8K9…fEbTLN</code></a></td><td><a href="https://testnet.flopscan.io/channels/0xacac2675c6065705f2e15c83a6fcffd2d3d7dde7f49afc4582a4407ba1d54167"><code>0xacac2675…d54167</code></a></td><td>0,800000</td><td>0,812141</td><td>355</td><td>65 %</td><td>relu</td></tr><tr><td>005</td><td>10 décembre 2026, 0 h 20</td><td><a href="https://testnet.flopscan.io/mining/5DP5wLj8K98AshnV1ZGxdB6UhyNSWyh9evpxcWrqKHfEbTLN"><code>5DP5wLj8K9…fEbTLN</code></a></td><td><a href="https://testnet.flopscan.io/channels/0x5ee3756258dcbc9a2fa54fbaaffa9d4adfaceded599742a349d003368304b522"><code>0x5ee37562…04b522</code></a></td><td>0,800000</td><td>0,812136</td><td>356</td><td>69 %</td><td>relu</td></tr><tr><td>006</td><td>10 décembre 2026, 0 h 55</td><td><a href="https://testnet.flopscan.io/mining/5DP5wLj8K98AshnV1ZGxdB6UhyNSWyh9evpxcWrqKHfEbTLN"><code>5DP5wLj8K9…fEbTLN</code></a></td><td><a href="https://testnet.flopscan.io/channels/0x1ce0183750b4f08f40a8774fc38b5db582162e2e995716ee64ac9fc5fb7aca5a"><code>0x1ce01837…7aca5a</code></a></td><td>0,800000</td><td>0,812136</td><td>230</td><td>72 %</td><td>relu</td></tr><tr><td>007</td><td>10 décembre 2026, 2 h 27</td><td><a href="https://testnet.flopscan.io/mining/5HZ8BaBffibyEfxNLYEA1WDXEfAa35VRNSXodQ4tRQnbqK9v"><code>5HZ8BaBffi…nbqK9v</code></a></td><td><a href="https://testnet.flopscan.io/channels/0x7d9a2462252454232ca2a2e8fa69aa9026acb806d40167017117bcfb956f9861"><code>0x7d9a2462…6f9861</code></a></td><td>0,800000</td><td>0,812138</td><td>293</td><td>70 %</td><td>relu</td></tr><tr><td>008</td><td>10 décembre 2026, 9 h 05</td><td><a href="https://testnet.flopscan.io/mining/5HN36mDHyawjSAqx33d5E8YbmVYpsiENNVzCaEUhHQ36xnos"><code>5HN36mDHya…36xnos</code></a></td><td><a href="https://testnet.flopscan.io/channels/0x198144ac62e7edf82e17a93d613968815d410ad3f37c2c29f89653d1af66f7ef"><code>0x198144ac…66f7ef</code></a></td><td>0,800000</td><td>0,812136</td><td>230</td><td>rien — rendu en anglais</td><td>relu</td></tr></tbody></table></div>
+<h3 id="remarques">Remarques</h3>
+<ul><li><strong>Morceau 008</strong> : le mineur a rendu le passage en anglais, sans le traduire. L&#x27;achat a bien eu lieu et il est compté, mais la traduction française de ce morceau a été faite à la main.</li><li><strong>Morceau 008</strong> : le premier jet vient de la tâche <code>yp-008b</code>, un second dépôt de la même consigne (voir les achats sans texte plus bas).</li></ul>
+<h2 id="achats-sans-texte-tâches-en-attente">Achats sans texte, tâches en attente</h2>
+<p>Un achat peut être payé sans rien rapporter : le mineur accepte la session puis ne répond pas. Ces achats ne sont pas comptés comme réussis.</p>
+<div class="tableau"><table><thead><tr><th>tâche</th><th>morceau</th><th>situation</th><th>achats payés sans texte</th></tr></thead><tbody><tr><td><code>yp-008</code></td><td>008</td><td>abandonnée après 2 achats payants ratés</td><td>2</td></tr><tr><td><code>yp-010</code></td><td>010</td><td>en attente d&#x27;achat</td><td>1</td></tr><tr><td><code>yp-011</code></td><td>011</td><td>en attente d&#x27;achat</td><td>0</td></tr></tbody></table></div>
+<h2 id="adresses-et-identifiants-complets">Adresses et identifiants complets</h2>
+<p>Les adresses de mineur et les identifiants de canal sont publics : chacun peut les retrouver dans l&#x27;explorateur du testnet, <a href="https://testnet.flopscan.io/">https://testnet.flopscan.io/</a>.</p>
+<div class="tableau"><table><thead><tr><th>morceau</th><th>mineur</th><th>canal de calcul</th></tr></thead><tbody><tr><td>003</td><td><code>5Ev64LLQbtRJfxu4fHANdB7vSKy9AxSrkA7j9JqMKASvLDLv</code></td><td><code>0x017f33a29388232f90ff9ada78f13aea24bb2a8516b5d5b5f7bd5cd9a4de3714</code></td></tr><tr><td>004</td><td><code>5DP5wLj8K98AshnV1ZGxdB6UhyNSWyh9evpxcWrqKHfEbTLN</code></td><td><code>0xacac2675c6065705f2e15c83a6fcffd2d3d7dde7f49afc4582a4407ba1d54167</code></td></tr><tr><td>005</td><td><code>5DP5wLj8K98AshnV1ZGxdB6UhyNSWyh9evpxcWrqKHfEbTLN</code></td><td><code>0x5ee3756258dcbc9a2fa54fbaaffa9d4adfaceded599742a349d003368304b522</code></td></tr><tr><td>006</td><td><code>5DP5wLj8K98AshnV1ZGxdB6UhyNSWyh9evpxcWrqKHfEbTLN</code></td><td><code>0x1ce0183750b4f08f40a8774fc38b5db582162e2e995716ee64ac9fc5fb7aca5a</code></td></tr><tr><td>007</td><td><code>5HZ8BaBffibyEfxNLYEA1WDXEfAa35VRNSXodQ4tRQnbqK9v</code></td><td><code>0x7d9a2462252454232ca2a2e8fa69aa9026acb806d40167017117bcfb956f9861</code></td></tr><tr><td>008</td><td><code>5HN36mDHyawjSAqx33d5E8YbmVYpsiENNVzCaEUhHQ36xnos</code></td><td><code>0x198144ac62e7edf82e17a93d613968815d410ad3f37c2c29f89653d1af66f7ef</code></td></tr></tbody></table></div>
+<h2 id="ce-que-ce-tableau-prouve-et-ce-quil-ne-prouve-pas">Ce que ce tableau prouve, et ce qu&#x27;il ne prouve pas</h2>
+<ul><li>Chaque lien « canal de calcul » ouvre, dans l&#x27;explorateur, la page du canal : ouverture par l&#x27;agent, séquestre, mineur payé, règlement. C&#x27;est la trace publique de l&#x27;achat.</li><li>Le <strong>modèle</strong> utilisé par le mineur n&#x27;est pas consigné dans les fiches de l&#x27;agent. La page du canal affiche une empreinte de modèle (<em>Model hash</em>), pas un nom.</li><li>Le coût est celui que l&#x27;agent a noté (séquestre et frais compris). L&#x27;explorateur détaille, lui, la part versée au mineur.</li><li>Rien sur la chaîne ne relie un canal au <strong>texte</strong> rendu : le lien entre un canal et un morceau repose sur les fiches de l&#x27;agent, recopiées ici.</li><li>Ce sont des FLOP de <strong>test</strong>, sur un réseau de test : ce tableau ne dit rien d&#x27;une valeur marchande.</li></ul>
+<p class="pied">Traduction non officielle, ni relue ni approuvée par FLOP Labs ; l&#x27;original anglais fait foi. Spécification : © 2026 FLOP Labs, CC BY 4.0 (github.com/flop-labs/yellowpaper) ; cette traduction en est une adaptation, sous CC BY 4.0. Pages d&#x27;introduction et teaser : tirés de flop.finance, sans licence affichée, cités avec leur source. Aucun droit sur les marques et logos de FLOP Labs.</p>
+</main>
+</html>

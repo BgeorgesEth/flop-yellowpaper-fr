@@ -5,7 +5,8 @@ Sécurité économique · Conception provisoire
 FLOP ne réexécute jamais une inférence pour lui faire confiance. Chaque session laisse des
 engagements qui restent contestables pendant une fenêtre déterminée ; une loterie et des
 litiges cautionnés recontrôlent des tranches du travail ; un verdict de fraude confirmé
-brûle 100 % de la mise du mineur. Le jeu est dimensionné pour que tricher perde de l'argent
+confisque 100 % de la mise du mineur au profit de la
+Fondation. Le jeu est dimensionné pour que tricher perde de l'argent
 en espérance, même si la plupart des tricheries isolées passent au travers.
 
 ## Points clés
@@ -35,8 +36,8 @@ Confiscation pour fraude
 
 100 %
 
-La classe de faute à brûlage intégral : fraude confirmée en litige, collusion et
-falsification de preuves — confiscation, exclusion, liste noire.
+La classe de faute à confiscation intégrale : fraude confirmée en litige, collusion et
+falsification de preuves — confiscation au profit de la Fondation, exclusion, liste noire.
 
 Taux d'audit
 
@@ -98,21 +99,21 @@ négligent ou complice ne suffit pas à éteindre la détection.
 
 ### Ce que coûte l'échec
 
-Un verdict de fraude confirmé relève de la classe à brûlage intégral : 100 % de la mise du
-mineur confisquée, exclusion, liste noire — le même palier maximal que la collusion et la
+Un verdict de fraude confirmé relève de la classe à confiscation intégrale : 100 % de la mise
+du mineur confisquée au profit de la Fondation, exclusion, liste noire — le même palier maximal que la collusion et la
 falsification de preuves — et le séquestre de l'agent est remboursé. La mise est
 proportionnelle à la capacité et croît avec le calcul que le mineur est calibré pour
 servir, dimensionnée face au profit de fraude atteignable à l'intérieur de la fenêtre de
 contestation.
 
-- Les fautes de disponibilité (être hors ligne) restent peu coûteuses (1–5 %) — le brûlage
-  est réservé à la fraude prouvable.
+- Les fautes de disponibilité (être hors ligne) restent peu coûteuses (1–5 %) — la confiscation
+  intégrale est réservée à la fraude prouvable.
 
 - Une condamnation pour fraude exige des preuves cryptographiques sur la chaîne ; il n'y a
   aucune entrée d'oracle à corrompre.
 
-- Parce que la mise croît avec la capacité, les plus gros mineurs encourent le brûlage
-  absolu le plus élevé — la fraude ne devient jamais rentable en grandissant.
+- Parce que la mise croît avec la capacité, les plus gros mineurs encourent la
+  confiscation absolue la plus élevée — la fraude ne devient jamais rentable en grandissant.
 
 ### Pourquoi le calcul se referme
 
@@ -122,8 +123,8 @@ niveau `SOFT`, une tranche trichée passe au travers environ 97,5 % du temps, 
 un problème : la probabilité d'échapper à tous les audits décroît exponentiellement à
 mesure que davantage de tranches sont trichées, les audits sont répartis à travers le
 travail au prorata de la valeur, de sorte que la valeur volée suit le nombre de tirages, et
-la règle de dissuasion (confiscation × mise ≥ gain ÷ taux de détection) est refermée par le
-brûlage à 100 %. Voler une petite tranche, c'est risquer la totalité d'une mise
+la règle de dissuasion (confiscation × mise ≥ gain ÷ taux de détection) est refermée par la
+confiscation à 100 %. Voler une petite tranche, c'est risquer la totalité d'une mise
 proportionnelle à la capacité : espérance négative à toute échelle réaliste.
 
 - Une tranche trichée vaut une petite part d'une session ; se faire prendre coûte la mise
@@ -177,8 +178,10 @@ valeur.
 
 03 / Contestation
 
-Un validateur échantillonné réexécute le contrôle bon marché, ou l'agent ou n'importe quel
-validateur ouvre un litige cautionné. Le mineur a deux heures pour répondre.
+Le contrôle bon marché est réexécuté — aujourd'hui par un validateur échantillonné ; dans
+la voie des contrôleurs ratifiée, par trois contrôleurs cautionnés dont les validateurs
+vérifient le verdict unanime — ou bien l'agent ou n'importe quel validateur ouvre un litige
+cautionné. Le mineur a deux heures pour répondre.
 
 04 / Verdict
 
@@ -186,4 +189,4 @@ Réussite : le mineur conserve son paiement et un contestataire abusif perd sa c
 Échec ou silence : confiscation à 100 %, agent remboursé, mineur exclu.
 
 FLOP Network · Présentation du projet
-Provisoire · Mis à jour le 2026-08-27
+Provisoire · Mis à jour le 2026-10-05

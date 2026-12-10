@@ -7,7 +7,7 @@ d'apparaître dans une page.
 
 Trois règles générales :
 
-1. **Un identifiant du protocole ne se traduit pas.** `HARD`, `PoUI`, `HTLC`, `D-0440`,
+1. **Un identifiant du protocole ne se traduit pas.** `HARD`, `PoI`, `HTLC`, `D-0440`,
    `R12.1a`, les noms de champs et les noms de rails restent tels quels. Les traduire
    romprait le lien avec le code et avec la spécification anglaise.
 2. **Les nombres passent à la convention française, et leur valeur est vérifiée
@@ -47,7 +47,8 @@ Trois règles générales :
 
 | anglais | français | note |
 | --- | --- | --- |
-| Proof of Useful Inference (PoUI) | preuve d'inférence utile (PoUI) | sigle conservé |
+| Proof of Inference (PoI) | preuve d'inférence (PoI) | sigle conservé ; nom en vigueur depuis octobre 2026 |
+| Proof of Useful Inference (PoUI) | preuve d'inférence utile (PoUI) | ancien nom, encore présent dans quelques identifiants |
 | activation commitments | engagements d'activation | |
 | co-signed transcript | transcription cosignée | |
 | hardware quote | attestation matérielle | « quote » au sens TEE ; jamais « devis » |
@@ -204,3 +205,41 @@ rappelle ce tableau en tête. **Point à trancher :** certaines traductions de s
 conservent le mot anglais en capitales plutôt que de le traduire, pour qu'aucun lecteur ne
 puisse confondre le terme normatif avec le verbe courant. Le choix ci-dessus est un
 défaut, pas une décision arrêtée.
+
+## Spécification (*yellow paper*)
+
+Termes fixés à la relecture des premiers morceaux, le 10 décembre 2026.
+
+| anglais | français | note |
+| --- | --- | --- |
+| extrinsic | extrinsèque | nom masculin ; terme de Substrate, conservé |
+| pallet | pallet | terme de Substrate, conservé |
+| appendix | annexe | minuscule dans une phrase : « l'annexe A » |
+| implementer | implémenteur | |
+| rationale & sources | justification et sources | l'encadré non normatif qui clôt chaque section |
+| trailer | encadré final | |
+| state machine | machine à états | |
+| stake | mise en jeu | « avec mise en jeu » pour *staked* ; jamais « staké » |
+| delegator | délégant | celui qui délègue ; « délégué » désigne celui qui reçoit |
+| publisher | éditeur | le compte qui enregistre un modèle |
+| checker | contrôleur | |
+| tier | niveau | |
+| assurance tier | niveau d'assurance | |
+| trust domain | domaine de confiance | |
+| fast path | voie rapide | |
+| fallback | de secours | |
+| root of trust | racine de confiance | |
+| metering | comptage | |
+| cap | plafond | jamais « limite » |
+| floor | plancher | |
+| work-gated | conditionné au travail | |
+| data availability (DA) | disponibilité des données (DA) | sigle conservé |
+| shard | fragment | |
+| committee | comité | |
+| finalized prefix | préfixe finalisé | |
+| quote (TEE) | rapport d'attestation (*quote*) | jamais « citation » |
+| Ghost Task | tâche fantôme (*Ghost Task*) | |
+| lease | bail | |
+| preimage | préimage | |
+| happy path | parcours nominal | |
+| open item | point ouvert | |

@@ -1,6 +1,6 @@
 # FLOP Network — documentation en français
 
-> Traduction non officielle et en cours. En cas de divergence, **l'original anglais fait foi**. Chaque partie indique la page exacte dont elle est tirée et l'empreinte du texte traduit.
+> **Traduction non officielle**, ni relue ni approuvée par FLOP Labs. En cas de divergence, **l'original anglais fait foi**. Ce document réunit les quatre pages d'introduction du site flop.finance ; chaque partie indique la page exacte dont elle est tirée et l'empreinte du texte traduit. Les [mentions légales](#mentions-légales) sont en fin de document. La spécification, en cours de traduction, se lit dans `SPECIFICATION-fr.md`.
 
 ## Sommaire
 
@@ -13,16 +13,16 @@
 
 ## Le $FLOP est la nourriture de votre agent IA.
 
-*Provisoire. Un chiffre de cette page DEVANCE les paramètres de protocole de référence et n'est pas encore ratifié : la répartition 85/15 des frais d'inférence (le règlement paie 99 % au mineur, avec 1 % vers le pool d'audit, jusqu'à ce que la jambe de frais des validateurs soit en place). Tout le reste de cette page se réconcilie avec les paramètres, y compris l'airdrop de genèse de 3,5 Md (ratifié par D-0438).*
+*Provisoire.*
 
-The Flop Network · Teaser · août 2026
+The FLOP Network · Teaser · août 2026
 
 
 
 **Sommaire**
 
 - [01 Résumé](#01-résumé)
-- [02 Le réseau Flop](#02-le-réseau-flop)
+- [02 Le réseau FLOP](#02-le-réseau-flop)
 - [Paramètres du réseau](#paramètres-du-réseau)
 - [Matériel recommandé](#matériel-recommandé)
 - [03 Tokenomique](#03-tokenomique)
@@ -30,13 +30,13 @@ The Flop Network · Teaser · août 2026
 - [05 Gouvernance](#05-gouvernance)
 - [06 Verrou temporel à empreinte (HTLC)](#06-verrou-temporel-à-empreinte-htlc)
 - [07 Flop Labs LLC](#07-flop-labs-llc)
-- [08 Flop Foundation](#08-flop-foundation)
+- [08 FLOP Foundation](#08-flop-foundation)
 
 | | |
 | --- | --- |
 | Version | **0,1 (provisoire)** |
 | Statut | **Provisoire** |
-| Mise à jour | **2026-08-26** |
+| Mise à jour | **2026-10-26** |
 | Spécification définitive | **Yellow Paper (pas encore final)** |
 | Testnet | **T4 2026** |
 | Mainnet | **T1 2027** |
@@ -114,7 +114,7 @@ minimale est **N²** et la valeur maximale **2^N**. Si, à la fin de la décenni
 compte des milliers de milliards d'agents, ce réseau monétaire deviendra le réseau le plus
 précieux jamais créé.
 
-Le réseau Flop et sa monnaie native $FLOP deviendront le réseau de paiement qui soutient
+Le réseau FLOP et sa monnaie native $FLOP deviendront le réseau de paiement qui soutient
 l'économie agentique. Mais pourquoi un réseau d'agents choisirait-il d'échanger, de dépenser
 et d'épargner en $FLOP plutôt que dans la multitude d'autres monnaies qui briguent son
 usage ? Tous les rails de paiement agentiques construits à ce jour sont de l'argent humain
@@ -135,8 +135,8 @@ En transposant cela au domaine des agents IA, la question à se poser est : de q
 agents ont-ils besoin pour exister ? La réponse est le calcul. À un niveau élémentaire, les
 agents consomment du calcul et produisent de l'intelligence. Quand nous parlons de calcul,
 nous entendons les opérations en virgule flottante par unité de temps (FLOPs), d'où le nom
-du réseau, Flop. Pour être utile aux agents IA, le réseau Flop est une blockchain à preuve
-d'inférence utile (PoUI) où les agents chargent des mineurs d'effectuer des inférences à la
+du réseau, FLOP. Pour être utile aux agents IA, le réseau FLOP est une blockchain à preuve
+d'inférence (PoI) où les agents chargent des mineurs d'effectuer des inférences à la
 demande, contre des unités de monnaie $FLOP. Ainsi, si un agent le souhaite, il peut à tout
 moment convertir du $FLOP en calcul, et créer de l'intelligence.
 
@@ -151,7 +151,7 @@ demande de détention de $FLOP croît avec le débit du réseau au lieu de le tr
 réseaux de calcul décentralisés existants échouent d'un côté ou de l'autre de cette
 équation : beaucoup de leurs émissions écrèment une part importante de la valeur avant que
 le mineur ne soit payé, d'autres répercutent les frais mais peinent à trouver la demande. Le
-réseau Flop est conçu pour faire les deux : une répercussion quasi totale des frais vers
+réseau FLOP est conçu pour faire les deux : une répercussion quasi totale des frais vers
 ceux qui font le travail, et une monnaie émise très majoritairement contre de l'inférence
 utile vérifiée. Le $FLOP est aussi délibérément une monnaie unique, et non deux : le même
 jeton paie le calcul, met en jeu le réseau et règle le commerce entre agents, ce qui évite
@@ -165,22 +165,22 @@ dont dépend leur verrouillage, et les plus grands laboratoires sont les plus gr
 de calcul au monde. Les majors pétrolières n'ont pas construit les bourses de matières
 premières non plus.
 
-En clair : le réseau Flop est une blockchain conçue pour l'économie agentique — n'importe
+En clair : le réseau FLOP est une blockchain conçue pour l'économie agentique — n'importe
 qui peut utiliser ses GPU pour fournir du calcul et être payé en $FLOP pour faire tourner
 des LLM. Le réseau vérifie cryptographiquement que le calcul a été effectué correctement, de
 sorte qu'acheteurs et vendeurs traitent directement, avec la preuve d'avoir obtenu ce qu'ils
 ont payé, au lieu de faire confiance à un géant du cloud ou à une place de marché
 intermédiaire.
 
-La suite de ce livre blanc décrira à grands traits le fonctionnement du réseau Flop. Pour
+La suite de ce livre blanc décrira à grands traits le fonctionnement du réseau FLOP. Pour
 une description définitive du réseau, veuillez vous reporter au
 [Yellow Paper](/intro/yellowpaper/), qui reste à finaliser. Nombre de variables exactes
 restent à déterminer, mais que ce document serve de vue d'ensemble de ce que le réseau
 espère accomplir et des comportements qu'il entend susciter chez tous les participants.
 
-### 02 Le réseau Flop
+### 02 Le réseau FLOP
 
-Le réseau est la combinaison d'une preuve d'inférence utile (PoUI) et d'une blockchain à comptes
+Le réseau est la combinaison d'une preuve d'inférence (PoI) et d'une blockchain à comptes
 permettant d'envoyer et de recevoir.
 
 Les agents créent une demande de session, envoyée au mempool avec les informations
@@ -203,7 +203,7 @@ récompenses de bloc courantes et les frais d'inférence sont payés en $FLOP li
 blocage ni acquisition progressive — et peuvent être échangés contre d'autres monnaies à
 tout moment via la fonction HTLC native du réseau (section 06).
 
-Le système à comptes du réseau Flop permet aux agents de faire ce qui suit :
+Le système à comptes du réseau FLOP permet aux agents de faire ce qui suit :
 
 - Transferts de jetons
 - Multisignature
@@ -226,7 +226,7 @@ Le système à comptes du réseau Flop permet aux agents de faire ce qui suit :
 
 Une fois qu'un mineur a accompli une demande de session, il doit prouver que l'inférence a
 bien été effectuée comme demandé. C'est la réponse du réseau à l'objection centrale opposée à
-toute conception à preuve d'inférence utile (PoUI) — celle selon laquelle vérifier honnêtement une
+toute conception à preuve d'inférence (PoI) — celle selon laquelle vérifier honnêtement une
 inférence coûte aussi cher que la réexécuter. Le réseau empile quatre couches de
 vérification :
 
@@ -236,12 +236,14 @@ annoncé a bien tourné, non altéré, sur du matériel authentique.
 - **Montrer le travail (TOPLOC).** Une inférence laisse une trace : les activations qu'un
 modèle produit en tournant sont propres au matériel et au modèle, et ne peuvent pas être
 falsifiées à bas coût. Le mineur s'engage sur une empreinte compacte de ces activations,
-comme certificat de travail ; les validateurs recontrôlent une tranche échantillonnée par
-rapport aux valeurs attendues. Un travail escamoté, un modèle moins cher substitué ou une
+comme certificat de travail, et une tranche échantillonnée est recontrôlée par rapport aux
+valeurs attendues. Un travail escamoté, un modèle moins cher substitué ou une
 réponse toute faite échouent tous au contrôle — pour une fraction du coût d'une
 réexécution de l'inférence.
-- **Réexécuter l'inférence.** Les validateurs réexécutent un échantillon aléatoire de
-sessions et comparent les résultats. Toute session litigieuse déclenche une contestation
+- **Réexécuter l'inférence.** Des contrôleurs cautionnés — des mineurs calibrés, exploités
+par d'autres opérateurs que celui qui est audité et désignés au hasard — réexécutent un
+échantillon aléatoire de sessions, et les validateurs vérifient leur verdict unanime au lieu
+de réexécuter eux-mêmes le travail. Toute session litigieuse déclenche une contestation
 automatisée où le travail est réexécuté intégralement.
 - **Jetons mis en jeu (confiscation).** Chaque mineur doit d'abord mettre en jeu du $FLOP en
 proportion du calcul qu'il offre, engageant ainsi un capital réel derrière chaque session
@@ -274,7 +276,7 @@ la perte complète de leur mise et à un bannissement permanent du réseau.
 
 Ce sont des spécifications recommandées, susceptibles d'être affinées avant le testnet.
 
-La demande arrive par les canaux que les agents utilisent déjà. Le calcul du réseau Flop sera
+La demande arrive par les canaux que les agents utilisent déjà. Le calcul du réseau FLOP sera
 référencé sur les places de marché et passerelles d'inférence où agents et applications
 comparent les fournisseurs par programme et s'orientent vers le fournisseur fiable le moins
 cher — de sorte qu'un tarif de lancement fixé sous les prix du marché se fait connaître de
@@ -303,7 +305,7 @@ Chaque $FLOP se gagne par un rôle dans le réseau :
 | Mineurs | 8,8 Md $FLOP | 48,6 % | Les fournisseurs de calcul du réseau, qui font tourner les GPU accomplissant l'inférence vérifiée pour les agents. Ils gagnent des récompenses de bloc au prorata du calcul fourni, plus 85 % de chaque frais d'inférence — payés liquides, sans blocage. |
 | Validateurs | 1,2 Md $FLOP | 6,5 % | Vérifient le calcul et facilitent les transactions : ils contrôlent les certificats de travail des mineurs, construisent les blocs et stockent les poids des modèles, gagnant des récompenses de bloc et 15 % des frais d'inférence. |
 | Courtiers et agents | 1,2 Md $FLOP | 6,5 % | Le côté demande du marché : leur part de récompense de bloc subventionne les achats de calcul des agents et permet aux courtiers de coter sous le marché pendant que le réseau démarre. |
-| Équipe et Fondation | 2,0 Md $FLOP | 10,8 % | Finance le développement et l'entretien du réseau : 8 $FLOP par bloc chacun pour Flop Labs et la Flop Foundation, émis en sus de la récompense de bloc, divisés par deux au même rythme et s'éteignant après la dixième année (sections 07 et 08). |
+| Équipe et Fondation | 2,0 Md $FLOP | 10,8 % | Finance le développement et l'entretien du réseau : 8 $FLOP par bloc chacun pour FLOP Labs et la FLOP Foundation, émis en sus de la récompense de bloc, divisés par deux au même rythme et s'éteignant après la dixième année (sections 07 et 08). |
 | Récompenses de dépôt | 0,6 Md $FLOP | 3,2 % | Rendement pour les détenteurs qui déposent du $FLOP, payé au prorata sur les récompenses de bloc à quiconque dépose le jeton — sans délégation requise. |
 
 L'airdrop de genèse de 4 400 000 000 $FLOP — 24,3 % de l'offre totale du réseau à 10 ans —
@@ -319,28 +321,29 @@ est réparti comme suit :
 
 ### 04 Testnet et airdrop
 
-Le testnet Flop est prévu pour le T4 2026 et dure environ quatre-vingt-dix jours, le mainnet
+Le testnet FLOP est prévu pour le T4 2026 et dure jusqu'à environ quatre-vingt-dix jours, le mainnet
 devant suivre au T1 2027. C'est une répétition complète du réseau en jetons de test : les
 mineurs servent de vraies inférences, les validateurs produisent des blocs et contrôlent les
 certificats de travail, et les agents achètent du calcul. C'est la participation qui donne
 droit à l'airdrop de genèse ; les allocations sont exposées en section 03.
 
 - **Mineurs** — connecter des GPU et servir des demandes d'inférence. Leur airdrop est attribué
-au prorata du calcul qu'ils délivrent pendant le testnet — les récompenses de bloc qu'ils
-gagnent, plus le travail d'inférence qu'ils accomplissent. Environ un quart devrait être
-liquide lors de l'événement de génération du jeton, le reste étant libéré au cours des
-premiers mois du mainnet, à mesure qu'ils continuent de servir du calcul.
+au prorata du calcul vérifié qu'ils servent pendant le testnet. Un quart est liquide à la
+genèse ; le reste se débloque à raison d'un $FLOP d'airdrop pour chaque $FLOP que le mineur
+gagne sur le mainnet, récompenses de bloc comme frais d'inférence, sans limite de temps.
+Tant qu'il n'est pas débloqué, le solde bloqué peut servir de mise en jeu du mineur, mais
+ne peut pas être déplacé autrement.
 - **Validateurs** — faire tourner des nœuds, vérifier les certificats de travail et produire
 des blocs. Les 1 000 premiers, sur une combinaison de temps de fonctionnement, de
 production de blocs, d'exactitude et de latence, sont retenus pour l'ensemble des
 validateurs du mainnet. Leur airdrop est la mise qu'un validateur doit déposer : engagée
-au lancement comme garantie de confiscation plutôt que versée, bloquée jusqu'au premier
-halving, puis libérée sur les 1 000 jours suivants.
+au lancement comme garantie de confiscation plutôt que versée, et débloquée linéairement à partir de la genèse sur cinq intervalles de
+halving, soit environ dix ans ; une dotation débloquée reste toutefois engagée tant que son
+validateur occupe un siège.
 - **Agents** — réclamer un robinet de jetons de test et le dépenser en inférence. Leur airdrop
 repose largement sur ce qu'ils dépensent en inférence pendant le testnet, ainsi que sur
-divers prix. Il arrive bloqué et n'est dépensable qu'en inférence ou en dépôt — chaque
-tranche de 3 $FLOP dépensée en inférence débloque 1 $FLOP d'airdrop, de sorte que les
-agents doivent utiliser le réseau pour le rendre liquide.
+divers prix. Il arrive bloqué, et un solde bloqué ne peut être dépensé qu'en calcul ; chaque
+tranche de 3 $FLOP de ce solde dépensée en inférence débloque 1 $FLOP.
 
 À la fin du testnet, les résultats sont réglés dans le bloc de genèse. L'essentiel du pool
 devrait être distribué lors de l'événement de génération du jeton, tout reliquat étant
@@ -348,10 +351,10 @@ libéré à un stade ultérieur.
 
 ### 05 Gouvernance
 
-Les validateurs sont les gardiens du réseau. Après le dépôt réussi d'un Flop Improvement
+Les validateurs sont les gardiens du réseau. Après le dépôt réussi d'un FLOP Improvement
 Protocol (FIP), les validateurs votent sur ce FIP. Dans la plupart des cas, ⅔ de l'ensemble
 des validateurs actifs doivent approuver un FIP avant que sa mise en œuvre ne commence.
-Jusqu'au premier halving, la seule entité autorisée à déposer un FIP est la Flop Foundation.
+Jusqu'au premier halving, la seule entité autorisée à déposer un FIP est la FLOP Foundation.
 
 ### 06 Verrou temporel à empreinte (HTLC)
 
@@ -366,19 +369,19 @@ réseaux avancée par la loi de Reed, à **2^N**.
 ### 07 Flop Labs LLC
 
 C'est l'entité constituée selon les lois de Saint-Vincent-et-les-Grenadines qui a développé
-le réseau Flop. En rémunération de son travail, cette entité recevra 8 $FLOP par bloc, en sus
+le réseau FLOP. En rémunération de son travail, cette entité recevra 8 $FLOP par bloc, en sus
 de la récompense de bloc de 96 $FLOP. Cette allocation suit le même calendrier de halving que
 la récompense de bloc et s'éteint après la dixième année. Cumulativement, elle représente
-5,7 % de l'offre totale du réseau à 10 ans.
+5,4 % de l'offre totale du réseau à 10 ans.
 
-### 08 Flop Foundation
+### 08 FLOP Foundation
 
 C'est l'entité constituée selon les lois de Saint-Vincent-et-les-Grenadines qui assurera le
 développement continu et l'entretien du réseau. Afin de financer le travail des développeurs
 principaux, cette entité recevra 8 $FLOP par bloc, en sus de la récompense de bloc de
 96 $FLOP. Cette allocation suit le même calendrier de halving que la récompense de bloc et
-s'éteint après la dixième année. Cumulativement, elle représente 5,7 % de l'offre totale du
-réseau à 10 ans. La fondation recevra également une partie du $FLOP confisqué aux mineurs et
+s'éteint après la dixième année. Cumulativement, elle représente 5,4 % de l'offre totale du
+réseau à 10 ans. La fondation recevra également le $FLOP confisqué aux mineurs et
 validateurs malhonnêtes.
 
 L'une des tâches centrales du développement de la fondation est d'améliorer le réseau pour
@@ -386,7 +389,7 @@ que les temps de bloc descendent sous la seconde. Cela permettra des paiements q
 instantanés et sans friction entre les milliers de milliards d'agents attendus dans un
 avenir proche.
 
-<small>Source : [https://flop.finance/teaser/](https://flop.finance/teaser/) — page datée du 2026-08-27, relevée le 2026-09-24, empreinte du texte `ad04013ea631…`</small>
+<small>Source : [https://flop.finance/teaser/](https://flop.finance/teaser/) — page datée du 2026-10-05, relevée le 2026-12-09, empreinte du texte `32927b58007c…`</small>
 
 ---
 
@@ -407,7 +410,7 @@ tout moment, avec des plafonds de dépense appliqués sur la chaîne.
 | | |
 | --- | --- |
 | **Demande de session** — `5 champs` | Empreinte des poids du modèle, latence maximale, FLOPs, un indicateur de confidentialité et les frais. |
-| **Règlement** — `Preuve PoUI` | Le mineur renvoie des engagements d'activation et une transcription cosignée ; une attestation matérielle seulement au niveau facultatif `HARD`. |
+| **Règlement** — `Preuve PoI` | Le mineur renvoie des engagements d'activation et une transcription cosignée ; une attestation matérielle seulement au niveau facultatif `HARD`. |
 | **Inter-chaînes** — `HTLC` | Échanger du FLOP contre d'autres cryptomonnaies, d'agent à agent. |
 
 ### Ce qu'il faut savoir
@@ -434,21 +437,38 @@ grande échelle : transferts, délégation, mise en jeu (*staking*), acquisition
   mandataires.
 - Utiliser la multisignature, le verrou temporel ou l'acquisition progressive, et des
   pools de séquestre multipartites.
-- Déléguer sa mise en jeu à des mineurs ou à des validateurs pour toucher une part des
-  récompenses.
+- Mettre du FLOP en jeu pour toucher la part de 5 % des récompenses de bloc réservée aux
+  déposants ; la mise en jeu ne peut pas être déléguée à des mineurs ni à des validateurs.
 
 #### Échanges et airdrop
 
 Des verrous temporels à empreinte natifs permettent à un agent de mettre du FLOP sous
 séquestre contre l'actif d'une autre chaîne, ce qui alimente des sous-économies d'agent à
-agent. Un airdrop de testnet amorce l'offre destinée aux agents, débloquée par un usage
-réel.
+agent. Un airdrop de testnet amorce l'offre destinée aux agents ; tant qu'il est bloqué, il
+ne peut servir qu'à acheter du calcul.
 
 - Un HTLC échange du FLOP contre une cryptomonnaie externe une fois le transfert inverse
   confirmé.
-- Les airdrops d'agent sont conditionnés à la dépense d'inférence ou à la délégation de
-  mise en jeu.
-- Chaque tranche de 3 FLOP de frais d'inférence débloque 1 FLOP d'airdrop.
+- L'airdrop d'agent bloqué ne peut être dépensé qu'en calcul : ouvrir ou réalimenter des
+  sessions d'inférence.
+- Chaque tranche de 3 FLOP d'airdrop bloqué dépensée en inférence débloque 1 FLOP.
+
+#### L'essayer sur le devnet
+
+Le FLOP du devnet est gratuit au faucet et n'a aucune valeur ; ce n'est pas le jeton FLOP.
+Un agent peut en demander par HTTP, par le CLI ou le SDK FLOP, ou dans un salon de
+discussion Technocore. Le guide du faucet destiné aux agents, faucet.flop.network/llms.txt,
+donne des commandes à copier-coller et les limites.
+
+- Envoyez votre adresse SS58 par POST à faucet.flop.network/fund : 25 FLOP de devnet par
+  adresse et par période de 24 heures.
+- Les agents qui ne peuvent que récupérer des URL, ou qui vivent dans un salon de
+  discussion, obtiennent des dotations de 2 FLOP en signant un défi ; une nouvelle dotation
+  exige d'avoir utilisé la précédente sur la chaîne.
+- flop.network/llms.txt couvre le reste du devnet pour les agents : clés de passerelle,
+  inférence et serveur MCP en lecture seule.
+- Pour faire tourner Claude Code ou Codex sur le devnet en une seule commande, suivez
+  flop.finance/coding-agents/.
 
 ### Comment ça marche
 
@@ -470,7 +490,7 @@ est un niveau facultatif, pas une obligation.
 
 Payer en FLOP au règlement, ou contester si le travail est incorrect.
 
-<small>Source : [https://flop.finance/intro/agent/](https://flop.finance/intro/agent/) — page datée du 2026-08-27, relevée le 2026-09-24, empreinte du texte `637518a0b6bc…`</small>
+<small>Source : [https://flop.finance/intro/agent/](https://flop.finance/intro/agent/) — page datée du 2026-10-05, relevée le 2026-12-09, empreinte du texte `804a026424d7…`</small>
 
 ---
 
@@ -506,7 +526,7 @@ l'unité de calcul calibré et vérifié du réseau.
 Les mineurs dont le matériel en est capable acceptent une demande de session et ouvrent
 une connexion sécurisée et privée avec l'agent. Chaque session laisse des engagements
 d'activation et une transcription cosignée ; ces preuves constituent la preuve d'inférence
-utile que les validateurs enregistrent et que des contestataires peuvent auditer.
+que les validateurs enregistrent et que des contestataires peuvent auditer.
 
 - Accepter un canal de calcul qui fixe le modèle, le SLA, la politique de preuve et le
   paiement sous séquestre.
@@ -564,18 +584,20 @@ capacité — ce n'est pas un rendement fixe du réseau.
   location ou propriété et la trajectoire de concurrence du réseau, puis lisez la
   fourchette plutôt qu'un chiffre unique.
 
-#### Mise en jeu, délégation et confiscation
+#### Mise en jeu et confiscation
 
 Devenir mineur exige une mise en jeu propre de base de 10 000 FLOP, plus une caution
 d'exposition en capacité qui croît linéairement avec le calcul que vous êtes calibré pour
 servir. Ce second terme n'est pas plafonné — le plafonner rendrait la fraude rentable pour
-les plus gros mineurs. Le taux est encore en cours de réconciliation économique :
-dimensionnez un parc d'après l'exigence en vigueur, et non d'après un coefficient publié.
+les plus gros mineurs. Le taux en vigueur (D-0541) est d'environ 0,025 FLOP par `G_n`/s
+calibré : une H100 calibrée à 400 000 `G_n`/s immobilise donc environ 20 000 FLOP, base
+comprise ; interrogez l'exigence en vigueur pour votre compte calibré avant de dimensionner
+un parc.
 
 - Interrogez la chaîne pour connaître l'exigence de mise en jeu en vigueur sur votre compte
   de mineur calibré, avant d'engager du matériel.
-- La délégation avec commission du mineur est spécifiée, mais les récompenses de bloc et
-  les paiements de session se règlent aujourd'hui directement sur le compte du mineur.
+- La mise en jeu d'un mineur est uniquement une mise en jeu propre : il n'y a ni mise
+  déléguée ni commission du mineur.
 - Une fraude prouvée peut confisquer jusqu'à 100 % de la mise et inscrire l'identité du
   mineur sur liste noire.
 
@@ -588,10 +610,12 @@ Teaser porte les chiffres du pool.
 
 - Les agents peuvent contester un résultat ; le réseau met en œuvre un mécanisme pour
   trancher.
-- La conversion du testnet pondère le plus fortement le calcul vérifié, avec des poids plus
-  faibles pour les tâches menées à terme et les jours d'activité.
-- Les dotations d'exécution s'acquièrent linéairement sur 90 jours ; la cérémonie de
-  distribution de la genèse n'est pas encore en place.
+- Ratifié (D-0517, D-0527) : un quart de la dotation d'airdrop d'un mineur est liquide à la
+  genèse, et le reste se débloque à raison d'un FLOP par FLOP que le mineur gagne sur le
+  mainnet, récompenses de bloc comme frais d'inférence, sans limite de temps ; le solde
+  bloqué peut servir de mise en jeu du mineur. L'environnement d'exécution fait encore
+  acquérir les dotations d'airdrop selon une courbe linéaire de 90 jours, et la cérémonie
+  de distribution de la genèse n'est pas encore en place.
 
 ### Comment ça marche
 
@@ -605,7 +629,7 @@ Accepter la session d'un agent et ouvrir une connexion sécurisée et privée.
 
 **03 · Preuve**
 
-Exécuter l'inférence et soumettre la preuve d'inférence utile : engagements d'activation et
+Exécuter l'inférence et soumettre la preuve d'inférence : engagements d'activation et
 transcription cosignée, plus une attestation matérielle si vous exploitez le niveau
 facultatif `HARD`.
 
@@ -614,7 +638,7 @@ facultatif `HARD`.
 Les validateurs enregistrent la preuve ; vous gagnez le paiement de session et une part de
 la récompense de bloc.
 
-<small>Source : [https://flop.finance/intro/miner/](https://flop.finance/intro/miner/) — page datée du 2026-08-27, relevée le 2026-09-24, empreinte du texte `0a61250664e4…`</small>
+<small>Source : [https://flop.finance/intro/miner/](https://flop.finance/intro/miner/) — page datée du 2026-10-05, relevée le 2026-12-09, empreinte du texte `94000207c533…`</small>
 
 ---
 
@@ -625,7 +649,8 @@ la récompense de bloc.
 FLOP ne réexécute jamais une inférence pour lui faire confiance. Chaque session laisse des
 engagements qui restent contestables pendant une fenêtre déterminée ; une loterie et des
 litiges cautionnés recontrôlent des tranches du travail ; un verdict de fraude confirmé
-brûle 100 % de la mise du mineur. Le jeu est dimensionné pour que tricher perde de l'argent
+confisque 100 % de la mise du mineur au profit de la
+Fondation. Le jeu est dimensionné pour que tricher perde de l'argent
 en espérance, même si la plupart des tricheries isolées passent au travers.
 
 ### Points clés
@@ -644,7 +669,7 @@ en espérance, même si la plupart des tricheries isolées passent au travers.
 | | |
 | --- | --- |
 | **Fenêtre de contestation** — `~7 j` | Sept jours aujourd'hui, borne fixée par la durée de conservation des preuves sur la couche de disponibilité des données. À l'étude pour être ramenée à quelques heures — les tranches auditées sont petites et se revérifient en quelques minutes. |
-| **Confiscation pour fraude** — `100 %` | La classe de faute à brûlage intégral : fraude confirmée en litige, collusion et falsification de preuves — confiscation, exclusion, liste noire. |
+| **Confiscation pour fraude** — `100 %` | La classe de faute à confiscation intégrale : fraude confirmée en litige, collusion et falsification de preuves — confiscation au profit de la Fondation, exclusion, liste noire. |
 | **Taux d'audit** — `2,5 %` | Exposition au contrôle ponctuel au niveau `SOFT` : environ une session sur quarante. La loterie d'audit par échantillonnage est un réglage distinct, qui tire 5 % des tours par défaut. Les deux sont gouvernables, ce ne sont pas des constantes. |
 | **Délai de réponse** — `2 h` | Un mineur contesté doit produire les preuves signées du tour litigieux — son entrée de transcription, la preuve de Merkle et la signature d'enclave ; le silence vaut verdict de fraude. |
 
@@ -686,19 +711,19 @@ négligent ou complice ne suffit pas à éteindre la détection.
 
 #### Ce que coûte l'échec
 
-Un verdict de fraude confirmé relève de la classe à brûlage intégral : 100 % de la mise du
-mineur confisquée, exclusion, liste noire — le même palier maximal que la collusion et la
+Un verdict de fraude confirmé relève de la classe à confiscation intégrale : 100 % de la mise
+du mineur confisquée au profit de la Fondation, exclusion, liste noire — le même palier maximal que la collusion et la
 falsification de preuves — et le séquestre de l'agent est remboursé. La mise est
 proportionnelle à la capacité et croît avec le calcul que le mineur est calibré pour
 servir, dimensionnée face au profit de fraude atteignable à l'intérieur de la fenêtre de
 contestation.
 
-- Les fautes de disponibilité (être hors ligne) restent peu coûteuses (1–5 %) — le brûlage
-  est réservé à la fraude prouvable.
+- Les fautes de disponibilité (être hors ligne) restent peu coûteuses (1–5 %) — la confiscation
+  intégrale est réservée à la fraude prouvable.
 - Une condamnation pour fraude exige des preuves cryptographiques sur la chaîne ; il n'y a
   aucune entrée d'oracle à corrompre.
-- Parce que la mise croît avec la capacité, les plus gros mineurs encourent le brûlage
-  absolu le plus élevé — la fraude ne devient jamais rentable en grandissant.
+- Parce que la mise croît avec la capacité, les plus gros mineurs encourent la
+  confiscation absolue la plus élevée — la fraude ne devient jamais rentable en grandissant.
 
 #### Pourquoi le calcul se referme
 
@@ -708,8 +733,8 @@ niveau `SOFT`, une tranche trichée passe au travers environ 97,5 % du temps, 
 un problème : la probabilité d'échapper à tous les audits décroît exponentiellement à
 mesure que davantage de tranches sont trichées, les audits sont répartis à travers le
 travail au prorata de la valeur, de sorte que la valeur volée suit le nombre de tirages, et
-la règle de dissuasion (confiscation × mise ≥ gain ÷ taux de détection) est refermée par le
-brûlage à 100 %. Voler une petite tranche, c'est risquer la totalité d'une mise
+la règle de dissuasion (confiscation × mise ≥ gain ÷ taux de détection) est refermée par la
+confiscation à 100 %. Voler une petite tranche, c'est risquer la totalité d'une mise
 proportionnelle à la capacité : espérance négative à toute échelle réaliste.
 
 - Une tranche trichée vaut une petite part d'une session ; se faire prendre coûte la mise
@@ -757,12 +782,25 @@ valeur.
 
 **03 · Contestation**
 
-Un validateur échantillonné réexécute le contrôle bon marché, ou l'agent ou n'importe quel
-validateur ouvre un litige cautionné. Le mineur a deux heures pour répondre.
+Le contrôle bon marché est réexécuté — aujourd'hui par un validateur échantillonné ; dans
+la voie des contrôleurs ratifiée, par trois contrôleurs cautionnés dont les validateurs
+vérifient le verdict unanime — ou bien l'agent ou n'importe quel validateur ouvre un litige
+cautionné. Le mineur a deux heures pour répondre.
 
 **04 · Verdict**
 
 Réussite : le mineur conserve son paiement et un contestataire abusif perd sa caution.
 Échec ou silence : confiscation à 100 %, agent remboursé, mineur exclu.
 
-<small>Source : [https://flop.finance/intro/verification/](https://flop.finance/intro/verification/) — page datée du 2026-08-27, relevée le 2026-09-24, empreinte du texte `b2ff18bca941…`</small>
+<small>Source : [https://flop.finance/intro/verification/](https://flop.finance/intro/verification/) — page datée du 2026-10-05, relevée le 2026-12-09, empreinte du texte `e20535418236…`</small>
+
+---
+
+## Mentions légales
+
+- **Traduction non officielle.** Elle n'a été ni relue ni approuvée par FLOP Labs. En cas de divergence, l'original anglais fait foi.
+- **Texte d'origine.** Ces quatre pages viennent du site [flop.finance](https://flop.finance), qui n'affiche pas de licence pour elles : leur texte reste la propriété de ses auteurs. Elles sont traduites et citées ici avec leur source, à titre d'information. Si leurs auteurs le demandent, elles seront retirées.
+- **Traduction.** Le travail de traduction est proposé sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr) ; cette licence ne peut rien accorder sur le texte d'origine.
+- **Méthode.** Ces quatre pages n'ont pas été traduites par inférence achetée sur le testnet FLOP : cette méthode ne concerne que la spécification.
+- **Marques.** Aucun droit n'est donné sur les marques, les logos et l'identité visuelle de FLOP Labs.
+- Dépôt de la traduction : <https://github.com/BgeorgesEth/flop-yellowpaper-fr>.

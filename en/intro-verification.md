@@ -2,7 +2,7 @@ Economic security · Draft design
 
 # Cheating must not pay: the challenge game
 
-FLOP never re-runs inference to trust it. Every session leaves commitments that stay challengeable for a fixed window; a lottery and bonded disputes re-check slices of the work; an upheld fraud verdict burns 100% of the miner's stake. The game is sized so cheating loses money in expectation even when most single cheats slip through.
+FLOP never re-runs inference to trust it. Every session leaves commitments that stay challengeable for a fixed window; a lottery and bonded disputes re-check slices of the work; an upheld fraud verdict slashes 100% of the miner's stake to the Foundation. The game is sized so cheating loses money in expectation even when most single cheats slip through.
 
 ## Key points
 
@@ -22,7 +22,7 @@ Fraud slash
 
 100%
 
-The full-burn fault class: upheld dispute fraud, collusion, and evidence forgery — slash, eject, blacklist.
+The full-slash fault class: upheld dispute fraud, collusion, and evidence forgery — slash to the Foundation, eject, blacklist.
 
 Audit rate
 
@@ -62,17 +62,17 @@ Two lanes. Scheduled: at the end of each epoch a random, unbiasable lottery sele
 
 ### What failing costs
 
-An upheld fraud verdict is the full-burn class: 100% of the miner's stake slashed, ejection, blacklist — the same maximum tier as collusion and evidence forgery — and the agent's escrow is refunded. Stake is capacity-proportional and grows with the compute a miner is calibrated to serve, sized against the fraud profit achievable inside the challenge window.
+An upheld fraud verdict is the full-slash class: 100% of the miner's stake slashed to the Foundation, ejection, blacklist — the same maximum tier as collusion and evidence forgery — and the agent's escrow is refunded. Stake is capacity-proportional and grows with the compute a miner is calibrated to serve, sized against the fraud profit achievable inside the challenge window.
 
-- Liveness faults (being offline) stay cheap (1–5%) — the burn is reserved for provable fraud.
+- Liveness faults (being offline) stay cheap (1–5%) — the full slash is reserved for provable fraud.
 
 - A fraud conviction needs on-chain cryptographic evidence; there is no oracle input to bribe.
 
-- Because stake scales with capacity, the largest miners face the largest absolute burn — fraud never pays off by growing.
+- Because stake scales with capacity, the largest miners face the largest absolute slash — fraud never pays off by growing.
 
 ### Why the math closes
 
-Sampling never promises to catch every cheat — it makes cheating unprofitable. Even at the lower of the two dials, the SOFT tier's 2.5% spot-check rate, a single cheated slice slips through about 97.5% of the time, and that is fine: the odds of escaping every audit fall off exponentially as more slices are cheated, audits are spread across the work by value so stolen value tracks the number of draws, and the deterrence rule (slash × stake ≥ gain ÷ catch-rate) is closed by the 100% burn. Steal a small slice, risk the entire capacity-proportional stake: negative expected value at any realistic scale.
+Sampling never promises to catch every cheat — it makes cheating unprofitable. Even at the lower of the two dials, the SOFT tier's 2.5% spot-check rate, a single cheated slice slips through about 97.5% of the time, and that is fine: the odds of escaping every audit fall off exponentially as more slices are cheated, audits are spread across the work by value so stolen value tracks the number of draws, and the deterrence rule (slash × stake ≥ gain ÷ catch-rate) is closed by the 100% slash. Steal a small slice, risk the entire capacity-proportional stake: negative expected value at any realistic scale.
 
 - One cheated slice is worth a small cut of a session; getting caught costs the whole stake — the asymmetry is the security.
 
@@ -104,11 +104,11 @@ Seven days today (shortening under review — slices re-verify in minutes). The 
 
 03 / Challenge
 
-A sampled validator re-runs the cheap check, or the agent or any validator opens a bonded dispute. The miner has two hours to answer.
+The cheap check is re-run — today by a sampled validator; under the ratified checker lane by three bonded checkers whose unanimous verdict validators verify — or the agent or any validator opens a bonded dispute. The miner has two hours to answer.
 
 04 / Verdict
 
 Pass: the miner keeps payment and a frivolous challenger forfeits its bond. Fail or silence: 100% slash, agent refunded, miner ejected.
 
 FLOP Network · Project intro
-Draft · Updated 2026-08-27
+Draft · Updated 2026-10-05

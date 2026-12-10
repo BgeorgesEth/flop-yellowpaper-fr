@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spécification du protocole FLOP — traduction française en cours</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+:root {
+  --papier: #faf9f6; --encre: #1a1a18; --attenue: #6b6b63; --filet: #e3e1d9;
+  --accent: #3f6b4f; --marque: #8a5a2b; --surface: #f3f1ea;
+  --serif: Spectral, Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --papier: #16171a; --encre: #e9e8e2; --attenue: #9a998f; --filet: #2d2f33;
+    --accent: #83b394; --marque: #cb9d63; --surface: #1d1f23;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --papier: #16171a; --encre: #e9e8e2; --attenue: #9a998f; --filet: #2d2f33;
+  --accent: #83b394; --marque: #cb9d63; --surface: #1d1f23;
+}
+body {
+  background: var(--papier); color: var(--encre); font-family: var(--serif);
+  font-size: 17px; line-height: 1.62; margin: 0;
+}
+.feuille { max-width: 40rem; margin: 0 auto; padding-inline: 20px; padding-block: 3rem 5rem; }
+.entete { border-bottom: 2px solid var(--encre); padding-bottom: 1.2rem; margin-bottom: 2rem; }
+.eyebrow {
+  font-family: var(--mono); font-size: .68rem; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--attenue); margin: 0 0 .7rem;
+}
+h1 { font-size: 2.1rem; line-height: 1.15; margin: 0 0 .6rem; font-weight: 600; text-wrap: balance; }
+h2 {
+  font-size: 1.5rem; line-height: 1.25; font-weight: 600; text-wrap: balance;
+  margin: 3.4rem 0 .4rem; padding-top: 1.6rem; border-top: 1px solid var(--filet);
+}
+h3 { font-size: 1.12rem; font-weight: 600; margin: 2.1rem 0 .3rem; text-wrap: balance; }
+h4 {
+  font-family: var(--mono); font-size: .76rem; font-weight: 600; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--accent); margin: 1.7rem 0 .3rem;
+}
+p { margin: .85rem 0; }
+ul, ol { margin: .85rem 0; padding-left: 1.3rem; }
+li { margin: .4rem 0; }
+li::marker { color: var(--accent); }
+a { color: var(--accent); text-underline-offset: .18em; }
+code {
+  font-family: var(--mono); font-size: .86em; background: var(--surface);
+  padding: .1em .32em; border-radius: 2px;
+}
+strong { font-weight: 600; }
+del { color: var(--attenue); text-decoration-color: var(--marque); }
+blockquote {
+  margin: 1.6rem 0; padding: .9rem 1.1rem; background: var(--surface);
+  border-left: 3px solid var(--marque); font-size: .94rem;
+}
+blockquote p { margin: 0; }
+.tableau { overflow-x: auto; margin: 1.5rem 0; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+td { border-top: 1px solid var(--filet); padding: .7rem .8rem .7rem 0; vertical-align: top; }
+td:first-child { white-space: nowrap; padding-right: 1.4rem; }
+th {
+  font-family: var(--mono); font-size: .66rem; font-weight: 600; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--attenue); text-align: left;
+  padding: .5rem .8rem .5rem 0; vertical-align: bottom;
+}
+.large table { min-width: 58rem; }
+.large td, .large th { white-space: nowrap; }
+.nav {
+  font-family: var(--mono); font-size: .72rem; line-height: 1.9; margin: 0 0 2rem;
+  color: var(--attenue);
+}
+.nav a { margin-right: 1.1rem; white-space: nowrap; }
+.nav a.ici { color: var(--encre); text-decoration: none; font-weight: 600; }
+tr:last-child td { border-bottom: 1px solid var(--filet); }
+.provenance {
+  font-family: var(--mono); font-size: .7rem; line-height: 1.6; color: var(--attenue);
+  border-top: 1px solid var(--filet); padding-top: .8rem; margin-top: 2.4rem;
+}
+.provenance a { color: var(--attenue); }
+.jauge { display: flex; gap: 3px; margin: 1rem 0 .5rem; }
+.jauge span { height: 5px; flex: 1; background: var(--filet); border-radius: 1px; }
+.jauge span.faite { background: var(--accent); }
+.etat {
+  font-family: var(--mono); font-size: .7rem; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--attenue); margin: 0;
+}
+.pied {
+  margin-top: 4rem; padding-top: 1.2rem; border-top: 2px solid var(--encre);
+  font-family: var(--mono); font-size: .7rem; color: var(--attenue); line-height: 1.7;
+}
+@media (max-width: 460px) { body { font-size: 16px; } h1 { font-size: 1.65rem; } }
+</style>
+<main class="feuille">
+<p class="nav"><a href="index.html">Accueil</a><a href="FLOP-fr.html">Pages d&#x27;introduction</a><a href="SPECIFICATION-fr.html" class="ici">Spécification (en cours)</a><a href="PROVENANCE.html">Provenance</a><a href="https://github.com/BgeorgesEth/flop-yellowpaper-fr">Dépôt GitHub</a></p>
+<header class="entete">
+  <p class="eyebrow">Traduction non officielle · en cours, inachevée</p>
+  <h1>Spécification du protocole FLOP — traduction française en cours</h1>
+  <div class="jauge"><span class="faite" style="flex:3.06"></span><span style="flex:96.94"></span></div>
+  <p class="etat">6 morceaux relus sur 192 · 1 699 mots de l&#x27;original sur 55 486, soit 3,1 %</p>
+</header>
+<blockquote><strong>Traduction non officielle</strong>, ni relue ni approuvée par FLOP Labs. En cas de divergence, <strong>l&#x27;original anglais fait foi</strong>. <strong>Traduction inachevée : 6 morceaux relus sur 192 — 1 699 mots de l&#x27;original sur 55 486, soit 3,1 %.</strong> Seuls les morceaux relus figurent ici, dans l&#x27;ordre de l&#x27;original ; les passages manquants sont signalés. Le premier jet de chaque morceau est acheté à un mineur du testnet FLOP, puis contrôlé, relu et corrigé : voir <code>PROVENANCE.md</code>. Les mentions légales sont en fin de document.</blockquote>
+<p class="provenance">Morceaux 001 et 002 : pas encore publiés (à traduire ou en cours de relecture).</p>
+<p class="provenance">Morceau 003 — premier jet acheté à un mineur du testnet FLOP, puis relu et corrigé.</p>
+<div class="tableau"><table><tbody><tr><td>Version</td><td><strong>0.5.0 (brouillon)</strong></td></tr><tr><td>Statut</td><td><strong>Spécification d&#x27;implémentation — en cours d&#x27;itération</strong></td></tr><tr><td>Mise à jour</td><td><strong>2026-11-18</strong></td></tr></tbody></table></div>
+<p>La <strong>spécification d&#x27;implémentation</strong> du réseau FLOP : notation, formats des messages et du stockage, interfaces des extrinsèques, machines à états, algorithmes et invariants du protocole. C&#x27;est la référence qui fait foi, celle sur laquelle s&#x27;appuie quiconque implémente le protocole. Elle est le pendant mathématique et technique du <a href="https://flop.finance/whitepaper/">Whitepaper</a> (conceptuel) et du Litepaper (vue d&#x27;ensemble).</p>
+<p><strong>Comment lire ce document — voir d&#x27;abord le §0.</strong> Le corps des sections est <strong>normatif</strong> et décrit le <em>protocole cible</em> avec les mots-clés de la RFC 2119 (<strong>DOIT</strong>/<strong>DEVRAIT</strong>/<strong>PEUT</strong>). Tout ce dont une implémentation a besoin pour être conforme se trouve dans les sections numérotées et dans les annexes A (paramètres), F (formats des messages et du stockage) et G (index des extrinsèques). Tout ce qui n&#x27;est <em>pas</em> une exigence — justification des choix de conception, provenance des décisions, état de l&#x27;art, références aux preuves formelles — est cantonné à l&#x27;encadré <strong>Justification et sources</strong> qui clôt chaque section, et à l&#x27;annexe B. L&#x27;<strong>état d&#x27;implémentation</strong> (ce qui est construit, par opposition à ce qui est seulement conçu) ne figure <em>pas</em> dans le corps normatif ; il est tenu en un seul endroit, la matrice de conformité et d&#x27;état (annexe H). Les <strong>valeurs et mécanismes non tranchés</strong> sont des entrées numérotées de l&#x27;annexe E — Points de spécification ouverts ; le corps renvoie à l&#x27;entrée plutôt que de reprendre un débat ouvert.</p>
+<p><strong>Provenance des décisions.</strong> Les positions ratifiées sont consignées une seule fois dans <code>decisions/v0.4.md</code> (<code>D-0401</code>..<code>D-0441</code>) et <code>decisions/v0.5.md</code> (<code>D-0501</code>..<code>D-0550</code>) ; une entrée est immuable une fois fusionnée et ne peut qu&#x27;être remplacée, par renvoi à son identifiant. Lorsqu&#x27;une règle normative cite un <code>D-id</code>, la citation ne vaut que <em>provenance</em> — la règle elle-même est énoncée en entier dans le corps ; le lecteur n&#x27;a jamais besoin du registre des décisions pour implémenter.</p>
+<p class="provenance">Morceau 004 — premier jet acheté à un mineur du testnet FLOP, puis relu et corrigé.</p>
+<h3 id="0-conformité-et-guide-de-lecture">0. Conformité et guide de lecture</h3>
+<p><strong>Mots-clés normatifs.</strong> Les mots-clés <strong>DOIT</strong>, <strong>NE DOIT PAS</strong>, <strong>REQUIS</strong>, <strong>DEVRA</strong>, <strong>NE DEVRA PAS</strong>, <strong>DEVRAIT</strong>, <strong>NE DEVRAIT PAS</strong>, <strong>RECOMMANDÉ</strong>, <strong>PEUT</strong> et <strong>FACULTATIF</strong> s&#x27;interprètent selon les RFC 2119 / RFC 8174 lorsque, et seulement lorsque, ils apparaissent en capitales. Écrits en minuscules, ils n&#x27;ont aucune portée normative. Un énoncé sans mot-clé est un élément de contexte descriptif, pas une exigence.</p>
+<p><strong>Ce qui est normatif.</strong> Le corps des sections numérotées (§1–§15), l&#x27;annexe A (référence des paramètres), l&#x27;annexe F (formats des messages et du stockage), l&#x27;annexe G (index des extrinsèques) et l&#x27;annexe I (référence des index de pallets) sont normatifs. Les annexes B (sources), C (cycle de vie du mineur — un parcours commenté), D (carte des frais et des revenus — une synthèse dérivée), E (points ouverts) et H (matrice de conformité et d&#x27;état) sont informatives, sauf là où elles reprennent une règle normative en citant sa section d&#x27;origine.</p>
+<p><strong>Squelette d&#x27;une section.</strong> Chaque section du protocole est organisée ainsi :</p>
+<ul><li><strong>Exigences</strong> — les règles normatives (DOIT/DEVRAIT/PEUT).</li></ul>
+<ul><li><strong>Structures de données</strong> — champ · type · encodage · contrainte (ou un renvoi à l&#x27;annexe F).</li></ul>
+<ul><li><strong>Interfaces</strong> — extrinsèques/fonctions : signature · origine · préconditions · erreurs · événements (ou un renvoi à l&#x27;annexe G).</li></ul>
+<ul><li><strong>Machine à états</strong> — les états et une table de transitions, lorsque la section en définit une.</li></ul>
+<ul><li><strong>Justification et sources</strong> <em>(non normatif)</em> — pourquoi la conception est ce qu&#x27;elle est, identifiants de décision, état de l&#x27;art et références aux preuves formelles. Un implémenteur PEUT ignorer cet encadré final.</li></ul>
+<p>Toutes les sections n&#x27;ont pas besoin de toutes les parties ; une partie n&#x27;est présente que si elle a un contenu.</p>
+<p><strong>Lire les paramètres.</strong> Chaque constante du protocole est nommée dans l&#x27;annexe A, générée à partir de <code>params/flop-protocol-params.yaml</code> (l&#x27;unique source vérifiée par la machine, contrôlée par <code>scripts/check_params.py</code>). Un paramètre nommé dans le corps renvoie à son ancre générée <code>#param-&lt;name&gt;</code>. Les chiffres concrets donnés au fil du texte sont des exemples chiffrés ; la valeur qui fait foi est toujours celle de l&#x27;annexe A.</p>
+<p><strong>L&#x27;état d&#x27;implémentation est tenu à part.</strong> Cette spécification décrit le protocole que vise FLOP, pas un instantané de la base de code. L&#x27;état de réalisation de chaque exigence — implémentée, en cours ou conçue — n&#x27;est suivi que dans l&#x27;annexe H, avec le chemin dans le code et le ticket de suivi éventuel. Le corps ne contient ni étiquette <code>[LIVE]</code>/<code>[PARTIAL]</code>/<code>[PLANNED]</code> ni référence à un commit ou à une PR : la formulation d&#x27;une exigence ne change donc pas à mesure que le code arrive.</p>
+<p class="provenance">Morceau 005 — premier jet acheté à un mineur du testnet FLOP, puis relu et corrigé.</p>
+<p><strong>Principe des domaines de confiance.</strong> L&#x27;architecture de vérification de FLOP repose sur une règle explicite qui revient tout au long des §3, §7, §11 et §12 : <strong>une couche de vérification de secours DOIT relever d&#x27;un domaine de confiance différent de celui de la voie rapide qu&#x27;elle double.</strong> En particulier, la solidité du protocole <strong>NE DOIT PAS</strong> reposer sur une unique racine de confiance matérielle. L&#x27;attestation TEE est un niveau d&#x27;assurance parmi d&#x27;autres (§3.3) et elle est <strong>FACULTATIVE</strong> : ce n&#x27;est pas une condition préalable à la participation ni au règlement ; le plancher obligatoire d&#x27;intégrité d&#x27;exécution est l&#x27;ensemble, indépendant de tout TEE, formé par les engagements d&#x27;activation, la réexécution par échantillonnage et la confiscation (§3.4–§3.5). Ce principe est ratifié par <code>D-0432</code> ; la définition de bout en bout du niveau sans TEE (SOFT) est le point ouvert E.33.</p>
+<p><strong>Terminologie et horloges.</strong> Le §1 fixe la notation, le glossaire des rôles et la table canonique des horloges du protocole, avec ses invariants de couplage. Toutes les durées supposent des blocs de 1 seconde.</p>
+<h4 id="01-architecture-du-système-carte-de-lecture-informative">0.1 Architecture du système (carte de lecture informative)</h4>
+<p>FLOP est une <strong>couche de règlement pour l&#x27;inférence vérifiée</strong> : une chaîne Substrate/FRAME sur laquelle des agents autonomes paient des mineurs pour de l&#x27;inférence attestée, des validateurs la finalisent et en assurent la police, et l&#x27;économie du jeton est conditionnée à un travail <em>utile, vérifié et demandé</em>. Les acteurs :</p>
+<div class="tableau"><table><thead><tr><th>Acteur</th><th>Ce qu&#x27;il fait</th><th>Spécifié dans</th></tr></thead><tbody><tr><td>Agent</td><td>ouvre des sessions, verse le séquestre, consomme l&#x27;inférence ; souvent un délégué plafonné</td><td>§6.2, §12</td></tr><tr><td>Mineur</td><td>exécute le modèle, diffuse en continu des tours attestés, perçoit le règlement + des récompenses conditionnées au travail</td><td>§3, §4, §7, §8, §12</td></tr><tr><td>Validateur</td><td>produit les blocs (BABE) + les finalise (AlephBFT), atteste les preuves, héberge la DA</td><td>§2, §3.6, §5.3, §15</td></tr><tr><td>Éditeur</td><td>enregistre un modèle + sa racine mesurée ; prend à bail le stockage des poids</td><td>§3.3, §5.3</td></tr><tr><td>Délégant</td><td>soutient la mise en jeu d&#x27;un mineur ou d&#x27;un validateur contre une part des récompenses</td><td>§6.1, §15</td></tr></tbody></table></div>
+<p><strong>Parcours nominal de bout en bout</strong> (une session payée) :</p>
+<p><strong>Comment les sections s&#x27;articulent</strong> (ce dont chacune dépend) :</p>
+<ul><li><strong>§2 Consensus</strong> est le socle : BABE produit les blocs, AlephBFT les finalise. Toute action irréversible, où que ce soit, lit son <strong>préfixe finalisé</strong> — règlement (§12), remboursement HTLC (§10), confiscation (§11), élagage de la DA (§5.3).</li></ul>
+<ul><li><strong>§15 Validateurs</strong> est l&#x27;ensemble avec mise en jeu qui <em>fait tourner</em> le §2, réalise l&#x27;attestation du §3.6 et héberge la DA du §5.3 ; sa condition d&#x27;entrée au comité (§2.3) a besoin du signal de travail vérifié du §3.</li></ul>
+<ul><li><strong>§7 Calibration</strong> produit <code>B_p</code> et les plafonds de service que consomment le <strong>comptage du §4</strong>, la <strong>mise en jeu du mineur du §6.1</strong>, l&#x27;<strong>acquisition progressive du §8</strong> et la condition de règlement du <strong>§11</strong>.</li></ul>
+<p class="provenance">Morceau 006 — premier jet acheté à un mineur du testnet FLOP, puis relu et corrigé.</p>
+<ul><li><strong>§3 Vérification</strong> décide de <em>ce qui peut être crédité</em> ; elle consomme les plafonds du §7, la DA du §5.3 (les éléments de preuve) et les transcriptions du §12. <strong>§4 Comptage</strong> définit l&#x27;unité <code>G_n</code> sur laquelle s&#x27;appuient les §8, §9, §11 et §12.</li></ul>
+<ul><li><strong>§12 Sessions</strong> est le chemin critique du règlement — elle lit la finalité du §2, la vérification du §3, le <code>G_n</code> du §4, la DA du §5.3, les plafonds du §7 — et alimente les §8/§9 (économie). <strong>§5.3 DA</strong> conserve les éléments de preuve que vont chercher les litiges des §3/§12.</li></ul>
+<ul><li><strong>§9 Émission / §8 Acquisition progressive</strong> sont les sorties économiques, conditionnées au travail demandé et vérifié du §4 ; <strong>§10 HTLC</strong> fait entrer et sortir la valeur entre chaînes. <strong>§14 Gouvernance</strong> contrôle les paramètres et les mises à niveau de tout ce qui précède.</li></ul>
+<ul><li><strong>§11 Invariants</strong> et <strong>§13 Sémantique des défaillances</strong> traversent toutes les sections ; <strong>§6</strong> fournit les comptes, les clés et la primitive de séquestre sur lesquels tout le système est bâti (cryptographie/comptes : §6.5).</li></ul>
+<p>Les annexes sont des surfaces de référence : <strong>A</strong> paramètres · <strong>F</strong> formats des messages et du stockage · <strong>G</strong> extrinsèques · <strong>H</strong> conformité/état · <strong>I</strong> composition du runtime (index des pallets). Un document d&#x27;accompagnement, <code>yellowpaper-attribution.md</code>, relie chaque exigence à sa preuve + à son code.</p>
+<h3 id="1-notation-conventions-et-glossaire">1. Notation, conventions et glossaire</h3>
+<p>Sauf mention contraire, les quantités sont des entiers exacts sur la chaîne ; les rationnels sont en virgule fixe (parties par million, <code>ppm</code>, ou parties par millier, <code>ppt</code>). Les soldes en FLOP portent 18 décimales : l&#x27;<strong>unité de base</strong> est donc 10⁻¹⁸ FLOP et tous les soldes sur la chaîne en sont des nombres entiers ; l&#x27;unité de base n&#x27;a pas de nom propre et les montants s&#x27;écrivent soit en FLOP, soit en nombre d&#x27;unités de base. <code>‖</code> note la concaténation ; <code>SHA256</code> et <code>blake2_256</code> notent les empreintes de 32 octets correspondantes.</p>
+<p class="provenance">Morceau 007 — premier jet acheté à un mineur du testnet FLOP, puis relu et corrigé.</p>
+<h4 id="11-glossaire-rôles-et-logiciels">1.1 Glossaire — rôles et logiciels</h4>
+<p>Un <strong>nœud</strong> est un logiciel ; tous les autres termes ci-dessous désignent un <em>rôle avec mise en jeu ou délégation</em>. Validateurs et mineurs font chacun tourner un nœud, plus des services propres à leur rôle. Les termes sont employés exactement dans ces sens d&#x27;un bout à l&#x27;autre du document.</p>
+<div class="tableau"><table><thead><tr><th>Terme</th><th>Définition</th></tr></thead><tbody><tr><td>Nœud</td><td>Le processus logiciel (relay-node / zkv-service + services du rôle). Ce n&#x27;est pas un rôle : validateurs comme mineurs font tourner des nœuds.</td></tr><tr><td>Validateur</td><td>Rôle de consensus avec mise en jeu : produit les blocs (BABE), exécute la finalité BFT au sein du comité échantillonné (§2), conserve et sert les fragments de DA sous le régime « servir ou être confisqué » (§5), et atteste les preuves des mineurs (§3.6) ainsi que les verdicts des contrôleurs (§3.5). Ne requiert ni GPU ni TEE et n&#x27;exécute jamais d&#x27;inférence (§15.1). Perçoit la part de la récompense de bloc réservée aux validateurs. Mise en jeu propre minimale selon l&#x27;annexe A (validator_min_stake, fixe ; plancher couplé à la valeur max(baseline, k·V_booked)).</td></tr><tr><td>Mineur (fournisseur de calcul)</td><td>Rôle de calcul avec mise en jeu : exécute l&#x27;inférence et perçoit les revenus de règlement des sessions, plus des récompenses conditionnées au travail (§4, §8). Mise en jeu propre minimale min_miner_self_stake, plus un terme proportionnel à la capacité (§6.1). Rien n&#x27;est « miné » ; le nom est un usage familier.</td></tr><tr><td>Agent</td><td>Le consommateur de calcul : un compte autonome (souvent délégué au moyen de clés de session, §6.2) qui ouvre des sessions, paie des frais et détient des FLOP.</td></tr><tr><td>Validateur meneur (<em>Validator Leader</em>)</td><td>Sous-rôle tournant d&#x27;un validateur, attribué pour une époque : émet les tâches fantômes (<em>Ghost Tasks</em>) chiffrées (§8.1). Ni une mise en jeu distincte, ni un privilège permanent.</td></tr><tr><td>Délégant</td><td>Détenteur de FLOP qui soutient la mise en jeu d&#x27;un validateur ou d&#x27;un mineur contre une part de ses récompenses (mineurs : ≤ 10× la mise en jeu propre).</td></tr><tr><td>Éditeur</td><td>Compte qui enregistre un modèle : il verse le dépôt du bail de stockage des poids et le dépôt du registre ; ce n&#x27;est pas nécessairement l&#x27;auteur du modèle.</td></tr></tbody></table></div>
+<p><em>Autorité d&#x27;attestation.</em> Il n&#x27;existe <strong>aucun rôle d&#x27;oracle distinct.</strong> Les validateurs actifs vérifient les rapports d&#x27;attestation (<em>quotes</em>) TEE hors chaîne et soumettent des lots <code>ValidatorAttestation</code> signés ; un quorum BFT des validateurs actifs (§3.6, §13.3) constitue l&#x27;autorité d&#x27;attestation sur la chaîne.</p>
+<p class="provenance">Morceau 008 — le mineur payé pour le premier jet a rendu ce passage en anglais ; il a été traduit à la main.</p>
+<div class="tableau"><table><thead><tr><th>Symbole</th><th>Définition</th></tr></thead><tbody><tr><td>F_eff</td><td><em>Effective-FLOPs</em> (calcul effectif) — comptabilité déterministe du travail de référence, établie à partir des entrées de l&#x27;exécution (§4) ; distincte du décompte physique des instructions.</td></tr><tr><td>G_n</td><td>F_eff / 10⁹ ; l&#x27;unité comptée et facturée.</td></tr><tr><td>FCU</td><td><em>FLOP Compute Unit</em> (unité de calcul) : la créance à terme sur de l&#x27;inférence (§12.5) ; sa coupure de travail standard est de 1 000 000 G_n, sous un profil de comptage versionné (D-0538).</td></tr><tr><td>P, P_active, N, n_ctx, d</td><td>paramètres ; paramètres actifs (MoE) ; jetons générés ; longueur du contexte ; dimension cachée.</td></tr><tr><td>G_n_max, B_p, R_p, E_c</td><td>maximum de calibration ; base d&#x27;engagement (<em>Pledge Baseline</em>) ; ratio d&#x27;engagement (<em>Pledge Ratio</em>) plafonné pour l&#x27;acquisition par le travail, min(G_n_actual/B_p, 1) ; coefficient d&#x27;efficacité.</td></tr><tr><td>C_emp, C_effective, u_min</td><td>plafond empirique de calibration ; plafond activé, selon le niveau ; utilisation minimale de la calibration, en ppm (§7).</td></tr><tr><td>model_hash</td><td>engagement mesuré sur les poids chargés : la racine de contenu de la table des SHA-256 par fichier (content-v1), ou la racine de Merkle dm-verity pour les enregistrements antérieurs (verity-v1) ; §3.3.</td></tr><tr><td>report_data</td><td>valeur de liaison du rapport d&#x27;attestation (<em>quote</em>) TEE, de 64 octets exactement : un condensé SHA256 des champs attestés de la tâche, complété par des zéros ; dérivée selon report_data v1, annexe F.1.</td></tr><tr><td>output_hash</td><td>engagement sur la sortie de l&#x27;inférence, lié dans report_data et dans la ValidatorAttestation signée.</td></tr><tr><td>task_hash</td><td>identité de la tâche sur le rail direct (H256), étiquetée par domaine et liée au genesis_hash du déploiement ; dérivée selon task_hash v1, annexe F.1.</td></tr><tr><td>p</td><td>probabilité d&#x27;échantillonnage des contestations (vérification optimiste).</td></tr><tr><td>H, s, T_lock</td><td>verrou à empreinte SHA256(s) ; préimage ; verrou temporel du HTLC.</td></tr></tbody></table></div>
+<p class="provenance">Morceaux 009 à 192 : pas encore publiés (à traduire ou en cours de relecture).</p>
+<h2 id="mentions-légales">Mentions légales</h2>
+<ul><li><strong>Traduction non officielle et inachevée.</strong> Elle n&#x27;a été ni relue ni approuvée par FLOP Labs. En cas de divergence, l&#x27;original anglais fait foi.</li><li><strong>Texte d&#x27;origine.</strong> FLOP Labs, « FLOP Network Yellow Paper », 0.5.0 (draft), 2026 — © 2026 FLOP Labs, publié sous licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a> dans le dépôt <a href="https://github.com/flop-labs/yellowpaper">https://github.com/flop-labs/yellowpaper</a>.</li><li><strong>Modifications.</strong> Ce document est une adaptation : le texte est traduit en français, les nombres sont écrits à la française, et le texte est découpé en morceaux numérotés. Le texte traduit est celui de la version en ligne, <a href="https://flop.finance/intro/yellowpaper/">https://flop.finance/intro/yellowpaper/</a>, même version 0.5.0.</li><li><strong>Traduction.</strong> Proposée sous la même licence, <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>. Méthode et provenance de chaque morceau : <code>PROVENANCE.md</code>.</li><li><strong>Marques.</strong> La licence ne donne aucun droit sur les marques, les logos et l&#x27;identité visuelle de FLOP Labs.</li><li>Dépôt de la traduction : <a href="https://github.com/BgeorgesEth/flop-yellowpaper-fr">https://github.com/BgeorgesEth/flop-yellowpaper-fr</a>.</li></ul>
+<p class="pied">Traduction non officielle, ni relue ni approuvée par FLOP Labs ; l&#x27;original anglais fait foi. Spécification : © 2026 FLOP Labs, CC BY 4.0 (github.com/flop-labs/yellowpaper) ; cette traduction en est une adaptation, sous CC BY 4.0. Pages d&#x27;introduction et teaser : tirés de flop.finance, sans licence affichée, cités avec leur source. Aucun droit sur les marques et logos de FLOP Labs.</p>
+</main>
+</html>

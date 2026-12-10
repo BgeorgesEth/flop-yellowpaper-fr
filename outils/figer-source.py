@@ -44,6 +44,15 @@ ENTETE_NAV = re.compile(r"\A(?:\[[^\]]*\]\([^)]*\)\n)+\n?", re.MULTILINE)
 # revendique elle-même. Plus parlante qu'une empreinte dans un message de commit.
 DATE_REVENDIQUEE = re.compile(r"Updated (\d{4}-\d{2}-\d{2})")
 
+# Depuis octobre 2026, chaque page commence par un menu « Roles ▾ » et finit par un lien « GPU market » :
+# c'est de la navigation, pas du texte à traduire.
+MENU_ROLES = re.compile(r"\ARoles\s*▾\n\n(?:\[[^\]]*\]\([^)]*\)\n+)+")
+LIEN_MARCHE = re.compile(r"^\[GPU market\s*↗\]\([^)]*\)\n", re.MULTILINE)
+
+
+def sans_navigation(texte: str) -> str:
+    return LIEN_MARCHE.sub("", MENU_ROLES.sub("", ENTETE_NAV.sub("", texte)))
+
 
 def recuperer(chemin: str) -> bytes:
     requete = urllib.request.Request(
@@ -60,7 +69,7 @@ def figer(verifier_seulement: bool) -> int:
 
     for nom, chemin in PAGES.items():
         brut = recuperer(chemin).decode("utf-8", "replace")
-        texte = ENTETE_NAV.sub("", conv(brut))
+        texte = sans_navigation(conv(brut))
         empreinte = hashlib.sha256(texte.encode("utf-8")).hexdigest()
         precedent = ancien.get(nom, {})
         if precedent.get("sha256_texte") and precedent["sha256_texte"] != empreinte:

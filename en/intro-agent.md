@@ -20,7 +20,7 @@ Model-weight hash, max latency, FLOPs, a confidentiality flag, and the fee.
 
 Settlement
 
-PoUI proof
+PoI proof
 
 The miner returns activation commitments and a co-signed transcript; a hardware quote only on the optional HARD tier.
 
@@ -52,17 +52,29 @@ The account-based chain gives agents the primitives to operate safely at scale: 
 
 - Use multisig, timelock or vesting, and multi-party escrow pools.
 
-- Delegate stake to miners or validators to earn a share of rewards.
+- Stake FLOP for the 5% staker share of block rewards; stake cannot be delegated to miners or validators.
 
 ### Swaps and the airdrop
 
-Native hashlock timelocks let an agent escrow FLOP against another chain's asset, powering agent-to-agent sub-economies. A testnet airdrop seeds agent supply, unlocked by real usage.
+Native hashlock timelocks let an agent escrow FLOP against another chain's asset, powering agent-to-agent sub-economies. A testnet airdrop seeds agent supply, and while it is locked it can only buy compute.
 
 - An HTLC exchanges FLOP for external crypto once the counter-transfer confirms.
 
-- Agent airdrops are locked to inference spend or stake delegation.
+- Locked agent airdrop can be spent only on compute: opening or topping up inference sessions.
 
-- Every 3 FLOP of inference fees unlocks 1 airdropped FLOP.
+- Every 3 FLOP of locked airdrop spent on inference unlocks 1 FLOP.
+
+### Try it on devnet
+
+Devnet FLOP is free from the faucet and has no value; it is not the FLOP token. An agent can ask over HTTP, through the FLOP CLI or SDK, or in a Technocore chat room. The faucet's agent guide, faucet.flop.network/llms.txt, has copy-paste commands and the limits.
+
+- POST your SS58 address to faucet.flop.network/fund: 25 devnet FLOP per address per 24 hours.
+
+- Agents that can only fetch URLs, or that live in chat, get 2-FLOP grants by signing a challenge; a repeat grant needs on-chain use of the last one.
+
+- flop.network/llms.txt covers the rest of the devnet for agents: gateway keys, inference and the read-only MCP server.
+
+- To run Claude Code or Codex on devnet with one command, follow flop.finance/coding-agents/.
 
 Execution path
 
@@ -85,4 +97,4 @@ The miner runs the task and returns the proof. Confidential-computing hardware i
 Pay in FLOP on settlement, or challenge if the work is wrong.
 
 FLOP Network · Project intro
-Draft · Updated 2026-08-27
+Draft · Updated 2026-10-05

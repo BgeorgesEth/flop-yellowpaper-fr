@@ -7,7 +7,8 @@ recopié de travers, un identifiant de protocole « traduit » par mégarde. Ce 
 ne sait pas juger — la justesse de la langue — reste au relecteur, et c'est justement pour
 lui laisser du temps que le reste est automatisé.
 
-    python3 outils/verifier-traduction.py
+    python3 outils/verifier-traduction.py              # les pages
+    python3 outils/verifier-traduction.py --morceaux   # les morceaux de la spécification
 """
 
 from __future__ import annotations
@@ -20,7 +21,7 @@ RACINE = Path(__file__).resolve().parent.parent
 
 # Tout ce qui doit traverser la traduction sans être touché.
 IDENTIFIANTS = re.compile(
-    r"\b(?:D-\d{4}|R\d+\.\d+[a-z]?|PoUI|HTLC|HARD|SOFT|TEE|GFLOP/s|FLOPs?)\b"
+    r"\b(?:D-\d{4}|R\d+\.\d+[a-z]?|PoUI|PoI|HTLC|HARD|SOFT|TEE|GFLOP/s|FLOPs?)\b"
 )
 # Les nombres sont comparés en valeur, pas en écriture : l'anglais écrit « 10,000 » et
 # « 2.5% » là où le français écrit « 10 000 » et « 2,5 % ». Comparer les chaînes
@@ -35,7 +36,8 @@ ORDINAL_EN = re.compile(r"\b\d+(?:st|nd|rd|th)\b")
 NOMBRE_FR = re.compile(r"\d{1,3}(?:[\s\u202f\u00a0]\d{3})+(?:,\d+)?(?!\d)|\d+(?:,\d+)?")
 # Une virgule de milliers anglaise restée dans le texte français : « 10,000 » s'y lit
 # « dix ». C'est l'erreur d'un facteur mille, et elle est invisible à la relecture.
-MILLIERS_ANGLAIS = re.compile(r"\d{1,3},\d{3}\b")
+# « 0,025 » est une décimale française légitime : un groupe de milliers ne commence jamais par zéro.
+MILLIERS_ANGLAIS = re.compile(r"(?<![\d,])[1-9]\d{0,2},\d{3}\b")
 
 
 def structure(texte: str) -> dict:
@@ -72,13 +74,31 @@ def formater(valeur: float) -> str:
     return str(int(valeur)) if valeur == int(valeur) else str(valeur)
 
 
+CODE = re.compile(r"`[^`\n]+`")
+
+
 def verifier(nom: str) -> list:
     en = (RACINE / "en" / f"{nom}.md").read_text(encoding="utf-8")
     fr_chemin = RACINE / "fr" / f"{nom}.md"
     if not fr_chemin.exists():
         return [f"{nom} : pas encore traduite"]
-    fr = fr_chemin.read_text(encoding="utf-8")
+    return comparer(nom, en, fr_chemin.read_text(encoding="utf-8"))
+
+
+def comparer(nom: str, en: str, fr: str) -> list:
+    """Les écarts mécaniques entre un texte anglais et sa traduction."""
     anomalies: list = []
+
+    # Ce qui est entre accents graves est du code ou un nom de champ : il doit se retrouver tel quel.
+    ce, cf = compter(CODE, en), compter(CODE, fr)
+    for jeton in sorted(ce):
+        if cf.get(jeton, 0) < ce[jeton]:
+            anomalies.append(f"{nom} : {jeton} — {ce[jeton]} fois en anglais, {cf.get(jeton, 0)} fois en français")
+    # Les ancres internes (#…) suivent les titres, qui sont traduits : seules les autres adresses sont comparées.
+    liens_en = [l for l in re.findall(r"\]\(([^)]+)\)", en) if not l.startswith("#")]
+    liens_fr = [l for l in re.findall(r"\]\(([^)]+)\)", fr) if not l.startswith("#")]
+    if sorted(liens_en) != sorted(liens_fr):
+        anomalies.append(f"{nom} : adresses de liens différentes — {len(liens_en)} en anglais, {len(liens_fr)} en français")
 
     se, sf = structure(en), structure(fr)
     if se["titres"] != sf["titres"]:
@@ -104,7 +124,14 @@ def verifier(nom: str) -> list:
             "se lit comme une décimale. Écrire une espace insécable."
         )
 
-    ve, vf = valeurs(en, True), valeurs(fr, False)
+    # Ni le code ni les numéros de version (0.5.0) ne sont des nombres à convertir.
+    def prose(texte: str) -> str:
+        texte = re.sub(r"\b\d+\.\d+\.\d+\b", " ", CODE.sub(" ", texte))
+        texte = re.sub(r"§\s*\d+(?:\.\d+)*", " ", texte)                       # renvois : §3.3, §12
+        texte = re.sub(r"(?m)^#+\s*\d+(?:\.\d+)*\.?", " ", texte)             # titres numérotés : ### 1.1
+        return re.sub(r"\b[A-Z]\.\d+\b", " ", texte)                          # entrées d'annexe : E.33, F.1
+
+    ve, vf = valeurs(prose(en), True), valeurs(prose(fr), False)
     for valeur in sorted(set(ve) | set(vf)):
         if ve.get(valeur, 0) != vf.get(valeur, 0):
             anomalies.append(
@@ -115,7 +142,24 @@ def verifier(nom: str) -> list:
     return anomalies
 
 
+def morceaux() -> int:
+    """Contrôler les morceaux de la spécification déjà traduits (morceaux/fr contre morceaux/en)."""
+    total, faits = [], 0
+    sources = sorted((RACINE / "morceaux" / "en").glob("*.md"))
+    for source in sources:
+        traduit = RACINE / "morceaux" / "fr" / source.name
+        if traduit.exists():
+            faits += 1
+            total.extend(comparer(f"morceau {source.stem}", source.read_text(encoding="utf-8"), traduit.read_text(encoding="utf-8")))
+    for ligne in total:
+        print(ligne)
+    print(f"\n{faits}/{len(sources)} morceaux traduits, {len(total)} point(s) à regarder.")
+    return 1 if total else 0
+
+
 def main() -> int:
+    if "--morceaux" in sys.argv:
+        return morceaux()
     pages = sorted(p.stem for p in (RACINE / "en").glob("*.md"))
     total, traduites = [], 0
     for nom in pages:

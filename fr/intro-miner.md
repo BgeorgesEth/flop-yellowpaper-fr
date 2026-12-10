@@ -48,7 +48,7 @@ Note de protocole
 Les mineurs dont le matériel en est capable acceptent une demande de session et ouvrent
 une connexion sécurisée et privée avec l'agent. Chaque session laisse des engagements
 d'activation et une transcription cosignée ; ces preuves constituent la preuve d'inférence
-utile que les validateurs enregistrent et que des contestataires peuvent auditer.
+que les validateurs enregistrent et que des contestataires peuvent auditer.
 
 - Accepter un canal de calcul qui fixe le modèle, le SLA, la politique de preuve et le
   paiement sous séquestre.
@@ -115,19 +115,21 @@ capacité — ce n'est pas un rendement fixe du réseau.
   location ou propriété et la trajectoire de concurrence du réseau, puis lisez la
   fourchette plutôt qu'un chiffre unique.
 
-### Mise en jeu, délégation et confiscation
+### Mise en jeu et confiscation
 
 Devenir mineur exige une mise en jeu propre de base de 10 000 FLOP, plus une caution
 d'exposition en capacité qui croît linéairement avec le calcul que vous êtes calibré pour
 servir. Ce second terme n'est pas plafonné — le plafonner rendrait la fraude rentable pour
-les plus gros mineurs. Le taux est encore en cours de réconciliation économique :
-dimensionnez un parc d'après l'exigence en vigueur, et non d'après un coefficient publié.
+les plus gros mineurs. Le taux en vigueur (D-0541) est d'environ 0,025 FLOP par `G_n`/s
+calibré : une H100 calibrée à 400 000 `G_n`/s immobilise donc environ 20 000 FLOP, base
+comprise ; interrogez l'exigence en vigueur pour votre compte calibré avant de dimensionner
+un parc.
 
 - Interrogez la chaîne pour connaître l'exigence de mise en jeu en vigueur sur votre compte
   de mineur calibré, avant d'engager du matériel.
 
-- La délégation avec commission du mineur est spécifiée, mais les récompenses de bloc et
-  les paiements de session se règlent aujourd'hui directement sur le compte du mineur.
+- La mise en jeu d'un mineur est uniquement une mise en jeu propre : il n'y a ni mise
+  déléguée ni commission du mineur.
 
 - Une fraude prouvée peut confisquer jusqu'à 100 % de la mise et inscrire l'identité du
   mineur sur liste noire.
@@ -142,11 +144,12 @@ Teaser porte les chiffres du pool.
 - Les agents peuvent contester un résultat ; le réseau met en œuvre un mécanisme pour
   trancher.
 
-- La conversion du testnet pondère le plus fortement le calcul vérifié, avec des poids plus
-  faibles pour les tâches menées à terme et les jours d'activité.
-
-- Les dotations d'exécution s'acquièrent linéairement sur 90 jours ; la cérémonie de
-  distribution de la genèse n'est pas encore en place.
+- Ratifié (D-0517, D-0527) : un quart de la dotation d'airdrop d'un mineur est liquide à la
+  genèse, et le reste se débloque à raison d'un FLOP par FLOP que le mineur gagne sur le
+  mainnet, récompenses de bloc comme frais d'inférence, sans limite de temps ; le solde
+  bloqué peut servir de mise en jeu du mineur. L'environnement d'exécution fait encore
+  acquérir les dotations d'airdrop selon une courbe linéaire de 90 jours, et la cérémonie
+  de distribution de la genèse n'est pas encore en place.
 
 Chemin d'exécution
 
@@ -162,7 +165,7 @@ Accepter la session d'un agent et ouvrir une connexion sécurisée et privée.
 
 03 / Preuve
 
-Exécuter l'inférence et soumettre la preuve d'inférence utile : engagements d'activation et
+Exécuter l'inférence et soumettre la preuve d'inférence : engagements d'activation et
 transcription cosignée, plus une attestation matérielle si vous exploitez le niveau
 facultatif `HARD`.
 
@@ -172,4 +175,4 @@ Les validateurs enregistrent la preuve ; vous gagnez le paiement de session et u
 la récompense de bloc.
 
 FLOP Network · Présentation du projet
-Provisoire · Mis à jour le 2026-08-27
+Provisoire · Mis à jour le 2026-10-05

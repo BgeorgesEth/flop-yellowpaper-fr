@@ -36,7 +36,7 @@ Protocol brief
 
 ### How mining works
 
-Miners with capable hardware accept a session request and open a secure, private connection with the agent. Each session leaves activation commitments and a co-signed transcript; that evidence is the proof of useful inference validators record and challengers can audit.
+Miners with capable hardware accept a session request and open a secure, private connection with the agent. Each session leaves activation commitments and a co-signed transcript; that evidence is the proof of inference validators record and challengers can audit.
 
 - Accept a compute channel that pins the model, SLA, proof policy, and escrowed payment.
 
@@ -70,13 +70,13 @@ Operator return is session payments plus block rewards, less capacity cost. The 
 
 - Size your own case on the Revenue model page: set the fleet, the rent-or-own basis, and the network competition path, then read the range rather than a single number.
 
-### Stake, delegation, and slashing
+### Stake and slashing
 
-Becoming a miner requires a 10,000 FLOP base self-stake plus a capacity exposure bond that scales linearly with the compute you are calibrated to serve. There is no cap on that term — capping it would make fraud profitable for the largest miners. The rate is still under economic reconciliation, so size a fleet against the live requirement rather than a published coefficient.
+Becoming a miner requires a 10,000 FLOP base self-stake plus a capacity exposure bond that scales linearly with the compute you are calibrated to serve. There is no cap on that term — capping it would make fraud profitable for the largest miners. The live rate (D-0541) is about 0.025 FLOP per calibrated G_n/s, so one H100 calibrated at 400,000 G_n/s bonds about 20,000 FLOP including the base; query the live requirement for your calibrated account before sizing a fleet.
 
 - Query the chain for the current stake requirement on your calibrated miner account before committing hardware.
 
-- Delegation with miner commission is specified, but block rewards and session payments currently settle straight to the miner account.
+- Miner stake is self-stake only: there is no delegated stake and no miner commission.
 
 - Proven fraud can slash up to 100% of stake and blacklist the miner identity.
 
@@ -86,9 +86,7 @@ If an agent believes a task was not completed as requested, it can challenge the
 
 - Agents can challenge a result; the network runs a mechanism to adjudicate.
 
-- Testnet conversion weights verified compute most heavily, with smaller weights for completed jobs and active days.
-
-- Runtime grants vest linearly over 90 days; the genesis distribution ceremony is not yet wired.
+- Ratified (D-0517, D-0527): a quarter of a miner's airdrop grant is liquid at genesis, and the rest unlocks one FLOP per FLOP the miner earns on mainnet, block rewards and inference fees alike, with no time limit; the locked balance can be posted as the miner's stake. The runtime still vests airdrop grants on a 90-day linear curve, and the genesis distribution ceremony is not yet wired.
 
 Execution path
 
@@ -104,11 +102,11 @@ Accept an agent's session and open a secure, private connection.
 
 03 / Prove
 
-Run the inference and submit the proof of useful inference: activation commitments and a co-signed transcript, plus a hardware quote if you run the optional HARD tier.
+Run the inference and submit the proof of inference: activation commitments and a co-signed transcript, plus a hardware quote if you run the optional HARD tier.
 
 04 / Earn
 
 Validators record the proof; you earn the session payment and a share of the block reward.
 
 FLOP Network · Project intro
-Draft · Updated 2026-08-27
+Draft · Updated 2026-10-05

@@ -15,7 +15,11 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import mentions  # noqa: E402
 
 RACINE = Path(__file__).resolve().parent.parent
 
@@ -142,9 +146,10 @@ def main() -> int:
     morceaux = [
         "# FLOP Network — documentation en français",
         "",
-        "> Traduction non officielle et en cours. En cas de divergence, **l'original "
-        "anglais fait foi**. Chaque partie indique la page exacte dont elle est tirée et "
-        "l'empreinte du texte traduit.",
+        f"> {mentions.BANDEAU} Ce document réunit les quatre pages d'introduction du site "
+        "flop.finance ; chaque partie indique la page exacte dont elle est tirée et l'empreinte du "
+        "texte traduit. Les [mentions légales](#mentions-légales) sont en fin de document. La "
+        "spécification, en cours de traduction, se lit dans `SPECIFICATION-fr.md`.",
         "",
     ]
 
@@ -185,6 +190,8 @@ def main() -> int:
             "\n---\n\n## Parties à venir\n\n"
             + "\n".join(f"- **{titre}** — `{nom}`" for nom, titre in manquantes)
         )
+
+    morceaux.append("\n---\n\n" + mentions.PIED_INTRODUCTION)
 
     sortie = RACINE / "FLOP-fr.md"
     sortie.write_text("\n".join(morceaux).rstrip() + "\n", encoding="utf-8")

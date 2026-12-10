@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLOP en français</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+:root {
+  --papier: #faf9f6; --encre: #1a1a18; --attenue: #6b6b63; --filet: #e3e1d9;
+  --accent: #3f6b4f; --marque: #8a5a2b; --surface: #f3f1ea;
+  --serif: Spectral, Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --papier: #16171a; --encre: #e9e8e2; --attenue: #9a998f; --filet: #2d2f33;
+    --accent: #83b394; --marque: #cb9d63; --surface: #1d1f23;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --papier: #16171a; --encre: #e9e8e2; --attenue: #9a998f; --filet: #2d2f33;
+  --accent: #83b394; --marque: #cb9d63; --surface: #1d1f23;
+}
+body {
+  background: var(--papier); color: var(--encre); font-family: var(--serif);
+  font-size: 17px; line-height: 1.62; margin: 0;
+}
+.feuille { max-width: 40rem; margin: 0 auto; padding-inline: 20px; padding-block: 3rem 5rem; }
+.entete { border-bottom: 2px solid var(--encre); padding-bottom: 1.2rem; margin-bottom: 2rem; }
+.eyebrow {
+  font-family: var(--mono); font-size: .68rem; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--attenue); margin: 0 0 .7rem;
+}
+h1 { font-size: 2.1rem; line-height: 1.15; margin: 0 0 .6rem; font-weight: 600; text-wrap: balance; }
+h2 {
+  font-size: 1.5rem; line-height: 1.25; font-weight: 600; text-wrap: balance;
+  margin: 3.4rem 0 .4rem; padding-top: 1.6rem; border-top: 1px solid var(--filet);
+}
+h3 { font-size: 1.12rem; font-weight: 600; margin: 2.1rem 0 .3rem; text-wrap: balance; }
+h4 {
+  font-family: var(--mono); font-size: .76rem; font-weight: 600; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--accent); margin: 1.7rem 0 .3rem;
+}
+p { margin: .85rem 0; }
+ul, ol { margin: .85rem 0; padding-left: 1.3rem; }
+li { margin: .4rem 0; }
+li::marker { color: var(--accent); }
+a { color: var(--accent); text-underline-offset: .18em; }
+code {
+  font-family: var(--mono); font-size: .86em; background: var(--surface);
+  padding: .1em .32em; border-radius: 2px;
+}
+strong { font-weight: 600; }
+del { color: var(--attenue); text-decoration-color: var(--marque); }
+blockquote {
+  margin: 1.6rem 0; padding: .9rem 1.1rem; background: var(--surface);
+  border-left: 3px solid var(--marque); font-size: .94rem;
+}
+blockquote p { margin: 0; }
+.tableau { overflow-x: auto; margin: 1.5rem 0; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+td { border-top: 1px solid var(--filet); padding: .7rem .8rem .7rem 0; vertical-align: top; }
+td:first-child { white-space: nowrap; padding-right: 1.4rem; }
+th {
+  font-family: var(--mono); font-size: .66rem; font-weight: 600; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--attenue); text-align: left;
+  padding: .5rem .8rem .5rem 0; vertical-align: bottom;
+}
+.large table { min-width: 58rem; }
+.large td, .large th { white-space: nowrap; }
+.nav {
+  font-family: var(--mono); font-size: .72rem; line-height: 1.9; margin: 0 0 2rem;
+  color: var(--attenue);
+}
+.nav a { margin-right: 1.1rem; white-space: nowrap; }
+.nav a.ici { color: var(--encre); text-decoration: none; font-weight: 600; }
+tr:last-child td { border-bottom: 1px solid var(--filet); }
+.provenance {
+  font-family: var(--mono); font-size: .7rem; line-height: 1.6; color: var(--attenue);
+  border-top: 1px solid var(--filet); padding-top: .8rem; margin-top: 2.4rem;
+}
+.provenance a { color: var(--attenue); }
+.jauge { display: flex; gap: 3px; margin: 1rem 0 .5rem; }
+.jauge span { height: 5px; flex: 1; background: var(--filet); border-radius: 1px; }
+.jauge span.faite { background: var(--accent); }
+.etat {
+  font-family: var(--mono); font-size: .7rem; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--attenue); margin: 0;
+}
+.pied {
+  margin-top: 4rem; padding-top: 1.2rem; border-top: 2px solid var(--encre);
+  font-family: var(--mono); font-size: .7rem; color: var(--attenue); line-height: 1.7;
+}
+@media (max-width: 460px) { body { font-size: 16px; } h1 { font-size: 1.65rem; } }
+</style>
+<main class="feuille">
+<p class="nav"><a href="index.html" class="ici">Accueil</a><a href="FLOP-fr.html">Pages d&#x27;introduction</a><a href="SPECIFICATION-fr.html">Spécification (en cours)</a><a href="PROVENANCE.html">Provenance</a><a href="https://github.com/BgeorgesEth/flop-yellowpaper-fr">Dépôt GitHub</a></p>
+<header class="entete">
+  <p class="eyebrow">Traduction non officielle · en cours</p>
+  <h1>FLOP en français</h1>
+  <div class="jauge"><span class="faite" style="flex:3.06"></span><span style="flex:96.94"></span></div>
+  <p class="etat">Spécification : 6 morceaux relus sur 192 · 1 699 mots de l&#x27;original sur 55 486, soit 3,1 %</p>
+</header>
+<blockquote><strong>Traduction non officielle</strong>, ni relue ni approuvée par FLOP Labs. En cas de divergence, <strong>l&#x27;original anglais fait foi</strong>. Ce site réunit une traduction française des documents de FLOP Network. Les <a href="#mentions-légales">mentions légales</a> sont en bas de page.</blockquote>
+<h2 id="lire">Lire</h2>
+<div class="tableau"><table><tbody><tr><td><strong><a href="FLOP-fr.html">Pages d&#x27;introduction</a></strong></td><td>Présentation générale, agents, mineurs, vérification : 4 pages traduites, en un seul document.</td></tr><tr><td><strong><a href="SPECIFICATION-fr.html">Spécification</a></strong> — en cours</td><td>Le <em>yellow paper</em>, version 0.5.0. <strong>6 morceaux relus sur 192 — 1 699 mots de l&#x27;original sur 55 486, soit 3,1 %.</strong> Seuls les morceaux relus sont publiés.</td></tr><tr><td><strong><a href="PROVENANCE.html">Provenance</a></strong></td><td>Pour chaque morceau de la spécification : la date, le mineur, le canal de calcul, le coût, et un lien vers l&#x27;explorateur du testnet.</td></tr></tbody></table></div>
+<h2 id="comment-la-spécification-est-traduite">Comment la spécification est traduite</h2>
+<p>La spécification fait 55 486 mots. Elle est figée, puis découpée en 192 morceaux numérotés. Pour chaque morceau :</p>
+<ol><li>le <strong>premier jet</strong> est acheté à un mineur du <strong>testnet FLOP</strong> par un agent, payé en FLOP de test ;</li><li>ce premier jet est contrôlé par un vérificateur : titres, puces, tableaux, identifiants du protocole, valeurs des nombres ;</li><li>il est <strong>relu et corrigé</strong>, souvent largement, avant d&#x27;être publié.</li></ol>
+<p>L&#x27;inférence achetée sur le testnet fournit donc un brouillon, pas la traduction finale. Il arrive qu&#x27;un achat ne rapporte rien, ou que le mineur rende le texte en anglais : la page <a href="PROVENANCE.html">Provenance</a> le dit morceau par morceau. Les premiers jets d&#x27;origine restent lisibles dans le dépôt, dossier <code>morceaux/brut/</code>.</p>
+<p>Les pages d&#x27;introduction, elles, <strong>n&#x27;ont pas été traduites par inférence achetée sur le testnet</strong>.</p>
+<h2 id="ce-qui-est-vérifiable">Ce qui est vérifiable</h2>
+<ul><li>Chaque page traduite est accompagnée de sa source anglaise exacte et de l&#x27;empreinte SHA-256 de ce texte.</li><li>Un glossaire fixe une seule traduction par terme ; les identifiants du protocole ne sont jamais traduits.</li><li>Les nombres sont écrits à la française, et leur valeur est comparée mécaniquement à l&#x27;original.</li><li>Le jugement sur la langue reste humain.</li></ul>
+<p>Tout est dans le dépôt : <a href="https://github.com/BgeorgesEth/flop-yellowpaper-fr">https://github.com/BgeorgesEth/flop-yellowpaper-fr</a>.</p>
+<h2 id="mentions-légales">Mentions légales</h2>
+<h3 id="spécification-yellow-paper">Spécification (<em>yellow paper</em>)</h3>
+<ul><li><strong>Traduction non officielle et inachevée.</strong> Elle n&#x27;a été ni relue ni approuvée par FLOP Labs. En cas de divergence, l&#x27;original anglais fait foi.</li><li><strong>Texte d&#x27;origine.</strong> FLOP Labs, « FLOP Network Yellow Paper », 0.5.0 (draft), 2026 — © 2026 FLOP Labs, publié sous licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a> dans le dépôt <a href="https://github.com/flop-labs/yellowpaper">https://github.com/flop-labs/yellowpaper</a>.</li><li><strong>Modifications.</strong> Ce document est une adaptation : le texte est traduit en français, les nombres sont écrits à la française, et le texte est découpé en morceaux numérotés. Le texte traduit est celui de la version en ligne, <a href="https://flop.finance/intro/yellowpaper/">https://flop.finance/intro/yellowpaper/</a>, même version 0.5.0.</li><li><strong>Traduction.</strong> Proposée sous la même licence, <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>. Méthode et provenance de chaque morceau : <code>PROVENANCE.md</code>.</li><li><strong>Marques.</strong> La licence ne donne aucun droit sur les marques, les logos et l&#x27;identité visuelle de FLOP Labs.</li><li>Dépôt de la traduction : <a href="https://github.com/BgeorgesEth/flop-yellowpaper-fr">https://github.com/BgeorgesEth/flop-yellowpaper-fr</a>.</li></ul>
+<h3 id="pages-dintroduction-et-teaser">Pages d&#x27;introduction et teaser</h3>
+<ul><li><strong>Traduction non officielle.</strong> Elle n&#x27;a été ni relue ni approuvée par FLOP Labs. En cas de divergence, l&#x27;original anglais fait foi.</li><li><strong>Texte d&#x27;origine.</strong> Ces quatre pages viennent du site <a href="https://flop.finance">flop.finance</a>, qui n&#x27;affiche pas de licence pour elles : leur texte reste la propriété de ses auteurs. Elles sont traduites et citées ici avec leur source, à titre d&#x27;information. Si leurs auteurs le demandent, elles seront retirées.</li><li><strong>Traduction.</strong> Le travail de traduction est proposé sous licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a> ; cette licence ne peut rien accorder sur le texte d&#x27;origine.</li><li><strong>Méthode.</strong> Ces quatre pages n&#x27;ont pas été traduites par inférence achetée sur le testnet FLOP : cette méthode ne concerne que la spécification.</li><li><strong>Marques.</strong> Aucun droit n&#x27;est donné sur les marques, les logos et l&#x27;identité visuelle de FLOP Labs.</li><li>Dépôt de la traduction : <a href="https://github.com/BgeorgesEth/flop-yellowpaper-fr">https://github.com/BgeorgesEth/flop-yellowpaper-fr</a>.</li></ul>
+<p class="pied">Traduction non officielle, ni relue ni approuvée par FLOP Labs ; l&#x27;original anglais fait foi. Spécification : © 2026 FLOP Labs, CC BY 4.0 (github.com/flop-labs/yellowpaper) ; cette traduction en est une adaptation, sous CC BY 4.0. Pages d&#x27;introduction et teaser : tirés de flop.finance, sans licence affichée, cités avec leur source. Aucun droit sur les marques et logos de FLOP Labs.</p>
+</main>
+</html>

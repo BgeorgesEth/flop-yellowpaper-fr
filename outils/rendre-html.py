@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: CC-BY-4.0
-"""Rendre FLOP-fr.md en une page HTML autonome.
+"""Rendre les documents assemblés en pages HTML autonomes, et écrire la page d'accueil.
 
 Le rendu est un script, pas une mise en page recopiée à la main : chaque partie traduite
-s'ajoute au markdown, on relance, et la page est à jour. C'est la condition pour qu'il
-n'existe qu'un seul document à lire.
+s'ajoute au markdown, on relance, et les pages sont à jour. Quatre pages sortent d'ici :
+`index.html` (l'accueil, celui que GitHub Pages sert), `FLOP-fr.html` (les pages
+d'introduction), `SPECIFICATION-fr.html` (les morceaux relus de la spécification, marqués
+« en cours ») et `PROVENANCE.html`.
 
-    python3 outils/assembler.py && python3 outils/rendre-html.py
+    python3 outils/assembler.py && python3 outils/assembler-spec.py && python3 outils/rendre-html.py
 """
 
 from __future__ import annotations
@@ -14,7 +16,12 @@ from __future__ import annotations
 import html
 import json
 import re
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import avancement  # noqa: E402
+import mentions  # noqa: E402
 
 RACINE = Path(__file__).resolve().parent.parent
 
@@ -44,6 +51,8 @@ def en_ligne(texte: str) -> str:
     reste = re.sub(r"`([^`]+)`", mettre_de_cote, reste)
     for motif, remplacement in EN_LIGNE[1:]:
         reste = motif.sub(remplacement, reste)
+    # Une adresse entre chevrons, « <https://…> », est un lien dont le texte est l'adresse.
+    reste = re.sub(r"&lt;(https?://[^\s&]+)&gt;", r'<a href="\1">\1</a>', reste)
     reste = re.sub(r"\x00(\d+)\x00", lambda m: codes[int(m.group(1))], reste)
     morceaux.append(reste)
     # Replier les retours à la ligne du markdown. On ne touche qu'aux espaces ordinaires :
@@ -78,13 +87,21 @@ def rendre(markdown: str) -> str:
         if bloc.startswith("|"):
             lignes = [l for l in bloc.splitlines() if l.strip().startswith("|")]
             cellules = [[c.strip() for c in l.strip().strip("|").split(" | ")] for l in lignes]
-            cellules = [c for c in cellules if not all(re.fullmatch(r"-{2,}", x.strip()) for x in c)]
+            cellules = [c for c in cellules if not all(re.fullmatch(r":?-{2,}:?", x.strip()) for x in c)]
             entete_vide = all(not c for c in cellules[0]) if cellules else False
-            rangs = cellules[1:] if entete_vide else cellules
+            # Une première ligne suivie d'une ligne de tirets est un en-tête de colonnes.
+            a_entete = (len(lignes) > 1 and not entete_vide
+                        and re.fullmatch(r"[\s|:-]+", lignes[1]) and "-" in lignes[1])
+            rangs = cellules[1:] if (entete_vide or a_entete) else cellules
+            tete = ""
+            if a_entete:
+                tete = "<thead><tr>" + "".join(f"<th>{en_ligne(c)}</th>" for c in cellules[0]) + "</tr></thead>"
             corps = "".join(
                 "<tr>" + "".join(f"<td>{en_ligne(c)}</td>" for c in rang) + "</tr>" for rang in rangs
             )
-            sortie.append(f'<div class="tableau"><table><tbody>{corps}</tbody></table></div>')
+            # Un tableau à nombreuses colonnes défile de côté plutôt que de s'écraser.
+            classe = "tableau large" if cellules and len(cellules[0]) > 5 else "tableau"
+            sortie.append(f'<div class="{classe}"><table>{tete}<tbody>{corps}</tbody></table></div>')
             continue
         if re.match(r"^\s*(?:[-*]|\d+\.) ", bloc):
             ordonnee = bool(re.match(r"^\s*\d+\. ", bloc))
@@ -98,7 +115,11 @@ def rendre(markdown: str) -> str:
     return "\n".join(sortie)
 
 
-GABARIT = """<title>FLOP en français</title>
+GABARIT = """<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITRE__</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap">
 <style>
 :root {
@@ -159,6 +180,19 @@ blockquote p { margin: 0; }
 table { border-collapse: collapse; width: 100%; font-size: .92rem; }
 td { border-top: 1px solid var(--filet); padding: .7rem .8rem .7rem 0; vertical-align: top; }
 td:first-child { white-space: nowrap; padding-right: 1.4rem; }
+th {
+  font-family: var(--mono); font-size: .66rem; font-weight: 600; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--attenue); text-align: left;
+  padding: .5rem .8rem .5rem 0; vertical-align: bottom;
+}
+.large table { min-width: 58rem; }
+.large td, .large th { white-space: nowrap; }
+.nav {
+  font-family: var(--mono); font-size: .72rem; line-height: 1.9; margin: 0 0 2rem;
+  color: var(--attenue);
+}
+.nav a { margin-right: 1.1rem; white-space: nowrap; }
+.nav a.ici { color: var(--encre); text-decoration: none; font-weight: 600; }
 tr:last-child td { border-bottom: 1px solid var(--filet); }
 .provenance {
   font-family: var(--mono); font-size: .7rem; line-height: 1.6; color: var(--attenue);
@@ -179,43 +213,136 @@ tr:last-child td { border-bottom: 1px solid var(--filet); }
 @media (max-width: 460px) { body { font-size: 16px; } h1 { font-size: 1.65rem; } }
 </style>
 <main class="feuille">
+<p class="nav">__NAV__</p>
 <header class="entete">
-  <p class="eyebrow">Traduction non officielle · en cours</p>
-  <h1>FLOP Network — documentation en français</h1>
+  <p class="eyebrow">__SURTITRE__</p>
+  <h1>__H1__</h1>
   <div class="jauge">__JAUGE__</div>
   <p class="etat">__ETAT__</p>
 </header>
+__AVIS__
 __CORPS__
 <p class="pied">__PIED__</p>
 </main>
+</html>
+"""
+
+# Les pages du site, dans l'ordre du menu. La page d'accueil s'appelle index.html : c'est le
+# nom que GitHub Pages sert à l'adresse du site.
+PAGES = (
+    ("index.html", "Accueil"),
+    ("FLOP-fr.html", "Pages d'introduction"),
+    ("SPECIFICATION-fr.html", "Spécification (en cours)"),
+    ("PROVENANCE.html", "Provenance"),
+)
+
+
+def menu(ici: str) -> str:
+    liens = []
+    for nom, titre in PAGES:
+        classe = ' class="ici"' if nom == ici else ""
+        liens.append(f'<a href="{nom}"{classe}>{html.escape(titre)}</a>')
+    liens.append(f'<a href="{mentions.DEPOT}">Dépôt GitHub</a>')
+    return "".join(liens)
+
+
+def jauge_part(pourcent: float) -> str:
+    """Une barre dont la partie pleine a la largeur exacte de l'avancement."""
+    fait = max(0.0, min(100.0, pourcent))
+    return f'<span class="faite" style="flex:{fait:.2f}"></span><span style="flex:{100 - fait:.2f}"></span>'
+
+
+def ecrire(nom: str, markdown: str, surtitre: str, jauge: str, etat: str) -> None:
+    """Rendre un document markdown : son titre et son premier encadré vont dans l'en-tête."""
+    titre = markdown.split("\n", 1)[0].lstrip("# ").strip()
+    corps = markdown.split("\n", 1)[1]
+    avis = re.search(r"^> (.+)$", corps, flags=re.MULTILINE)
+    corps = re.sub(r"^> .+$", "", corps, count=1, flags=re.MULTILINE)
+    page = (GABARIT.replace("__CORPS__", rendre(corps))
+                   .replace("__AVIS__", f"<blockquote>{en_ligne(avis.group(1))}</blockquote>" if avis else "")
+                   .replace("__TITRE__", html.escape(titre))
+                   .replace("__H1__", en_ligne(titre))
+                   .replace("__SURTITRE__", html.escape(surtitre))
+                   .replace("__NAV__", menu(nom))
+                   .replace("__JAUGE__", jauge)
+                   .replace("__ETAT__", html.escape(etat))
+                   .replace("__PIED__", html.escape(mentions.PIED_COURT)))
+    (RACINE / nom).write_text(page, encoding="utf-8")
+    print(f"{nom} — {len(page) // 1024} Ko")
+
+
+def accueil(bilan: dict, introductions: int) -> str:
+    """Le texte de la page d'accueil, en markdown, rendu comme le reste."""
+    return f"""# FLOP en français
+
+> {mentions.BANDEAU} Ce site réunit une traduction française des documents de FLOP Network. Les [mentions légales](#mentions-légales) sont en bas de page.
+
+## Lire
+
+| | |
+| --- | --- |
+| **[Pages d'introduction](FLOP-fr.html)** | Présentation générale, agents, mineurs, vérification : {introductions} pages traduites, en un seul document. |
+| **[Spécification](SPECIFICATION-fr.html)** — en cours | Le *yellow paper*, version 0.5.0. **{avancement.phrase(bilan)}.** Seuls les morceaux relus sont publiés. |
+| **[Provenance](PROVENANCE.html)** | Pour chaque morceau de la spécification : la date, le mineur, le canal de calcul, le coût, et un lien vers l'explorateur du testnet. |
+
+## Comment la spécification est traduite
+
+La spécification fait {avancement.nombre(bilan['mots'])} mots. Elle est figée, puis découpée en {bilan['morceaux']} morceaux numérotés. Pour chaque morceau :
+
+1. le **premier jet** est acheté à un mineur du **testnet FLOP** par un agent, payé en FLOP de test ;
+1. ce premier jet est contrôlé par un vérificateur : titres, puces, tableaux, identifiants du protocole, valeurs des nombres ;
+1. il est **relu et corrigé**, souvent largement, avant d'être publié.
+
+L'inférence achetée sur le testnet fournit donc un brouillon, pas la traduction finale. Il arrive qu'un achat ne rapporte rien, ou que le mineur rende le texte en anglais : la page [Provenance](PROVENANCE.html) le dit morceau par morceau. Les premiers jets d'origine restent lisibles dans le dépôt, dossier `morceaux/brut/`.
+
+Les pages d'introduction, elles, **n'ont pas été traduites par inférence achetée sur le testnet**.
+
+## Ce qui est vérifiable
+
+- Chaque page traduite est accompagnée de sa source anglaise exacte et de l'empreinte SHA-256 de ce texte.
+- Un glossaire fixe une seule traduction par terme ; les identifiants du protocole ne sont jamais traduits.
+- Les nombres sont écrits à la française, et leur valeur est comparée mécaniquement à l'original.
+- Le jugement sur la langue reste humain.
+
+Tout est dans le dépôt : <{mentions.DEPOT}>.
+
+{mentions.PIED_SPECIFICATION.replace("## Mentions légales", "## Mentions légales" + chr(10) + chr(10) + "### Spécification (*yellow paper*)")}
+
+### Pages d'introduction et teaser
+
+{mentions.PIED_INTRODUCTION.split(chr(10) + chr(10), 1)[1]}
 """
 
 
 def main() -> int:
-    markdown = (RACINE / "FLOP-fr.md").read_text(encoding="utf-8")
     manifeste = json.loads((RACINE / "SOURCE.json").read_text())
-    # Le titre et le bandeau sont déjà dans le gabarit : on ne rend que ce qui suit.
-    corps = markdown.split("\n", 1)[1]
-    corps = re.sub(r"^> .+$", "", corps, count=1, flags=re.MULTILINE)
+    liste = avancement.morceaux()
+    bilan = avancement.bilan(liste)
+    etat_spec = avancement.phrase(bilan).replace("—", "·")
 
-    faites = len(list((RACINE / "fr").glob("*.md")))
-    total = len(manifeste)
-    mots = len((RACINE / "FLOP-fr.md").read_text().split())
-    jauge = "".join(
-        f'<span class="faite"></span>' if i < faites else "<span></span>" for i in range(total)
-    )
-    etat = f"{faites} des {total} parties traduites · {mots:,} mots".replace(",", " ")
-    pied = (
-        "Traduction non officielle. En cas de divergence, l'original anglais fait foi. "
-        "Chaque partie nomme sa source, sa date et l'empreinte du texte traduit. "
-        "Dépôt : flop-yellowpaper-fr · CC BY 4.0."
-    )
-    page = (GABARIT.replace("__CORPS__", rendre(corps))
-                   .replace("__JAUGE__", jauge)
-                   .replace("__ETAT__", etat)
-                   .replace("__PIED__", pied))
-    (RACINE / "FLOP-fr.html").write_text(page, encoding="utf-8")
-    print(f"FLOP-fr.html — {faites}/{total} parties, {mots} mots, {len(page) // 1024} Ko")
+    # Les pages d'introduction.
+    introductions = len(list((RACINE / "fr").glob("*.md")))
+    a_traduire = len([nom for nom in manifeste if nom != "yellowpaper"])
+    intro = (RACINE / "FLOP-fr.md").read_text(encoding="utf-8")
+    jauge = "".join('<span class="faite"></span>' if i < introductions else "<span></span>"
+                    for i in range(a_traduire))
+    ecrire("FLOP-fr.html", intro, "Traduction non officielle · pages d'introduction", jauge,
+           f"{introductions} des {a_traduire} pages d'introduction traduites · "
+           f"{avancement.nombre(len(intro.split()))} mots")
+
+    # La spécification, pour ce qui en est relu.
+    spec = RACINE / "SPECIFICATION-fr.md"
+    if spec.exists():
+        ecrire("SPECIFICATION-fr.html", spec.read_text(encoding="utf-8"),
+               "Traduction non officielle · en cours, inachevée", jauge_part(bilan["pourcent"]), etat_spec)
+
+    provenance = RACINE / "PROVENANCE.md"
+    if provenance.exists():
+        ecrire("PROVENANCE.html", provenance.read_text(encoding="utf-8"),
+               "Testnet FLOP · achats d'inférence", jauge_part(bilan["pourcent"]), etat_spec)
+
+    ecrire("index.html", accueil(bilan, introductions), "Traduction non officielle · en cours",
+           jauge_part(bilan["pourcent"]), "Spécification : " + etat_spec)
     return 0
 
 

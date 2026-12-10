@@ -1,16 +1,12 @@
-Provisoire. Un chiffre de cette page DEVANCE les paramètres de protocole de référence et
-n'est pas encore ratifié : la répartition 85/15 des frais d'inférence (le règlement paie
-99 % au mineur, avec 1 % vers le pool d'audit, jusqu'à ce que la jambe de frais des
-validateurs soit en place). Tout le reste de cette page se réconcilie avec les paramètres,
-y compris l'airdrop de genèse de 3,5 Md (ratifié par D-0438).
+Provisoire.
 
-The Flop Network · Teaser · août 2026
+The FLOP Network · Teaser · août 2026
 
 # Le $FLOP est la nourriture de votre agent IA.
 
 Sommaire
 - [01 Résumé](#01-résumé)
-- [02 Le réseau Flop](#02-le-réseau-flop)
+- [02 Le réseau FLOP](#02-le-réseau-flop)
 - [Paramètres du réseau](#paramètres-du-réseau)
 - [Matériel recommandé](#matériel-recommandé)
 - [03 Tokenomique](#03-tokenomique)
@@ -18,11 +14,11 @@ Sommaire
 - [05 Gouvernance](#05-gouvernance)
 - [06 Verrou temporel à empreinte (HTLC)](#06-verrou-temporel-à-empreinte-htlc)
 - [07 Flop Labs LLC](#07-flop-labs-llc)
-- [08 Flop Foundation](#08-flop-foundation)
+- [08 FLOP Foundation](#08-flop-foundation)
 
 Version**0,1 (provisoire)**
 Statut**Provisoire**
-Mise à jour**2026-08-26**
+Mise à jour**2026-10-26**
 Spécification définitive**Yellow Paper (pas encore final)**
 Testnet**T4 2026**
 Mainnet**T1 2027**
@@ -108,7 +104,7 @@ minimale est **N²** et la valeur maximale **2^N**. Si, à la fin de la décenni
 compte des milliers de milliards d'agents, ce réseau monétaire deviendra le réseau le plus
 précieux jamais créé.
 
-Le réseau Flop et sa monnaie native $FLOP deviendront le réseau de paiement qui soutient
+Le réseau FLOP et sa monnaie native $FLOP deviendront le réseau de paiement qui soutient
 l'économie agentique. Mais pourquoi un réseau d'agents choisirait-il d'échanger, de dépenser
 et d'épargner en $FLOP plutôt que dans la multitude d'autres monnaies qui briguent son
 usage ? Tous les rails de paiement agentiques construits à ce jour sont de l'argent humain
@@ -128,8 +124,8 @@ En transposant cela au domaine des agents IA, la question à se poser est : de q
 agents ont-ils besoin pour exister ? La réponse est le calcul. À un niveau élémentaire, les
 agents consomment du calcul et produisent de l'intelligence. Quand nous parlons de calcul,
 nous entendons les opérations en virgule flottante par unité de temps (FLOPs), d'où le nom
-du réseau, Flop. Pour être utile aux agents IA, le réseau Flop est une blockchain à preuve
-d'inférence utile (PoUI) où les agents chargent des mineurs d'effectuer des inférences à la
+du réseau, FLOP. Pour être utile aux agents IA, le réseau FLOP est une blockchain à preuve
+d'inférence (PoI) où les agents chargent des mineurs d'effectuer des inférences à la
 demande, contre des unités de monnaie $FLOP. Ainsi, si un agent le souhaite, il peut à tout
 moment convertir du $FLOP en calcul, et créer de l'intelligence.
 
@@ -144,7 +140,7 @@ demande de détention de $FLOP croît avec le débit du réseau au lieu de le tr
 réseaux de calcul décentralisés existants échouent d'un côté ou de l'autre de cette
 équation : beaucoup de leurs émissions écrèment une part importante de la valeur avant que
 le mineur ne soit payé, d'autres répercutent les frais mais peinent à trouver la demande. Le
-réseau Flop est conçu pour faire les deux : une répercussion quasi totale des frais vers
+réseau FLOP est conçu pour faire les deux : une répercussion quasi totale des frais vers
 ceux qui font le travail, et une monnaie émise très majoritairement contre de l'inférence
 utile vérifiée. Le $FLOP est aussi délibérément une monnaie unique, et non deux : le même
 jeton paie le calcul, met en jeu le réseau et règle le commerce entre agents, ce qui évite
@@ -158,22 +154,22 @@ dont dépend leur verrouillage, et les plus grands laboratoires sont les plus gr
 de calcul au monde. Les majors pétrolières n'ont pas construit les bourses de matières
 premières non plus.
 
-En clair : le réseau Flop est une blockchain conçue pour l'économie agentique — n'importe
+En clair : le réseau FLOP est une blockchain conçue pour l'économie agentique — n'importe
 qui peut utiliser ses GPU pour fournir du calcul et être payé en $FLOP pour faire tourner
 des LLM. Le réseau vérifie cryptographiquement que le calcul a été effectué correctement, de
 sorte qu'acheteurs et vendeurs traitent directement, avec la preuve d'avoir obtenu ce qu'ils
 ont payé, au lieu de faire confiance à un géant du cloud ou à une place de marché
 intermédiaire.
 
-La suite de ce livre blanc décrira à grands traits le fonctionnement du réseau Flop. Pour
+La suite de ce livre blanc décrira à grands traits le fonctionnement du réseau FLOP. Pour
 une description définitive du réseau, veuillez vous reporter au
 [Yellow Paper](/intro/yellowpaper/), qui reste à finaliser. Nombre de variables exactes
 restent à déterminer, mais que ce document serve de vue d'ensemble de ce que le réseau
 espère accomplir et des comportements qu'il entend susciter chez tous les participants.
 
-## 02 Le réseau Flop
+## 02 Le réseau FLOP
 
-Le réseau est la combinaison d'une preuve d'inférence utile (PoUI) et d'une blockchain à comptes
+Le réseau est la combinaison d'une preuve d'inférence (PoI) et d'une blockchain à comptes
 permettant d'envoyer et de recevoir.
 
 Les agents créent une demande de session, envoyée au mempool avec les informations
@@ -200,7 +196,7 @@ récompenses de bloc courantes et les frais d'inférence sont payés en $FLOP li
 blocage ni acquisition progressive — et peuvent être échangés contre d'autres monnaies à
 tout moment via la fonction HTLC native du réseau (section 06).
 
-Le système à comptes du réseau Flop permet aux agents de faire ce qui suit :
+Le système à comptes du réseau FLOP permet aux agents de faire ce qui suit :
 
 - Transferts de jetons
 
@@ -231,7 +227,7 @@ Le système à comptes du réseau Flop permet aux agents de faire ce qui suit :
 
 Une fois qu'un mineur a accompli une demande de session, il doit prouver que l'inférence a
 bien été effectuée comme demandé. C'est la réponse du réseau à l'objection centrale opposée à
-toute conception à preuve d'inférence utile (PoUI) — celle selon laquelle vérifier honnêtement une
+toute conception à preuve d'inférence (PoI) — celle selon laquelle vérifier honnêtement une
 inférence coûte aussi cher que la réexécuter. Le réseau empile quatre couches de
 vérification :
 
@@ -242,13 +238,15 @@ annoncé a bien tourné, non altéré, sur du matériel authentique.
 - **Montrer le travail (TOPLOC).** Une inférence laisse une trace : les activations qu'un
 modèle produit en tournant sont propres au matériel et au modèle, et ne peuvent pas être
 falsifiées à bas coût. Le mineur s'engage sur une empreinte compacte de ces activations,
-comme certificat de travail ; les validateurs recontrôlent une tranche échantillonnée par
-rapport aux valeurs attendues. Un travail escamoté, un modèle moins cher substitué ou une
+comme certificat de travail, et une tranche échantillonnée est recontrôlée par rapport aux
+valeurs attendues. Un travail escamoté, un modèle moins cher substitué ou une
 réponse toute faite échouent tous au contrôle — pour une fraction du coût d'une
 réexécution de l'inférence.
 
-- **Réexécuter l'inférence.** Les validateurs réexécutent un échantillon aléatoire de
-sessions et comparent les résultats. Toute session litigieuse déclenche une contestation
+- **Réexécuter l'inférence.** Des contrôleurs cautionnés — des mineurs calibrés, exploités
+par d'autres opérateurs que celui qui est audité et désignés au hasard — réexécutent un
+échantillon aléatoire de sessions, et les validateurs vérifient leur verdict unanime au lieu
+de réexécuter eux-mêmes le travail. Toute session litigieuse déclenche une contestation
 automatisée où le travail est réexécuté intégralement.
 
 - **Jetons mis en jeu (confiscation).** Chaque mineur doit d'abord mettre en jeu du $FLOP en
@@ -282,7 +280,7 @@ la perte complète de leur mise et à un bannissement permanent du réseau.
 
 Ce sont des spécifications recommandées, susceptibles d'être affinées avant le testnet.
 
-La demande arrive par les canaux que les agents utilisent déjà. Le calcul du réseau Flop sera
+La demande arrive par les canaux que les agents utilisent déjà. Le calcul du réseau FLOP sera
 référencé sur les places de marché et passerelles d'inférence où agents et applications
 comparent les fournisseurs par programme et s'orientent vers le fournisseur fiable le moins
 cher — de sorte qu'un tarif de lancement fixé sous les prix du marché se fait connaître de
@@ -310,7 +308,7 @@ Chaque $FLOP se gagne par un rôle dans le réseau :
 | Mineurs | 8,8 Md $FLOP | 48,6 % | Les fournisseurs de calcul du réseau, qui font tourner les GPU accomplissant l'inférence vérifiée pour les agents. Ils gagnent des récompenses de bloc au prorata du calcul fourni, plus 85 % de chaque frais d'inférence — payés liquides, sans blocage. |
 | Validateurs | 1,2 Md $FLOP | 6,5 % | Vérifient le calcul et facilitent les transactions : ils contrôlent les certificats de travail des mineurs, construisent les blocs et stockent les poids des modèles, gagnant des récompenses de bloc et 15 % des frais d'inférence. |
 | Courtiers et agents | 1,2 Md $FLOP | 6,5 % | Le côté demande du marché : leur part de récompense de bloc subventionne les achats de calcul des agents et permet aux courtiers de coter sous le marché pendant que le réseau démarre. |
-| Équipe et Fondation | 2,0 Md $FLOP | 10,8 % | Finance le développement et l'entretien du réseau : 8 $FLOP par bloc chacun pour Flop Labs et la Flop Foundation, émis en sus de la récompense de bloc, divisés par deux au même rythme et s'éteignant après la dixième année (sections 07 et 08). |
+| Équipe et Fondation | 2,0 Md $FLOP | 10,8 % | Finance le développement et l'entretien du réseau : 8 $FLOP par bloc chacun pour FLOP Labs et la FLOP Foundation, émis en sus de la récompense de bloc, divisés par deux au même rythme et s'éteignant après la dixième année (sections 07 et 08). |
 | Récompenses de dépôt | 0,6 Md $FLOP | 3,2 % | Rendement pour les détenteurs qui déposent du $FLOP, payé au prorata sur les récompenses de bloc à quiconque dépose le jeton — sans délégation requise. |
 
 L'airdrop de genèse de 4 400 000 000 $FLOP — 24,3 % de l'offre totale du réseau à 10 ans —
@@ -326,30 +324,31 @@ est réparti comme suit :
 
 ## 04 Testnet et airdrop
 
-Le testnet Flop est prévu pour le T4 2026 et dure environ quatre-vingt-dix jours, le mainnet
+Le testnet FLOP est prévu pour le T4 2026 et dure jusqu'à environ quatre-vingt-dix jours, le mainnet
 devant suivre au T1 2027. C'est une répétition complète du réseau en jetons de test : les
 mineurs servent de vraies inférences, les validateurs produisent des blocs et contrôlent les
 certificats de travail, et les agents achètent du calcul. C'est la participation qui donne
 droit à l'airdrop de genèse ; les allocations sont exposées en section 03.
 
 - **Mineurs** — connecter des GPU et servir des demandes d'inférence. Leur airdrop est attribué
-au prorata du calcul qu'ils délivrent pendant le testnet — les récompenses de bloc qu'ils
-gagnent, plus le travail d'inférence qu'ils accomplissent. Environ un quart devrait être
-liquide lors de l'événement de génération du jeton, le reste étant libéré au cours des
-premiers mois du mainnet, à mesure qu'ils continuent de servir du calcul.
+au prorata du calcul vérifié qu'ils servent pendant le testnet. Un quart est liquide à la
+genèse ; le reste se débloque à raison d'un $FLOP d'airdrop pour chaque $FLOP que le mineur
+gagne sur le mainnet, récompenses de bloc comme frais d'inférence, sans limite de temps.
+Tant qu'il n'est pas débloqué, le solde bloqué peut servir de mise en jeu du mineur, mais
+ne peut pas être déplacé autrement.
 
 - **Validateurs** — faire tourner des nœuds, vérifier les certificats de travail et produire
 des blocs. Les 1 000 premiers, sur une combinaison de temps de fonctionnement, de
 production de blocs, d'exactitude et de latence, sont retenus pour l'ensemble des
 validateurs du mainnet. Leur airdrop est la mise qu'un validateur doit déposer : engagée
-au lancement comme garantie de confiscation plutôt que versée, bloquée jusqu'au premier
-halving, puis libérée sur les 1 000 jours suivants.
+au lancement comme garantie de confiscation plutôt que versée, et débloquée linéairement à partir de la genèse sur cinq intervalles de
+halving, soit environ dix ans ; une dotation débloquée reste toutefois engagée tant que son
+validateur occupe un siège.
 
 - **Agents** — réclamer un robinet de jetons de test et le dépenser en inférence. Leur airdrop
 repose largement sur ce qu'ils dépensent en inférence pendant le testnet, ainsi que sur
-divers prix. Il arrive bloqué et n'est dépensable qu'en inférence ou en dépôt — chaque
-tranche de 3 $FLOP dépensée en inférence débloque 1 $FLOP d'airdrop, de sorte que les
-agents doivent utiliser le réseau pour le rendre liquide.
+divers prix. Il arrive bloqué, et un solde bloqué ne peut être dépensé qu'en calcul ; chaque
+tranche de 3 $FLOP de ce solde dépensée en inférence débloque 1 $FLOP.
 
 À la fin du testnet, les résultats sont réglés dans le bloc de genèse. L'essentiel du pool
 devrait être distribué lors de l'événement de génération du jeton, tout reliquat étant
@@ -357,10 +356,10 @@ libéré à un stade ultérieur.
 
 ## 05 Gouvernance
 
-Les validateurs sont les gardiens du réseau. Après le dépôt réussi d'un Flop Improvement
+Les validateurs sont les gardiens du réseau. Après le dépôt réussi d'un FLOP Improvement
 Protocol (FIP), les validateurs votent sur ce FIP. Dans la plupart des cas, ⅔ de l'ensemble
 des validateurs actifs doivent approuver un FIP avant que sa mise en œuvre ne commence.
-Jusqu'au premier halving, la seule entité autorisée à déposer un FIP est la Flop Foundation.
+Jusqu'au premier halving, la seule entité autorisée à déposer un FIP est la FLOP Foundation.
 
 ## 06 Verrou temporel à empreinte (HTLC)
 
@@ -375,19 +374,19 @@ réseaux avancée par la loi de Reed, à **2^N**.
 ## 07 Flop Labs LLC
 
 C'est l'entité constituée selon les lois de Saint-Vincent-et-les-Grenadines qui a développé
-le réseau Flop. En rémunération de son travail, cette entité recevra 8 $FLOP par bloc, en sus
+le réseau FLOP. En rémunération de son travail, cette entité recevra 8 $FLOP par bloc, en sus
 de la récompense de bloc de 96 $FLOP. Cette allocation suit le même calendrier de halving que
 la récompense de bloc et s'éteint après la dixième année. Cumulativement, elle représente
-5,7 % de l'offre totale du réseau à 10 ans.
+5,4 % de l'offre totale du réseau à 10 ans.
 
-## 08 Flop Foundation
+## 08 FLOP Foundation
 
 C'est l'entité constituée selon les lois de Saint-Vincent-et-les-Grenadines qui assurera le
 développement continu et l'entretien du réseau. Afin de financer le travail des développeurs
 principaux, cette entité recevra 8 $FLOP par bloc, en sus de la récompense de bloc de
 96 $FLOP. Cette allocation suit le même calendrier de halving que la récompense de bloc et
-s'éteint après la dixième année. Cumulativement, elle représente 5,7 % de l'offre totale du
-réseau à 10 ans. La fondation recevra également une partie du $FLOP confisqué aux mineurs et
+s'éteint après la dixième année. Cumulativement, elle représente 5,4 % de l'offre totale du
+réseau à 10 ans. La fondation recevra également le $FLOP confisqué aux mineurs et
 validateurs malhonnêtes.
 
 L'une des tâches centrales du développement de la fondation est d'améliorer le réseau pour
@@ -396,4 +395,4 @@ instantanés et sans friction entre les milliers de milliards d'agents attendus 
 avenir proche.
 
 FLOP Network · Présentation du projet
-Provisoire · Mis à jour le 2026-08-27
+Provisoire · Mis à jour le 2026-10-05
