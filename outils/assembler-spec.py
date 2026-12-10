@@ -49,7 +49,7 @@ def origine(m: dict) -> str:
     if m["jet_en_anglais"]:
         return "le mineur payé pour le premier jet a rendu ce passage en anglais ; il a été traduit à la main"
     if not m["a_un_premier_jet"]:
-        return "traduit à la main"
+        return "traduit à la main, sans achat"
     return "premier jet acheté à un mineur du testnet FLOP, puis relu et corrigé"
 
 
@@ -91,8 +91,9 @@ def main() -> int:
         "",
         f"> {mentions.BANDEAU} **Traduction inachevée : {avancement.phrase(bilan)}.** Seuls les "
         "morceaux relus figurent ici, dans l'ordre de l'original ; les passages manquants sont "
-        "signalés. Le premier jet de chaque morceau est acheté à un mineur du testnet FLOP, puis "
-        "contrôlé, relu et corrigé : voir `PROVENANCE.md`. Les mentions légales sont en fin de document.",
+        "signalés. Pour la plupart des morceaux, le premier jet est acheté à un mineur du testnet "
+        "FLOP, puis contrôlé, relu et corrigé ; les plus courts sont traduits directement. Le détail, "
+        "morceau par morceau, est dans `PROVENANCE.md`. Les mentions légales sont en fin de document.",
         "",
         texte,
         "",

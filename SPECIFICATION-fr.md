@@ -1,6 +1,6 @@
 # Spécification du protocole FLOP — traduction française en cours
 
-> **Traduction non officielle**, ni relue ni approuvée par FLOP Labs. En cas de divergence, **l'original anglais fait foi**. **Traduction inachevée : 6 morceaux relus sur 192 — 1 699 mots de l'original sur 55 486, soit 3,1 %.** Seuls les morceaux relus figurent ici, dans l'ordre de l'original ; les passages manquants sont signalés. Le premier jet de chaque morceau est acheté à un mineur du testnet FLOP, puis contrôlé, relu et corrigé : voir `PROVENANCE.md`. Les mentions légales sont en fin de document.
+> **Traduction non officielle**, ni relue ni approuvée par FLOP Labs. En cas de divergence, **l'original anglais fait foi**. **Traduction inachevée : 9 morceaux relus sur 192 — 2 316 mots de l'original sur 55 486, soit 4,2 %.** Seuls les morceaux relus figurent ici, dans l'ordre de l'original ; les passages manquants sont signalés. Pour la plupart des morceaux, le premier jet est acheté à un mineur du testnet FLOP, puis contrôlé, relu et corrigé ; les plus courts sont traduits directement. Le détail, morceau par morceau, est dans `PROVENANCE.md`. Les mentions légales sont en fin de document.
 
 <small>Morceaux 001 et 002 : pas encore publiés (à traduire ou en cours de relecture).</small>
 
@@ -188,7 +188,47 @@ hors chaîne et soumettent des lots `ValidatorAttestation` signés ; un quorum B
 | p | probabilité d'échantillonnage des contestations (vérification optimiste). |
 | H, s, T_lock | verrou à empreinte SHA256(s) ; préimage ; verrou temporel du HTLC. |
 
-<small>Morceaux 009 à 192 : pas encore publiés (à traduire ou en cours de relecture).</small>
+<small>Morceau 009 — traduit à la main, sans achat.</small>
+
+#### 1.2 Horloges du protocole — table canonique
+
+Toutes les constantes de temps dont dépend un argument de sécurité, en un seul endroit. Les **invariants de couplage** sont les
+règles qui maintiennent la cohérence des horloges ; les couplages imposés sont vérifiés dans le code, les couplages de principe sont
+des règles de relecture. Toutes les durées supposent des blocs de 1 seconde. Les valeurs qui font foi figurent à l'annexe A.
+
+<small>Morceau 010 — premier jet acheté à un mineur du testnet FLOP, puis relu et corrigé.</small>
+
+| Horloge | Valeur | Ce qu'elle rythme | Couplage / invariant |
+| --- | --- | --- | --- |
+| Temps de bloc | 1 s (production des blocs par BABE) | inclusion, budgets de poids | — |
+| Finalité | AlephBFT, quelques secondes derrière la tête de chaîne | toute action irréversible (paiement, expiration, confiscation, élagage) lit FinalizedPrefix, jamais la tête | un blocage de la finalité DOIT geler par construction les échéances économiques (§13 F1) ; les horloges opérationnelles ne peuvent continuer que lorsqu'elles ne libèrent aucun fonds |
+| Époque BABE / session du comité | époque de 1 h en production (EpochDurationInBlocks ; 1 min en fast-dev) ; session du comité de 900 blocs dans toutes les versions compilées (AlephEpochBlocks, ~15 min ; quatre par époque en production, une toutes les 15 époques en fast-dev) | époque d'aléa de BABE ; pallet_aleph reprend à chaque session un instantané du comité de finalité, dont l'accès est conditionné à la PoI | des sessions de 900 blocs donnent 35 040 tirages par an, chacun amorcé par sa fenêtre de VRF par bloc à révélation tardive (R15.4b), avec un repli explicite sur l'aléa de l'époque quand la fenêtre est vide ; couple la borne de capture du comité à la concentration de l'ensemble éligible (§15) |
+| Fenêtre du plafond quotidien de l'agent | 86 400 blocs (agent_cap_window_blocks ; 24 h à la cadence cible ininterrompue de 1 s) | budgets de dépense par portefeuille et par session | Commence à la création du portefeuille ou de la session ; la première dépense faite à l'échéance ou après remet ce budget à zéro et ouvre sa fenêtre suivante (§6.2). Indépendante de l'époque BABE |
+| Fenêtre de limitation du débit des PoI | 1 jour (poui_submission_window_blocks = 86 400 ; poui_max_submissions_epoch = 10 soumissions/fenêtre) | remise à zéro du débit de soumission par mineur | alignée sur les blocs ; sans rapport avec l'époque BABE |
+| Fenêtre d'acquittement de force_open | ~10 min (channel_ack_window_blocks = 600) | ratification par le mineur d'une ouverture sans permission | acquittement manqué ⇒ réputation, pas de confiscation ; un plancher anti-poussière conditionne le compteur |
+| Fenêtre de réponse à un litige | ~2 h (channel_dispute_response_window_blocks = 7 200) | délai laissé au mineur pour répondre à un tour contesté désigné | délai manqué ⇒ fraude par défaut |
+| Plafond de pause pour panne d'attestation | 4 h (attestation_outage_pause_cap_blocks = 14 400) | pause maximale, par canal, des horloges qui dépendent de l'attestation (§13 O1) | pause circonscrite, jamais un arrêt global |
+| Rafale de calibration | 10 min (calibration_min_burst_blocks = 600) | mesure d'entrée du mineur sur l'hôte agrégé | un plafond actif et renouvelable conditionne le service (§7) |
+
+<small>Morceau 011 — le mineur payé pour le premier jet a rendu ce passage en anglais ; il a été traduit à la main.</small>
+
+| Horloge | Valeur | Ce qu'elle rythme | Couplage / invariant |
+| --- | --- | --- | --- |
+| Fenêtre de contestation / de litige | 7 jours (channel_dispute_window_blocks = 604 800) | contestation d'un règlement forcé | délai d'ouverture D ; la borne sur la durée de vie complète d'un litige est R1.2a, à la ligne de la rétention DA. Un redimensionnement à ~1 j est analysé et reporté |
+| Sortie de mise en jeu du mineur | 7 jours (miner_unbonding_blocks) | sortie de la mise en jeu du mineur | bloquée tant que des sessions ou des litiges sont actifs ; DOIT être ≥ à la fenêtre de litige, pour que la mise en jeu survive à la contestation |
+| Rétention DA (éphémère) | 14 jours (da_ephemeral_retention_blocks) | possibilité de récupérer les transcriptions et les rapports d'attestation (*quotes*) | borne R1.2a sur le cycle de vie complet : W > D + (2·⌈log₂ n_max⌉ + 2)·R ; aujourd'hui, 604 800 + 22·7 200 = 763 200
+
+- **R1.2a — Rétention des transcriptions pour un litige complet.** La rétention DA éphémère `W` **DOIT** dépasser
+`D + (2·⌈log₂ n_max⌉ + 2)·R`, ce qui couvre une bissection de profondeur maximale, la réponse sur la feuille terminale
+et une prolongation en mode dégradé R13.0b. `force_settle` **DOIT** contrôler le blob référencé à ce bloc
+futur avant de l'épingler ; une épingle d'usage empêche l'élagage mais **NE DOIT PAS** prolonger l'expiration du blob.
+`integrity_test` **DOIT** faire respecter la borne sur les constantes configurées.
+
+**Règle de lecture (point de contrôle normatif de la relecture).** Une horloge plus courte **NE DOIT PAS** pouvoir laisser en plan une
+horloge plus longue qu'elle protège : les litiges tiennent dans la rétention, la mise en jeu survit aux litiges, les points de contrôle
+survivent aux sorties, l'entrée en vigueur survit à la sortie de mise en jeu. Toute modification de l'une de ces valeurs DOIT revérifier la colonne des couplages.
+
+<small>Morceaux 012 à 192 : pas encore publiés (à traduire ou en cours de relecture).</small>
 
 ---
 

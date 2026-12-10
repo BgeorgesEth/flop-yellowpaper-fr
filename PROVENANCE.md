@@ -4,7 +4,7 @@
 
 La traduction de la **spécification** FLOP (*yellow paper*) est faite ainsi, morceau par morceau :
 
-1. le **premier jet** est acheté à un mineur du **testnet FLOP** par un agent, payé en FLOP de test (0,8 FLOP mis sous séquestre par achat) ;
+1. pour la plupart des morceaux, le **premier jet** est acheté à un mineur du **testnet FLOP** par un agent, payé en FLOP de test (0,8 FLOP mis sous séquestre par achat) ; les morceaux les plus courts sont traduits directement à la main, sans achat, et listés à part plus bas ;
 2. ce premier jet est contrôlé par `outils/verifier-traduction.py --morceaux` (titres, puces, tableaux, identifiants, valeurs des nombres) ;
 3. il est ensuite **relu et corrigé**, souvent largement, avant d'être compté comme relu. Le premier jet d'origine reste lisible dans `morceaux/brut/`, le texte relu dans `morceaux/fr/`.
 
@@ -14,9 +14,10 @@ Ce que cela ne dit pas : l'inférence achetée fournit un brouillon, pas la trad
 
 ## Où en est la traduction
 
-- **6 morceaux relus sur 192 — 1 699 mots de l'original sur 55 486, soit 3,1 %.**
-- Achats ayant produit un premier jet : **6**, auprès de 4 mineurs différents, pour **4,872822 FLOP de test** au total.
-- Achats payés n'ayant produit aucun texte (mineur resté muet) : **3**. Leur coût n'est pas consigné dans les fiches ; il n'est donc pas compris dans le total ci-dessus.
+- **9 morceaux relus sur 192 — 2 316 mots de l'original sur 55 486, soit 4,2 %.**
+- Achats ayant produit un premier jet : **8**, auprès de 4 mineurs différents, pour **6,497093 FLOP de test** au total.
+- Achats payés n'ayant produit aucun texte (mineur resté muet) : **2**. Leur coût n'est pas consigné dans les fiches ; il n'est donc pas compris dans le total ci-dessus.
+- Morceaux traduits à la main, **sans aucun achat** : **1** (52 mots de l'original).
 
 ## Morceau par morceau
 
@@ -30,11 +31,22 @@ Les heures sont en heure de Paris. « Reçu le » est le moment où l'agent a fi
 | 006 | 10 décembre 2026, 0 h 55 | [`5DP5wLj8K9…fEbTLN`](https://testnet.flopscan.io/mining/5DP5wLj8K98AshnV1ZGxdB6UhyNSWyh9evpxcWrqKHfEbTLN) | [`0x1ce01837…7aca5a`](https://testnet.flopscan.io/channels/0x1ce0183750b4f08f40a8774fc38b5db582162e2e995716ee64ac9fc5fb7aca5a) | 0,800000 | 0,812136 | 230 | 72 % | relu |
 | 007 | 10 décembre 2026, 2 h 27 | [`5HZ8BaBffi…nbqK9v`](https://testnet.flopscan.io/mining/5HZ8BaBffibyEfxNLYEA1WDXEfAa35VRNSXodQ4tRQnbqK9v) | [`0x7d9a2462…6f9861`](https://testnet.flopscan.io/channels/0x7d9a2462252454232ca2a2e8fa69aa9026acb806d40167017117bcfb956f9861) | 0,800000 | 0,812138 | 293 | 70 % | relu |
 | 008 | 10 décembre 2026, 9 h 05 | [`5HN36mDHya…36xnos`](https://testnet.flopscan.io/mining/5HN36mDHyawjSAqx33d5E8YbmVYpsiENNVzCaEUhHQ36xnos) | [`0x198144ac…66f7ef`](https://testnet.flopscan.io/channels/0x198144ac62e7edf82e17a93d613968815d410ad3f37c2c29f89653d1af66f7ef) | 0,800000 | 0,812136 | 230 | rien — rendu en anglais | relu |
+| 010 | 10 décembre 2026, 10 h 45 | [`5HN36mDHya…36xnos`](https://testnet.flopscan.io/mining/5HN36mDHyawjSAqx33d5E8YbmVYpsiENNVzCaEUhHQ36xnos) | [`0x0e90b58d…27e911`](https://testnet.flopscan.io/channels/0x0e90b58d80f182b5a214177978d51eb7080468b95b8e8926a40c359fc927e911) | 0,800000 | 0,812136 | 345 | 72 % | relu |
+| 011 | 10 décembre 2026, 10 h 57 | [`5HN36mDHya…36xnos`](https://testnet.flopscan.io/mining/5HN36mDHyawjSAqx33d5E8YbmVYpsiENNVzCaEUhHQ36xnos) | [`0xb6431b01…ed890f`](https://testnet.flopscan.io/channels/0xb6431b01df0f5d8fdb33e3662c8fa3c155a155aaeef93fa1ae335807b8ed890f) | 0,800000 | 0,812136 | 220 | rien — rendu en anglais | relu |
 
 ### Remarques
 
 - **Morceau 008** : le mineur a rendu le passage en anglais, sans le traduire. L'achat a bien eu lieu et il est compté, mais la traduction française de ce morceau a été faite à la main.
 - **Morceau 008** : le premier jet vient de la tâche `yp-008b`, un second dépôt de la même consigne (voir les achats sans texte plus bas).
+- **Morceau 011** : le mineur a rendu le passage en anglais, sans le traduire. L'achat a bien eu lieu et il est compté, mais la traduction française de ce morceau a été faite à la main.
+
+## Morceaux traduits à la main, sans achat
+
+Ces morceaux n'ont fait l'objet d'aucun achat d'inférence : ils sont trop courts pour justifier un achat, et ont été traduits directement. Ils n'ont donc ni mineur, ni canal, ni coût.
+
+| morceau | mots (EN) | provenance | état |
+| --- | ---: | --- | --- |
+| 009 | 52 | traduit à la main, sans achat (morceau trop court pour justifier un achat) | relu |
 
 ## Achats sans texte, tâches en attente
 
@@ -43,8 +55,17 @@ Un achat peut être payé sans rien rapporter : le mineur accepte la session pui
 | tâche | morceau | situation | achats payés sans texte |
 | --- | --- | --- | ---: |
 | `yp-008` | 008 | abandonnée après 2 achats payants ratés | 2 |
-| `yp-010` | 010 | en attente d'achat | 1 |
-| `yp-011` | 011 | en attente d'achat | 0 |
+| `yp-013` | 013 | en attente d'achat | 0 |
+| `yp-015` | 015 | en attente d'achat | 0 |
+| `yp-016` | 016 | en attente d'achat | 0 |
+| `yp-017` | 017 | en attente d'achat | 0 |
+| `yp-018` | 018 | en attente d'achat | 0 |
+| `yp-019` | 019 | en attente d'achat | 0 |
+| `yp-020` | 020 | en attente d'achat | 0 |
+| `yp-021` | 021 | en attente d'achat | 0 |
+| `yp-022` | 022 | en attente d'achat | 0 |
+| `yp-023` | 023 | en attente d'achat | 0 |
+| `yp-024` | 024 | en attente d'achat | 0 |
 
 ## Adresses et identifiants complets
 
@@ -58,6 +79,8 @@ Les adresses de mineur et les identifiants de canal sont publics : chacun peut l
 | 006 | `5DP5wLj8K98AshnV1ZGxdB6UhyNSWyh9evpxcWrqKHfEbTLN` | `0x1ce0183750b4f08f40a8774fc38b5db582162e2e995716ee64ac9fc5fb7aca5a` |
 | 007 | `5HZ8BaBffibyEfxNLYEA1WDXEfAa35VRNSXodQ4tRQnbqK9v` | `0x7d9a2462252454232ca2a2e8fa69aa9026acb806d40167017117bcfb956f9861` |
 | 008 | `5HN36mDHyawjSAqx33d5E8YbmVYpsiENNVzCaEUhHQ36xnos` | `0x198144ac62e7edf82e17a93d613968815d410ad3f37c2c29f89653d1af66f7ef` |
+| 010 | `5HN36mDHyawjSAqx33d5E8YbmVYpsiENNVzCaEUhHQ36xnos` | `0x0e90b58d80f182b5a214177978d51eb7080468b95b8e8926a40c359fc927e911` |
+| 011 | `5HN36mDHyawjSAqx33d5E8YbmVYpsiENNVzCaEUhHQ36xnos` | `0xb6431b01df0f5d8fdb33e3662c8fa3c155a155aaeef93fa1ae335807b8ed890f` |
 
 ## Ce que ce tableau prouve, et ce qu'il ne prouve pas
 

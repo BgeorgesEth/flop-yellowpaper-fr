@@ -129,6 +129,7 @@ def comparer(nom: str, en: str, fr: str) -> list:
         texte = re.sub(r"\b\d+\.\d+\.\d+\b", " ", CODE.sub(" ", texte))
         texte = re.sub(r"§\s*\d+(?:\.\d+)*", " ", texte)                       # renvois : §3.3, §12
         texte = re.sub(r"(?m)^#+\s*\d+(?:\.\d+)*\.?", " ", texte)             # titres numérotés : ### 1.1
+        texte = re.sub(r"\bR\d+\.\d+[a-z]?\b", " ", texte)                    # règles numérotées : R1.2a, R15.4b
         return re.sub(r"\b[A-Z]\.\d+\b", " ", texte)                          # entrées d'annexe : E.33, F.1
 
     ve, vf = valeurs(prose(en), True), valeurs(prose(fr), False)

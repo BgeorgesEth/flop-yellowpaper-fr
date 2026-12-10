@@ -66,6 +66,9 @@ def rediger(fiches: list) -> str:
     total = sum((Decimal(f["achat"]["cout"]) for f in reussies), Decimal(0))
     rates = sum(int(f["echecs_payants"] or 0) for f in fiches)
     mineurs = sorted({f["achat"]["mineur"] for f in reussies})
+    achetes = {f["morceau"] for f in reussies}
+    # Présents dans morceaux/fr/ sans aucun achat réussi : traduits à la main.
+    sans_achat = [m for m in etats.values() if m["etat"] != "à traduire" and m["numero"] not in achetes]
 
     lignes = [
         "# Provenance des premiers jets",
@@ -75,8 +78,9 @@ def rediger(fiches: list) -> str:
         "",
         "La traduction de la **spécification** FLOP (*yellow paper*) est faite ainsi, morceau par morceau :",
         "",
-        "1. le **premier jet** est acheté à un mineur du **testnet FLOP** par un agent, payé en FLOP de "
-        "test (0,8 FLOP mis sous séquestre par achat) ;",
+        "1. pour la plupart des morceaux, le **premier jet** est acheté à un mineur du **testnet FLOP** "
+        "par un agent, payé en FLOP de test (0,8 FLOP mis sous séquestre par achat) ; les morceaux les "
+        "plus courts sont traduits directement à la main, sans achat, et listés à part plus bas ;",
         "2. ce premier jet est contrôlé par `outils/verifier-traduction.py --morceaux` (titres, puces, "
         "tableaux, identifiants, valeurs des nombres) ;",
         "3. il est ensuite **relu et corrigé**, souvent largement, avant d'être compté comme relu. Le "
@@ -97,6 +101,8 @@ def rediger(fiches: list) -> str:
         f"différents, pour **{flop(total)} FLOP de test** au total.",
         f"- Achats payés n'ayant produit aucun texte (mineur resté muet) : **{rates}**. Leur coût n'est "
         "pas consigné dans les fiches ; il n'est donc pas compris dans le total ci-dessus.",
+        f"- Morceaux traduits à la main, **sans aucun achat** : **{len(sans_achat)}** "
+        f"({avancement.nombre(sum(m['mots_en'] for m in sans_achat))} mots de l'original).",
         "",
         "## Morceau par morceau",
         "",
@@ -130,6 +136,22 @@ def rediger(fiches: list) -> str:
             f"| {flop(Decimal(achat['sequestre']))} | {flop(Decimal(achat['cout']))} "
             f"| {avancement.nombre(m.get('mots_en', 0))} | {conserve} | {m.get('etat', '?')} |")
     lignes += ["", "### Remarques", ""] + (notes or ["Aucune."])
+
+    lignes += [
+        "",
+        "## Morceaux traduits à la main, sans achat",
+        "",
+        "Ces morceaux n'ont fait l'objet d'aucun achat d'inférence : ils sont trop courts pour "
+        "justifier un achat, et ont été traduits directement. Ils n'ont donc ni mineur, ni canal, ni coût.",
+        "",
+        "| morceau | mots (EN) | provenance | état |",
+        "| --- | ---: | --- | --- |",
+    ]
+    for m in sans_achat:
+        lignes.append(f"| {m['nom']} | {avancement.nombre(m['mots_en'])} "
+                      f"| traduit à la main, sans achat (morceau trop court pour justifier un achat) | {m['etat']} |")
+    if not sans_achat:
+        lignes.append("| — | — | aucun | — |")
 
     lignes += [
         "",

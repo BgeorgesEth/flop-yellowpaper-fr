@@ -243,3 +243,15 @@ Termes fixés à la relecture des premiers morceaux, le 10 décembre 2026.
 | preimage | préimage | |
 | happy path | parcours nominal | |
 | open item | point ouvert | |
+| unbonding | sortie de mise en jeu | |
+| dispute window | fenêtre de litige | |
+| ack (acknowledgement) | acquittement | |
+| burst | rafale | |
+| retention | rétention | |
+| pin (verbe) | épingler | « épingle » pour le nom |
+| prune | élaguer | « élagage » pour le nom |
+| enactment | entrée en vigueur | |
+| checkpoint | point de contrôle | |
+| finality stall | blocage de la finalité | |
+| head / tip (de la chaîne) | tête de chaîne | |
+| rate limit | limitation du débit | |

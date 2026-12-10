@@ -7,15 +7,16 @@ Traduction française des documents de FLOP Network, tenue à jour et vérifiabl
 > cette traduction en est une adaptation. Détail : [Licence](#licence) et
 > [AVIS-LICENCE.md](AVIS-LICENCE.md).
 
-> **Une traduction faite avec le testnet FLOP.** Le premier jet de chaque morceau de la
-> spécification est **acheté à un mineur du testnet FLOP** par un agent, en FLOP de test, puis
-> contrôlé par un vérificateur, relu et corrigé avant d'être publié. Chaque achat est listé
-> dans [PROVENANCE.md](PROVENANCE.md), avec le mineur, le canal de calcul et un lien vers
+> **Une traduction faite avec le testnet FLOP.** Pour la plupart des morceaux de la
+> spécification, le premier jet est **acheté à un mineur du testnet FLOP** par un agent, en
+> FLOP de test, puis contrôlé par un vérificateur, relu et corrigé avant d'être publié ; les
+> morceaux les plus courts sont traduits directement, sans achat. Le détail, morceau par
+> morceau, est dans [PROVENANCE.md](PROVENANCE.md) : mineur, canal de calcul, lien vers
 > l'explorateur du testnet. Les quatre pages d'introduction, elles, n'ont pas été traduites
 > ainsi.
 
 <!-- avancement:debut -->
-**Spécification : 6 morceaux relus sur 192 — 1 699 mots de l'original sur 55 486, soit 3,1 %.**
+**Spécification : 9 morceaux relus sur 192 — 2 316 mots de l'original sur 55 486, soit 4,2 %.**
 <!-- avancement:fin -->
 
 ## Lire
@@ -45,7 +46,8 @@ Sources figées le 9 décembre 2026. Les quatre pages d'introduction suivent leu
 ## Comment la spécification est traduite
 
 La spécification fait plus de 55 000 mots. Elle est figée, puis découpée en 192 morceaux
-numérotés (`morceaux/en/001.md`…). Pour chaque morceau :
+numérotés (`morceaux/en/001.md`…). Pour la plupart des morceaux (les plus courts sont
+traduits directement à la main, sans achat, et [PROVENANCE.md](PROVENANCE.md) les liste à part) :
 
 1. **Un premier jet est acheté sur le testnet FLOP.** Un agent ouvre un canal de calcul avec
    un mineur du testnet, met 0,8 FLOP de test sous séquestre et lui envoie la consigne : le
@@ -55,8 +57,8 @@ numérotés (`morceaux/en/001.md`…). Pour chaque morceau :
 2. **Le premier jet est contrôlé par la machine.** `outils/verifier-traduction.py --morceaux`
    compare titres, puces, lignes de tableau, identifiants du protocole et valeurs des nombres
    avec l'anglais.
-3. **Il est relu et corrigé par un humain**, souvent largement, dans `morceaux/fr/`. Un morceau
-   n'est compté et publié que s'il a été retouché et que le vérificateur n'y trouve plus rien.
+3. **Il est relu et corrigé**, souvent largement, dans `morceaux/fr/`. Un morceau n'est compté
+   et publié que s'il a été retouché et que le vérificateur n'y trouve plus rien.
 
 Ce que cette méthode ne dit pas : l'inférence achetée fournit un **brouillon**, pas la
 traduction finale. Il arrive qu'un achat ne rapporte aucun texte, ou que le mineur rende le

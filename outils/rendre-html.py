@@ -283,13 +283,13 @@ def accueil(bilan: dict, introductions: int) -> str:
 | --- | --- |
 | **[Pages d'introduction](FLOP-fr.html)** | Présentation générale, agents, mineurs, vérification : {introductions} pages traduites, en un seul document. |
 | **[Spécification](SPECIFICATION-fr.html)** — en cours | Le *yellow paper*, version 0.5.0. **{avancement.phrase(bilan)}.** Seuls les morceaux relus sont publiés. |
-| **[Provenance](PROVENANCE.html)** | Pour chaque morceau de la spécification : la date, le mineur, le canal de calcul, le coût, et un lien vers l'explorateur du testnet. |
+| **[Provenance](PROVENANCE.html)** | Pour chaque morceau acheté : la date, le mineur, le canal de calcul, le coût, et un lien vers l'explorateur du testnet. Les morceaux traduits sans achat y sont listés à part. |
 
 ## Comment la spécification est traduite
 
 La spécification fait {avancement.nombre(bilan['mots'])} mots. Elle est figée, puis découpée en {bilan['morceaux']} morceaux numérotés. Pour chaque morceau :
 
-1. le **premier jet** est acheté à un mineur du **testnet FLOP** par un agent, payé en FLOP de test ;
+1. pour la plupart des morceaux, le **premier jet** est acheté à un mineur du **testnet FLOP** par un agent, payé en FLOP de test ; les morceaux les plus courts sont traduits directement, sans achat ;
 1. ce premier jet est contrôlé par un vérificateur : titres, puces, tableaux, identifiants du protocole, valeurs des nombres ;
 1. il est **relu et corrigé**, souvent largement, avant d'être publié.
 
