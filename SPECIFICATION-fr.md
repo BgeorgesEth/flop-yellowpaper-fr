@@ -1,6 +1,6 @@
 # Spécification du protocole FLOP — traduction française en cours
 
-> **Traduction non officielle**, ni relue ni approuvée par FLOP Labs. En cas de divergence, **l'original anglais fait foi**. **Traduction inachevée : 11 morceaux relus sur 192 — 2 568 mots de l'original sur 55 486, soit 4,6 %.** Seuls les morceaux relus figurent ici, dans l'ordre de l'original ; les passages manquants sont signalés. Pour la plupart des morceaux, le premier jet est acheté à un mineur du testnet FLOP, puis contrôlé, relu et corrigé ; les plus courts sont traduits directement. Le détail, morceau par morceau, est dans `PROVENANCE.md`. Les mentions légales sont en fin de document.
+> **Traduction non officielle**, ni relue ni approuvée par FLOP Labs. En cas de divergence, **l'original anglais fait foi**. **Traduction inachevée : 11 morceaux relus sur 192 — 2 694 mots de l'original sur 55 612, soit 4,8 %.** Seuls les morceaux relus figurent ici, dans l'ordre de l'original ; les passages manquants sont signalés. Pour la plupart des morceaux, le premier jet est acheté à un mineur du testnet FLOP, puis contrôlé, relu et corrigé ; les plus courts sont traduits directement. Le détail, morceau par morceau, est dans `PROVENANCE.md`. Les mentions légales sont en fin de document.
 
 <small>Morceaux 001 et 002 : pas encore publiés (à traduire ou en cours de relecture).</small>
 
@@ -243,7 +243,18 @@ les rôles et les symboles sont au §1.1.
 | BABE | Blind Assignment for Blockchain Extension — le moteur de production de blocs par créneaux de Substrate |
 | Siège disponible (*live seat*) | un siège de l'ensemble actif qui satisfait le prédicat de disponibilité de session de R15.4d, lu dans l'état finalisé ; seuls les sièges disponibles sont tirés pour le comité de finalité |
 | AlephBFT | le protocole de finalité BFT asynchrone, à diffusion atomique, qu'adopte FLOP (Aleph, AFT 2019) |
-| BFT | Byzantine Fault Tolerant/Tolerance (tolérant / tolérance aux fautes byzantines) — la sûreté d'AlephBFT suppose strictement **PoI et vérification**
+| BFT | Byzantine Fault Tolerant/Tolerance (tolérant / tolérance aux fautes byzantines) — la sûreté d'AlephBFT suppose strictement `< ⅓` de sièges byzantins au comité |
+| DAG | Directed Acyclic Graph (graphe orienté acyclique) — le graphe d'unités qu'un comité ordonne |
+| BFT-DAG | un DAG ordonné par un protocole d'accord byzantin (finalité déterministe) |
+| VRF | Verifiable Random Function (fonction aléatoire vérifiable) — les sorties BABE de chaque bloc servent de graine à l'échantillonnage du comité ; l'aléa de l'époque est la solution de secours en cas de fenêtre vide |
+| FRAME | le cadre d'exécution de Substrate (le modèle de programmation des pallets et du runtime) ; la couche d'exécution et d'état |
+| WASM | WebAssembly — le bytecode du runtime sur la chaîne, remplacé par `set_code` |
+| SCALE | le codec binaire canonique de Substrate pour les contenus du stockage et des extrinsèques |
+| Perbill | type à virgule fixe de Substrate, en parties par milliard (p. ex. le seuil d'attestation) |
+| RPC / P2P | interface d'appel de procédure à distance / réseau pair à pair |
+| FinalizedPrefix | l'interface, indépendante du moteur, qui expose le préfixe de blocs finalisé par AlephBFT |
+
+**PoI et vérification**
 
 <small>Morceau 013 : pas encore publié (à traduire ou en cours de relecture).</small>
 

@@ -14,10 +14,10 @@ Ce que cela ne dit pas : l'inférence achetée fournit un brouillon, pas la trad
 
 ## Où en est la traduction
 
-- **11 morceaux relus sur 192 — 2 568 mots de l'original sur 55 486, soit 4,6 %.**
+- **11 morceaux relus sur 192 — 2 694 mots de l'original sur 55 612, soit 4,8 %.**
 - Achats ayant produit un premier jet : **9**, auprès de 4 mineurs différents, pour **6,648588 FLOP de test** au total.
 - Achats payés n'ayant produit aucun texte (mineur resté muet) : **2**. Leur coût n'est pas consigné dans les fiches ; il n'est donc pas compris dans le total ci-dessus.
-- Morceaux traduits à la main, **sans aucun achat** : **3** (304 mots de l'original).
+- Morceaux traduits à la main, **sans aucun achat** : **3** (430 mots de l'original).
 
 ## Morceau par morceau
 
@@ -48,7 +48,7 @@ Ces morceaux n'ont fait l'objet d'aucun achat d'inférence : ils sont trop court
 | morceau | mots (EN) | provenance | état |
 | --- | ---: | --- | --- |
 | 009 | 52 | traduit à la main, sans achat (morceau trop court pour justifier un achat) | relu |
-| 012 | 126 | traduit à la main, sans achat (morceau trop court pour justifier un achat) | relu |
+| 012 | 252 | traduit à la main, sans achat (morceau trop court pour justifier un achat) | relu |
 | 014 | 126 | traduit à la main, sans achat (morceau trop court pour justifier un achat) | relu |
 
 ## Achats sans texte, tâches en attente
