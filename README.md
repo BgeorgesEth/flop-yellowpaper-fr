@@ -60,6 +60,12 @@ traduits directement à la main, sans achat, et [PROVENANCE.md](PROVENANCE.md) l
 3. **Il est relu et corrigé**, souvent largement, dans `morceaux/fr/`. Un morceau n'est compté
    et publié que s'il a été retouché et que le vérificateur n'y trouve plus rien.
 
+**Qui relit.** La relecture et la correction sont faites par **Claude**, l'assistant
+d'Anthropic, qui compare chaque passage à l'anglais et au [glossaire](GLOSSAIRE.md). Il en va
+de même des morceaux dits « traduits à la main » : ils sont traduits par Claude, sans achat
+sur le testnet. **Aucune relecture humaine systématique n'a lieu avant publication** : une
+erreur peut subsister, et l'original anglais fait foi.
+
 Ce que cette méthode ne dit pas : l'inférence achetée fournit un **brouillon**, pas la
 traduction finale. Il arrive qu'un achat ne rapporte aucun texte, ou que le mineur rende le
 passage en anglais — le morceau est alors traduit à la main, et

@@ -293,6 +293,8 @@ La spécification fait {avancement.nombre(bilan['mots'])} mots. Elle est figée,
 1. ce premier jet est contrôlé par un vérificateur : titres, puces, tableaux, identifiants du protocole, valeurs des nombres ;
 1. il est **relu et corrigé**, souvent largement, avant d'être publié.
 
+La relecture et la correction sont faites par **Claude**, l'assistant d'Anthropic, de même que les morceaux traduits sans achat. **Aucune relecture humaine systématique n'a lieu avant publication** : une erreur peut subsister, et l'original anglais fait foi.
+
 L'inférence achetée sur le testnet fournit donc un brouillon, pas la traduction finale. Il arrive qu'un achat ne rapporte rien, ou que le mineur rende le texte en anglais : la page [Provenance](PROVENANCE.html) le dit morceau par morceau. Les premiers jets d'origine restent lisibles dans le dépôt, dossier `morceaux/brut/`.
 
 Les pages d'introduction, elles, **n'ont pas été traduites par inférence achetée sur le testnet**.

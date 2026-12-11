@@ -8,6 +8,8 @@ La traduction de la **spécification** FLOP (*yellow paper*) est faite ainsi, mo
 2. ce premier jet est contrôlé par `outils/verifier-traduction.py --morceaux` (titres, puces, tableaux, identifiants, valeurs des nombres) ;
 3. il est ensuite **relu et corrigé**, souvent largement, avant d'être compté comme relu. Le premier jet d'origine reste lisible dans `morceaux/brut/`, le texte relu dans `morceaux/fr/`.
 
+**Qui relit.** La relecture et la correction sont faites par **Claude**, l'assistant d'Anthropic, qui compare chaque passage à l'anglais et au glossaire. Les morceaux dits « traduits à la main » sont eux aussi traduits par Claude, sans achat sur le testnet. **Aucune relecture humaine systématique n'a lieu avant publication** : une erreur peut subsister, et l'original anglais fait foi.
+
 Ce que cela ne dit pas : l'inférence achetée fournit un brouillon, pas la traduction finale. La colonne « premier jet conservé » mesure la ressemblance, mot à mot, entre le premier jet et le texte relu : 100 % voudrait dire qu'aucun mot n'a été retouché.
 
 **Les quatre pages d'introduction** (`fr/intro-agent.md`, `fr/intro-miner.md`, `fr/intro-verification.md`, `fr/teaser.md`) **n'ont pas été traduites par inférence achetée sur le testnet** : elles ne figurent donc pas dans ce tableau.
