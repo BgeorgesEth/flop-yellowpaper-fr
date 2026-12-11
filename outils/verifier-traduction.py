@@ -22,7 +22,11 @@ RACINE = Path(__file__).resolve().parent.parent
 # Tout ce qui doit traverser la traduction sans être touché.
 IDENTIFIANTS = re.compile(
     r"\b(?:D-\d{4}|R\d+\.\d+[a-z]?|PoUI|PoI|HTLC|HARD|SOFT|TEE|GFLOP/s|FLOPs?)\b"
+    r"|(?<![\d.,])\d{4}\.\d{4,5}(?![\d,])"
 )
+# Un identifiant arXiv (2501.16007) n'est pas un nombre : il garde son point en français.
+# Il est comparé tel quel comme identifiant et retiré de la comparaison des valeurs.
+ARXIV = re.compile(r"(?<![\d.,])\d{4}\.\d{4,5}(?![\d,])")
 # Les nombres sont comparés en valeur, pas en écriture : l'anglais écrit « 10,000 » et
 # « 2.5% » là où le français écrit « 10 000 » et « 2,5 % ». Comparer les chaînes
 # signalerait chaque conversion correcte et laisserait passer les vraies erreurs.
@@ -127,6 +131,7 @@ def comparer(nom: str, en: str, fr: str) -> list:
     # Ni le code ni les numéros de version (0.5.0) ne sont des nombres à convertir.
     def prose(texte: str) -> str:
         texte = re.sub(r"\b\d+\.\d+\.\d+\b", " ", CODE.sub(" ", texte))
+        texte = ARXIV.sub(" ", texte)                                         # identifiants arXiv
         texte = re.sub(r"§\s*\d+(?:\.\d+)*", " ", texte)                       # renvois : §3.3, §12
         texte = re.sub(r"(?m)^#+\s*\d+(?:\.\d+)*\.?", " ", texte)             # titres numérotés : ### 1.1
         texte = re.sub(r"\bR\d+\.\d+[a-z]?\b", " ", texte)                    # règles numérotées : R1.2a, R15.4b

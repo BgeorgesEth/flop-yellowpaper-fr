@@ -255,3 +255,18 @@ Termes fixés à la relecture des premiers morceaux, le 10 décembre 2026.
 | finality stall | blocage de la finalité | |
 | head / tip (de la chaîne) | tête de chaîne | |
 | rate limit | limitation du débit | |
+| seat | siège | « siège disponible » pour *live seat* |
+| safety | sûreté | la propriété du consensus ; jamais « sécurité » |
+| realized committee | comité réalisé | « taille réalisée du comité » |
+| sampler | échantillonneur | |
+| triple moat | triple rempart | |
+| stake-splitting / identity splitting | fractionnement de la mise en jeu / d'identité | |
+| time-slicing | partage en temps | |
+| verification duty | tâche de vérification | |
+| capacity reservation | réservation de capacité | |
+| epoch tariff | tarif d'époque | |
+| service lane | voie de service | `ServiceLane` reste tel quel |
+| memory head | tête de mémoire | |
+| voucher | bon | « bons cumulatifs » |
+| payer | payeur | |
+| provider | fournisseur | |

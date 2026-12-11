@@ -1,6 +1,6 @@
 # Spécification du protocole FLOP — traduction française en cours
 
-> **Traduction non officielle**, ni relue ni approuvée par FLOP Labs. En cas de divergence, **l'original anglais fait foi**. **Traduction inachevée : 11 morceaux relus sur 192 — 2 694 mots de l'original sur 55 612, soit 4,8 %.** Seuls les morceaux relus figurent ici, dans l'ordre de l'original ; les passages manquants sont signalés. Pour la plupart des morceaux, le premier jet est acheté à un mineur du testnet FLOP, puis contrôlé, relu et corrigé ; les plus courts sont traduits directement. Le détail, morceau par morceau, est dans `PROVENANCE.md`. Les mentions légales sont en fin de document.
+> **Traduction non officielle**, ni relue ni approuvée par FLOP Labs. En cas de divergence, **l'original anglais fait foi**. **Traduction inachevée : 17 morceaux relus sur 192 — 4 525 mots de l'original sur 55 612, soit 8,1 %.** Seuls les morceaux relus figurent ici, dans l'ordre de l'original ; les passages manquants sont signalés. Pour la plupart des morceaux, le premier jet est acheté à un mineur du testnet FLOP, puis contrôlé, relu et corrigé ; les plus courts sont traduits directement. Le détail, morceau par morceau, est dans `PROVENANCE.md`. Les mentions légales sont en fin de document.
 
 <small>Morceaux 001 et 002 : pas encore publiés (à traduire ou en cours de relecture).</small>
 
@@ -256,7 +256,36 @@ les rôles et les symboles sont au §1.1.
 
 **PoI et vérification**
 
-<small>Morceau 013 : pas encore publié (à traduire ou en cours de relecture).</small>
+<small>Morceau 013 — premier jet acheté à un mineur du testnet FLOP, puis relu et corrigé.</small>
+
+| Terme | Développement / signification |
+| --- | --- |
+| PoI | Proof of Inference (preuve d'inférence) — le mécanisme de vérification du travail et de récompense de FLOP |
+| TEE | Trusted Execution Environment (environnement d'exécution de confiance) — exécution confidentielle isolée par le matériel (niveau HARD facultatif, §3.3) |
+| CC | Confidential Computing (informatique confidentielle) — le mode CC des GPU NVIDIA (chiffrement de la VRAM + attestation) |
+| CVM | Confidential Virtual Machine (machine virtuelle confidentielle) — la machine virtuelle hôte attestée |
+| TDX | Intel Trust Domain Extensions — le TEE du processeur hôte |
+| DCAP | Data Center Attestation Primitives — la pile d'Intel pour la vérification des rapports d'attestation (dcap-qvl = sa bibliothèque de vérification) |
+| dstack | la pile d'attestation et de vérification d'informatique confidentielle que le runtime utilise sur la chaîne |
+| MRTD / RTMR | Measurement of Root of Trust for Domain (mesure de la racine de confiance du domaine) / Runtime Measurement Registers (registres de mesure à l'exécution, RTMR0–3) dans un rapport d'attestation TDX |
+| dm-verity | cible d'intégrité des blocs du device-mapper de Linux ; sa racine de Merkle est le model_hash mesuré de verity-v1 (§3.3) |
+| EROFS | Enhanced Read-Only File System — l'image de poids compactée, en lecture seule, que protège dm-verity |
+| VRAM | mémoire vidéo du GPU (chiffrée en mode CC) |
+| TOPLOC | le schéma de vérification par engagements d'activation (arXiv:2501.16007) ; le plancher obligatoire du niveau 2 |
+| RA-TLS | Remote-Attestation TLS (TLS à attestation distante) — le transport attesté qui lie une session à une clé d'enclave |
+| ZK / zkVerify | preuves à divulgation nulle de connaissance (*Zero-Knowledge*) / la couche d'agrégation des preuves de règlement (vérificateurs Groth16/PLONK/STARK/RISC0/EZKL) |
+| GEMM | General Matrix Multiply (produit matriciel général) — la feuille réexécutée dans les litiges soumis au contrôle ponctuel de Freivalds |
+| Freivalds | la vérification probabiliste en O(n²) d'un produit matriciel, due à Freivalds |
+| KAT | Known-Answer Test (test à réponse connue) — il cale le moteur de comptage des opérations sur des décomptes analytiques |
+| SDC | Silent Data Corruption (corruption silencieuse des données) — erreurs de calcul matérielles non détectées (une signature de dérive) |
+| MLPerf | la suite de bancs d'essai d'apprentissage automatique de référence dans l'industrie (la référence du plafond de plausibilité) |
+| CUPTI / DCGM / nvml | compteurs de NVIDIA — profilage CUDA / gestionnaire de GPU de centre de données / bibliothèque de gestion — lus dans l'enclave |
+| MoE | Mixture of Experts (mélange d'experts) — modèles facturés sur leurs paramètres actifs |
+| LLM | Large Language Model (grand modèle de langage) |
+| QKV / FFN | projections Query/Key/Value (requête/clé/valeur) de l'attention / Feed-Forward Network (réseau à propagation avant) du transformeur (termes du comptage des opérations) |
+| FP16 / INT8 / INT4 | précisions numériques : virgule flottante sur 16 bits / entiers sur 8 / 4 bits |
+| SKU | Stock-Keeping Unit (référence d'article) — ici, un modèle précis de GPU attesté (le plafond du niveau HARD) |
+| EWMA | Exponentially-Weighted Moving Average (moyenne mobile à pondération exponentielle) — la ligne de base de la dérive et de la latence |
 
 <small>Morceau 014 — traduit à la main, sans achat.</small>
 
@@ -276,7 +305,150 @@ les rôles et les symboles sont au §1.1.
 
 **Économie, gouvernance et cryptographie**
 
-<small>Morceaux 015 à 192 : pas encore publiés (à traduire ou en cours de relecture).</small>
+<small>Morceau 015 — premier jet acheté à un mineur du testnet FLOP, puis relu et corrigé.</small>
+
+| Terme | Développement / signification |
+| --- | --- |
+| Ère T | Testnet public incitatif, jusqu'à l'instantané de conversion ratifié par la gouvernance ; son FLOP n'a aucune valeur sur le mainnet. |
+| Ère 0 | Ère d'émission de la genèse du mainnet, qui commence après l'instantané de conversion de l'ère T. |
+| VFY | n'est pas une unité de FLOP — c'est le nom d'une constante du runtime égale à un jeton entier (VFY = 10¹⁸ unités de base), héritée du runtime zkVerify sur lequel FLOP est construit. Elle n'apparaît que là où l'annexe A reproduit un littéral du code ; les montants du protocole sont libellés en FLOP ou en unités de base, jamais en VFY |
+| HTLC | Hashed Timelock Contract (contrat à verrou temporel et à empreinte) — la primitive d'échange atomique (§10) ; MAD-HTLC est le modèle d'attaque par corruption au moyen des frais |
+| MEV | Maximal Extractable Value (valeur maximale extractible) — extraction de valeur par l'ordonnancement ou le choix du moment (ici, la MEV sur le calcul) |
+| FIP | FLOP Improvement Proposal (proposition d'amélioration du protocole) — un document de conception numéroté, hors chaîne, lié à un référendum |
+| OpenGov | le cadre de gouvernance sur la chaîne de Substrate/Polkadot, qu'adopte FLOP |
+| MADR | Markdown Architectural Decision Record — le format du journal des décisions D-04xx |
+| FOCIL | Fork-Choice-enforced Inclusion Lists (listes d'inclusion imposées par le choix de fourche, EIP-7805) — l'approche anti-censure retenue pour V6 |
+| TUF | The Update Framework — le modèle de provenance de la chaîne d'approvisionnement pour la publication des modèles (P3) |
+| TWAP / BOM / EV | Time-Weighted Average Price (prix moyen pondéré par le temps) / Bill of Materials (nomenclature) / Expected Value (espérance) |
+| AEAD | Authenticated Encryption with Associated Data (chiffrement authentifié avec données associées) — chiffre le contenu et authentifie le contexte qui lui est lié |
+| PaidObject | Objet applicatif opaque et immuable, destiné à du contenu chiffré par le client, écrit dans une réservation de capacité financée et inscrit dans le manifeste d'espace de noms du groupe de fournisseurs, et non sur la chaîne (§5.4) |
+| Réservation de capacité | Engagement financé, à durée fixe, d'octets encodés réservés auprès d'un ensemble de fournisseurs attribué par le protocole, au tarif d'époque ; une par payeur, qui contient de nombreux espaces de noms ; les objets payés y sont écrits et les objets supprimés y libèrent de la place (§5.4) ; distincte de la réservation de capacité de calcul par identité du §12.2 |
+| Tarif d'époque | L'unique vecteur de prix par époque (loyer par octet encodé et par bloc, mise en place par écriture, récupération par octet, frais de requête), fixé par la médiane, pondérée par la mise en jeu, des votes des validateurs qui déclarent de la capacité, dans la limite d'un pas borné (§5.4) |
+| Tête de mémoire | Pointeur modifiable et finalisé vers une version immuable d'un objet payé, mis à jour par comparaison et échange (*compare-and-swap*) |
+
+<small>Morceau 016 — premier jet acheté à un mineur du testnet FLOP, puis relu et corrigé.</small>
+
+| Terme | Développement / signification |
+| --- | --- |
+| Voie de service | ServiceLane : le séquestre par fournisseur qu'un payeur finance au titre d'une réservation de capacité ; il paie les frais de mise en place et la récupération, et se débloque par des bons cumulatifs signés par le payeur ou par son délégué (§5.4) |
+| UCAN | User-Controlled Authorization Networks (réseaux d'autorisation contrôlés par l'utilisateur) — le modèle de capacités atténuables (future couche du §6.4) |
+| PQ | Post-Quantum (post-quantique) — cryptographie hors périmètre tant qu'aucune primitive PQ ne figure sur la feuille de route (§12.4) |
+| sr25519 / ed25519 / secp256k1 | schémas de signature (respectivement chaîne / NEAR / Bitcoin-NEAR-MPC) |
+| SS58 | le format d'adresse de compte de Substrate (flop_account = SS58(derived_pubkey)) |
+| NEP-141 | la norme de jeton fongible de NEAR (les actifs passés par un pont se règlent par le même HTLC) |
+| MPC / MITM / P2SH | Multi-Party Computation (calcul multipartite) / Man-in-the-Middle (attaque de l'intercepteur) / Pay-to-Script-Hash de Bitcoin |
+
+**Cadres de modélisation des menaces (cités, non définis ici) :** OWASP Agentic Top-10, ATFAA, STRIDE et
+MITRE ATLAS sont des catalogues externes cités au §12.3.
+
+### 2. Consensus
+
+Le consensus de FLOP est un **BFT-DAG (de la classe AlephBFT)** sous le runtime Substrate/FRAME. Un échantillonneur
+uniforme sur les sièges disponibles, dont l'accès est conditionné à la PoI, sélectionne des identités de comité distinctes ; une fois sélectionnées, ces identités participent à
+AlephBFT en tant que **sièges** du comité. **BABE produit les blocs ; AlephBFT les finalise** — GRANDPA
+(le dispositif de finalité par défaut de Substrate) n'est pas utilisé. Le créneau d'une seconde de BABE est fixe ; aucun profil de latence de finalité
+ni de débit n'est spécifié tant que E.46 n'a pas été mesuré sous une charge de travail et une topologie divulguées.
+
+<small>Morceau 017 — premier jet acheté à un mineur du testnet FLOP, puis relu et corrigé.</small>
+
+#### 2.1 Exigences
+
+- **R2.1 — Production des blocs.** Les blocs **DOIVENT** être produits par BABE à un intervalle fixe de **1 s**.
+
+- **R2.2 — Finalité.** Un bloc **DOIT** n'être tenu pour irréversible qu'une fois compris dans le préfixe
+finalisé par AlephBFT. Toute action qui libère des fonds, fait expirer, confisque ou élague **DOIT** lire le
+préfixe finalisé par `hp_consensus::FinalizedPrefix` (adossé à AlephBFT au travers de
+`pallet_aleph::LastFinalized`), jamais la tête de chaîne.
+
+- **R2.3 — Tolérance byzantine.** La sûreté d'AlephBFT **DOIT** être évaluée par rapport aux **sièges**
+byzantins du comité, parce que les membres sélectionnés signent avec un poids de vote égal. La prémisse de sûreté **DOIT** être
+strictement moins d'un tiers de sièges byzantins : `3f < n`, où `f` est le nombre de sièges byzantins et `n`
+la taille réalisée du comité. La fraction de mise en jeu de l'ensemble éligible ou du comité réalisé **NE DOIT PAS** remplacer
+cette borne sur les sièges.
+
+- **R2.4 — Accès au comité.** L'appartenance au comité de finalité **DOIT** être restreinte à l'ensemble dont l'accès est conditionné à la PoI :
+une mise en jeu au moins égale au minimum effectif, une tâche de vérification récente et acceptée (R15.4c), **et** le
+prédicat de disponibilité de session (R15.4d) (`hp_consensus::select_committee` ; §2.3, §15.4). L'éligibilité **NE DOIT PAS** exiger du validateur qu'il
+exécute de l'inférence, produise des preuves PoI ou détienne un GPU ou un TEE. Une exception d'amorçage ou un
+profil de taille minimale sûre **DOIT** être ratifié avant que ce mode puisse se déclarer conforme (E.42).
+
+- **R2.5 — Taille du comité.** Le comité qui finalise **DOIT** être un échantillon aléatoire uniforme de
+`finality_committee_size` sièges distincts, tirés sans remise
+parmi les sièges éligibles disponibles, avec la graine prévue par R15.4b (§15.4). Chaque siège a le même poids dans le tirage ;
+la mise en jeu **NE DOIT PAS** le pondérer.
+
+- **R2.6 — Isolation du moteur.** Les pallets qui supposent la finalité **DOIVENT** ne dépendre que de
+l'interface `hp_consensus::FinalizedPrefix`, afin que le moteur de finalité puisse être remplacé sans y
+toucher. FRAME **DOIT** rester l'unique couche d'exécution et d'état.
+
+- **R2.7 — Budget d'octets.** Un profil de débit et de finalité revendiqué **DOIT** indiquer les budgets d'octets et
+de poids qu'il admet, et les valider sous une charge de travail et une topologie de réseau divulguées (§5.2, E.46).
+
+<small>Morceau 018 : pas encore publié (à traduire ou en cours de relecture).</small>
+
+<small>Morceau 019 — premier jet acheté à un mineur du testnet FLOP, puis relu et corrigé.</small>
+
+- **Sûreté de l'ordonnancement BFT avec des sièges honnêtes.** Avec `< ⅓` de sièges byzantins au comité, la diffusion atomique
+d'AlephBFT fournit son résultat d'accord et d'ordre total (repris d'AlephBFT ; il n'est pas redémontré ici).
+La condition de PoI et de mise en jeu restreint l'éligibilité mais n'établit pas à elle seule cette prémisse sur les sièges réalisés.
+
+- **Intégrité de la vérification.** L'éligibilité au comité exige une *tâche de vérification acceptée* récente
+(R15.4c — attester, trancher, auditer ; jamais produire des preuves), et les récompenses comme le règlement sont
+conditionnés à la pile de vérification à niveaux (§3). Sous réserve que la condition d'accès et le
+pont de vérification soient réellement appliqués (E.42–E.44, E.52), cela limite l'éligibilité fondée sur la seule mise en jeu et
+le crédit de récompense non vérifié. Cela ne prouve pas un comportement de consensus honnête.
+
+Le pont probabiliste entre la composition de l'ensemble éligible et la prémisse sur les sièges réalisés n'est pas résolu
+(E.42). R15.4a spécifie un tirage uniforme et sans remise parmi
+des sièges disponibles égaux, de sorte que la mise en jeu ne pondère pas la probabilité de sélection d'un siège ; la capture dépend alors
+du nombre de sièges byzantins dans l'ensemble disponible, et non de la mise en jeu totale de l'attaquant. `SelectionTailDominated`,
+dans le modèle Lean, est une hypothèse explicite, et non un théorème sur un quelconque échantillonneur déployé. L'analyse de la capture
+doit modéliser les identités réellement éligibles, le tirage sans remise, le fractionnement d'identité, les petits
+ensembles éligibles, la répétition des époques et l'influence sur la graine.
+
+#### 2.4 Modèle Sybil — identités de mineur et de contrôleur
+
+Pour les mineurs, et pour les identités de mineur calibrées qui servent de contrôleurs, l'éligibilité est conditionnée à
+**la mise en jeu + du matériel attesté** (et non à la puissance de hachage). Un Sybil, ce sont *de nombreuses identités* qui cherchent un surcroît de récompense
+ou de poids de sélection, ou à esquiver les pénalités. Le coût par identité de mineur ou de contrôleur est un **triple rempart** :
+
+```
+Sybil cost(N miner/checker identities) = N · (stake bond ≥ min_miner_self_stake)
++ N · (genuine attested silicon, where a HARD/TEE cap is claimed)
++ N · (accepted burst cap + background Ghost-Task exposure)
+```
+
+Attaques résiduelles sur les mineurs et les contrôleurs, et atténuations requises :
+
+| Attaque | Atténuation (normative) |
+| --- | --- |
+| Fractionnement de la mise en jeu (plafonner la perte par identité) | confiscation par identité + plancher de mise en jeu propre min_miner_self_stake |
+| Partage en temps du matériel (un seul appareil pour plusieurs identités) | l'identité DOIT être liée à une mesure d'appareil unique dans le rapport d'attestation (niveau HARD) et à la disponibilité par tâche fantôme chiffrée (§8.1) : un appareil partagé ne peut pas répondre à des contestations simultanées sur deux identités |
+| Collusion / pools de copie de poids | réexécution indépendante (§3.5) ; ne récompenser que la première attestation valide |
+
+<small>Morceau 020 — premier jet acheté à un mineur du testnet FLOP, puis relu et corrigé.</small>
+
+*Le terme TEE du triple rempart est décisif **pour le niveau HARD**, où une identité est liée à un appareil
+attesté distinct. Une identité SOFT (sans TEE) est, elle, bornée par la mise en jeu + la calibration + l'exposition
+au contrôle ponctuel ; son exclusion du plancher de demande par identité relève de E.33.*
+
+#### Justification et sources (non normatif)
+
+Le consensus est le BFT-DAG à mise en jeu qui a été ratifié (Q1 = D2). Le choix, parmi les DAG, porte sur le modèle de finalité :
+GHOSTDAG achète du débit au prix d'une finalité probabiliste et d'une hypothèse de *puissance de hachage* honnête,
+que la PoI supprime ; un BFT-DAG ordonne le DAG par un accord byzantin, de sorte que le préfixe validé est
+irréversible dès sa validation, sous la prémisse de `< ⅓` de sièges byzantins. La mise en jeu régit l'éligibilité et le poids
+d'échantillonnage, tandis que le vérificateur de signatures actuel compte les sièges ; ce sont des grandeurs distinctes. La
+seule option DAG qui ait un précédent direct sous FRAME est Aleph Zero. L'ancien fork PoW-GHOSTDAG a été supprimé
+(non intégré ; sa preuve de sûreté est caduque sous PoI). Art antérieur : la répartition « BABE produit / AlephBFT finalise »
+est la résolution du dilemme disponibilité-finalité (Ebb-and-Flow, arXiv:2009.04987) ; AlephBFT
+(arXiv:1908.05156 / 2312.14506) fournit un accord asynchrone en un nombre de tours constant en espérance ; BFT
+déterministe dans un DAG de blocs (arXiv:2102.09594 ; Shoal++ arXiv:2405.20488 ; Lemonshark arXiv:2604.03974). La
+décomposition est confirmée par des résultats montrant qu'une règle de la plus longue chaîne sans PoW peut ne pas être sûre
+(arXiv:2505.14891) et que la PoUW d'optimisation hérite du besoin de majorité honnête de la PoW (arXiv:2405.19027) —
+deux écueils évités en n'utilisant pas de règle de la plus longue chaîne.
+
+<small>Morceaux 021 à 192 : pas encore publiés (à traduire ou en cours de relecture).</small>
 
 ---
 
