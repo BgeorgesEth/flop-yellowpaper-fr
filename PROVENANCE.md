@@ -16,10 +16,10 @@ Ce que cela ne dit pas : l'inférence achetée fournit un brouillon, pas la trad
 
 ## Où en est la traduction
 
-- **17 morceaux relus sur 192 — 4 525 mots de l'original sur 55 612, soit 8,1 %.**
-- Achats ayant produit un premier jet : **14**, auprès de 6 mineurs différents, pour **10,069522 FLOP de test** au total.
-- Achats payés n'ayant produit aucun texte (mineur resté muet) : **7**. Leur coût n'est pas consigné dans les fiches ; il n'est donc pas compris dans le total ci-dessus.
-- Morceaux traduits à la main, **sans aucun achat** : **3** (430 mots de l'original).
+- **22 morceaux relus sur 192 — 5 998 mots de l'original sur 55 612, soit 10,8 %.**
+- Achats ayant produit un premier jet : **23**, auprès de 14 mineurs différents, pour **26,189941 FLOP de test** au total.
+- Achats payés n'ayant produit aucun texte (mineur resté muet) : **43**. Leur coût n'est pas consigné dans les fiches ; il n'est donc pas compris dans le total ci-dessus.
+- Morceaux traduits à la main, **sans aucun achat** : **4** (801 mots de l'original).
 
 ## Morceau par morceau
 
@@ -39,14 +39,30 @@ Les heures sont en heure de Paris. « Reçu le » est le moment où l'agent a fi
 | 015 | 10 décembre 2026, 21 h 09 | [`5EPVdF3N8v…tFNfqf`](https://testnet.flopscan.io/mining/5EPVdF3N8v58CrH41dMn4vauN7ffBq1zr3nZGcFJJntFNfqf) | [`0x9262216b…3f70a3`](https://testnet.flopscan.io/channels/0x9262216b768fd0ccc73034f9e9cda7e0cc6c34e963b8ae21327a5f573f3f70a3) | 0,800000 | 0,812178 | 374 | 2 % | relu |
 | 016 | 10 décembre 2026, 23 h 06 | [`5HN36mDHya…36xnos`](https://testnet.flopscan.io/mining/5HN36mDHyawjSAqx33d5E8YbmVYpsiENNVzCaEUhHQ36xnos) | [`0x2a858fdd…ab09c6`](https://testnet.flopscan.io/channels/0x2a858fdd369c1ca41ef2a351595ebcba1aacc52bfb15dec9dd154213d6ab09c6) | 0,800000 | 0,812189 | 223 | 69 % | relu |
 | 017 | 10 décembre 2026, 23 h 13 | [`5HN36mDHya…36xnos`](https://testnet.flopscan.io/mining/5HN36mDHyawjSAqx33d5E8YbmVYpsiENNVzCaEUhHQ36xnos) | [`0x23cb5058…510c2f`](https://testnet.flopscan.io/channels/0x23cb50584199a9c94097bebc12af9b6995f48408aabd82b05ff07cd4a0510c2f) | 0,800000 | 0,012178 | 296 | 74 % | relu |
+| 018 | 13 décembre 2026, 2 h 26 | [`5CqwxoNQYa…sJheWW`](https://testnet.flopscan.io/mining/5CqwxoNQYar5qdnanSKp889jAWtcu6DPxf1eVfd29psJheWW) | [`0x4bda18df…2af4cc`](https://testnet.flopscan.io/channels/0x4bda18df3272d6c7dae0abc97468ec21e68f22de7d576aa90501e90cbb2af4cc) | 5,000000 | 5,126212 | 361 | 37 % | relu |
+| 018 | 13 décembre 2026, 4 h 51 | [`5G6SaGsNyh…PsCSqJ`](https://testnet.flopscan.io/mining/5G6SaGsNyhPjoRNAHAFTDrg1xkgtsn8Nifs9cYvUrZPsCSqJ) | [`0x12cc17d3…ad670f`](https://testnet.flopscan.io/channels/0x12cc17d3c44d9608de26ff1fda497c4e6325277a38d331a7f0c10593e3ad670f) | 2,480000 | 2,544819 | 361 | 37 % | relu |
+| 018 | 13 décembre 2026, 6 h 00 | [`5DvKP6D9HQ…1XA6GY`](https://testnet.flopscan.io/mining/5DvKP6D9HQs41ixz74mqNcQJ4X3L9BcuzWU8qj6Pco1XA6GY) | [`0x747de5f8…dbf521`](https://testnet.flopscan.io/channels/0x747de5f8aad8c72f51b0e5d5c14202a3aa03b63996eb02218790822280dbf521) | 1,000000 | 0,000000 | 361 | 37 % | relu |
+| 018 | 13 décembre 2026, 8 h 42 | [`5G6SaGsNyh…PsCSqJ`](https://testnet.flopscan.io/mining/5G6SaGsNyhPjoRNAHAFTDrg1xkgtsn8Nifs9cYvUrZPsCSqJ) | [`0x0af4611a…2bba8a`](https://testnet.flopscan.io/channels/0x0af4611a722400a730f9fcba35b39a9bf821278f7261ef8768d30f357b2bba8a) | 0,800000 | 0,879787 | 361 | 37 % | relu |
 | 019 | 11 décembre 2026, 2 h 40 | [`5HEW99y1m9…HjAuPr`](https://testnet.flopscan.io/mining/5HEW99y1m95amEterVyTEDrjNYcBoujek8zAy4j42aHjAuPr) | [`0x05ffca9e…57bd71`](https://testnet.flopscan.io/channels/0x05ffca9e80513c5f5afee08f504938ec8386427b3e3c81e8560a03099157bd71) | 0,960000 | 0,972254 | 355 | 65 % | relu |
 | 020 | 11 décembre 2026, 3 h 51 | [`5HN36mDHya…36xnos`](https://testnet.flopscan.io/mining/5HN36mDHyawjSAqx33d5E8YbmVYpsiENNVzCaEUhHQ36xnos) | [`0xbd42dcf3…555cff`](https://testnet.flopscan.io/channels/0xbd42dcf3a64d26ff984260cbbea29aaba3e81214d0758be9088a14332f555cff) | 0,800000 | 0,812136 | 206 | 69 % | relu |
+| 021 | 13 décembre 2026, 11 h 09 | [`5HZ8JKhqhS…gFxvBx`](https://testnet.flopscan.io/mining/5HZ8JKhqhSWy4NPdvvsuKt46CwxXDR3c4FW55HUqnpgFxvBx) | [`0x098b75ce…c717fc`](https://testnet.flopscan.io/channels/0x098b75cefd2dbc902b8d525ba159a742a8c146b75b5ddd515047081e0ac717fc) | 1,480000 | 1,574458 | 191 | 43 % | relu |
+| 021 | 13 décembre 2026, 12 h 54 | [`5GuJqfgtHC…tBw4tA`](https://testnet.flopscan.io/mining/5GuJqfgtHCUfX96cnqs1hXyiF4R7MEb1njjARJ6vuLtBw4tA) | [`0x9bc9910e…45d480`](https://testnet.flopscan.io/channels/0x9bc9910eb6b9d5cc6025c2d90f729d581b4bdab55d9c9627eb2f9123c045d480) | 1,250000 | 1,353491 | 191 | 43 % | relu |
+| 022 | 13 décembre 2026, 14 h 31 | [`5EbvK4Gnua…DjC6i2`](https://testnet.flopscan.io/mining/5EbvK4GnuaNBanDTZPAr9WCvXh6y8JfYQ2r6vqMomVDjC6i2) | [`0x79fd40f6…24bbcd`](https://testnet.flopscan.io/channels/0x79fd40f69468650fd94e67854a750f9e970762df65c29094f2165b8aa424bbcd) | 1,316924 | 1,476076 | 331 | — | à traduire |
+| 025 | 12 décembre 2026, 9 h 09 | [`5H1SzfwDx2…RiNdLY`](https://testnet.flopscan.io/mining/5H1SzfwDx2dnY6FmcAq5U3ENg6hE33uoVbWjXU79gsRiNdLY) | [`0x93e5ead2…a598cf`](https://testnet.flopscan.io/channels/0x93e5ead2bae7021a9468654aac535a4cc7a58109b674054ac842e0d200a598cf) | 0,890000 | 1,107526 | 380 | 65 % | relu |
+| 026 | 12 décembre 2026, 13 h 02 | [`5DJRKDKxWG…mTmZK5`](https://testnet.flopscan.io/mining/5DJRKDKxWGR1ZAHZAsSyBuR7HbZZUFgyz51PhVq9kPmTmZK5) | [`0x79711032…059862`](https://testnet.flopscan.io/channels/0x797110327b9831059130efb690188f829c9af241a1573031c55fe87cbe059862) | 1,480000 | 2,058049 | 170 | 68 % | relu |
 
 ### Remarques
 
 - **Morceau 008** : le mineur a rendu le passage en anglais, sans le traduire. L'achat a bien eu lieu et il est compté, mais la traduction française de ce morceau a été faite à la main.
 - **Morceau 008** : le premier jet vient de la tâche `yp-008b`, un second dépôt de la même consigne (voir les achats sans texte plus bas).
 - **Morceau 011** : le mineur a rendu le passage en anglais, sans le traduire. L'achat a bien eu lieu et il est compté, mais la traduction française de ce morceau a été faite à la main.
+- **Morceau 018** : acheté en plusieurs parties d'au plus 1 000 caractères ; la tâche `yp-018-p01` en est la partie 1 sur 4. Le coût du morceau est la somme de ses lignes.
+- **Morceau 018** : acheté en plusieurs parties d'au plus 1 000 caractères ; la tâche `yp-018-p02` en est la partie 2 sur 4. Le coût du morceau est la somme de ses lignes.
+- **Morceau 018** : acheté en plusieurs parties d'au plus 1 000 caractères ; la tâche `yp-018-p03` en est la partie 3 sur 4. Le coût du morceau est la somme de ses lignes.
+- **Morceau 018** : acheté en plusieurs parties d'au plus 1 000 caractères ; la tâche `yp-018-p04` en est la partie 4 sur 4. Le coût du morceau est la somme de ses lignes.
+- **Morceau 021** : acheté en plusieurs parties d'au plus 1 000 caractères ; la tâche `yp-021-p01` en est la partie 1 sur 2. Le coût du morceau est la somme de ses lignes.
+- **Morceau 021** : acheté en plusieurs parties d'au plus 1 000 caractères ; la tâche `yp-021-p02` en est la partie 2 sur 2. Le coût du morceau est la somme de ses lignes.
+- **Morceau 022** : acheté en plusieurs parties d'au plus 1 000 caractères ; la tâche `yp-022-p01` en est la partie 1 sur 3. Le coût du morceau est la somme de ses lignes.
 
 ## Morceaux traduits à la main, sans achat
 
@@ -57,6 +73,7 @@ Ces morceaux n'ont fait l'objet d'aucun achat d'inférence : ils sont trop court
 | 009 | 52 | traduit à la main, sans achat (morceau trop court pour justifier un achat) | relu |
 | 012 | 252 | traduit à la main, sans achat (morceau trop court pour justifier un achat) | relu |
 | 014 | 126 | traduit à la main, sans achat (morceau trop court pour justifier un achat) | relu |
+| 023 | 371 | traduit à la main, sans achat (morceau trop court pour justifier un achat) | relu |
 
 ## Achats sans texte, tâches en attente
 
@@ -66,30 +83,63 @@ Un achat peut être payé sans rien rapporter : le mineur accepte la session pui
 | --- | --- | --- | ---: |
 | `yp-008` | 008 | abandonnée après 2 achats payants ratés | 2 |
 | `yp-018` | 018 | abandonnée après 2 achats payants ratés | 2 |
-| `yp-018b` | 018 | en attente d'achat | 0 |
-| `yp-021` | 021 | en attente d'achat | 1 |
-| `yp-022` | 022 | en attente d'achat | 0 |
-| `yp-023` | 023 | en attente d'achat | 0 |
-| `yp-024` | 024 | en attente d'achat | 0 |
-| `yp-025` | 025 | en attente d'achat | 0 |
-| `yp-026` | 026 | en attente d'achat | 0 |
-| `yp-027` | 027 | en attente d'achat | 0 |
-| `yp-028` | 028 | en attente d'achat | 0 |
-| `yp-029` | 029 | en attente d'achat | 0 |
-| `yp-030` | 030 | en attente d'achat | 0 |
-| `yp-031` | 031 | en attente d'achat | 0 |
-| `yp-032` | 032 | en attente d'achat | 0 |
-| `yp-033` | 033 | en attente d'achat | 0 |
-| `yp-034` | 034 | en attente d'achat | 0 |
-| `yp-035` | 035 | en attente d'achat | 0 |
-| `yp-036` | 036 | en attente d'achat | 0 |
-| `yp-037` | 037 | en attente d'achat | 0 |
-| `yp-038` | 038 | en attente d'achat | 0 |
-| `yp-039` | 039 | en attente d'achat | 0 |
-| `yp-040` | 040 | en attente d'achat | 0 |
-| `yp-042` | 042 | en attente d'achat | 0 |
-| `yp-043` | 043 | en attente d'achat | 0 |
-| `yp-044` | 044 | en attente d'achat | 0 |
+| `yp-018b` | 018 | abandonnée après 4 achats payants ratés | 4 |
+| `yp-018c` | 018 | abandonnée après 4 achats payants ratés | 4 |
+| `yp-021` | 021 | abandonnée après 4 achats payants ratés | 4 |
+| `yp-022-p02` | 022 | abandonnée après 4 achats payants ratés | 4 |
+| `yp-022` | 022 | abandonnée après 4 achats payants ratés | 4 |
+| `yp-024` | 024 | abandonnée après 4 achats payants ratés | 4 |
+| `yp-022-p03` | 022 | en attente d'achat | 0 |
+| `yp-024-p01` | 024 | en attente d'achat | 0 |
+| `yp-024-p02` | 024 | en attente d'achat | 0 |
+| `yp-024-p03` | 024 | en attente d'achat | 0 |
+| `yp-027-p01` | 027 | en attente d'achat | 0 |
+| `yp-027-p02` | 027 | en attente d'achat | 0 |
+| `yp-027-p03` | 027 | en attente d'achat | 0 |
+| `yp-027` | 027 | en attente d'achat | 2 |
+| `yp-028-p01` | 028 | en attente d'achat | 0 |
+| `yp-028-p02` | 028 | en attente d'achat | 0 |
+| `yp-028-p03` | 028 | en attente d'achat | 0 |
+| `yp-029-p01` | 029 | en attente d'achat | 0 |
+| `yp-029-p02` | 029 | en attente d'achat | 0 |
+| `yp-029-p03` | 029 | en attente d'achat | 0 |
+| `yp-030-p01` | 030 | en attente d'achat | 0 |
+| `yp-030-p02` | 030 | en attente d'achat | 0 |
+| `yp-030-p03` | 030 | en attente d'achat | 0 |
+| `yp-030-p04` | 030 | en attente d'achat | 0 |
+| `yp-031-p01` | 031 | en attente d'achat | 0 |
+| `yp-031-p02` | 031 | en attente d'achat | 0 |
+| `yp-032-p01` | 032 | en attente d'achat | 0 |
+| `yp-032-p02` | 032 | en attente d'achat | 0 |
+| `yp-032-p03` | 032 | en attente d'achat | 0 |
+| `yp-033-p01` | 033 | en attente d'achat | 0 |
+| `yp-033-p02` | 033 | en attente d'achat | 0 |
+| `yp-033-p03` | 033 | en attente d'achat | 0 |
+| `yp-033-p04` | 033 | en attente d'achat | 0 |
+| `yp-034-p01` | 034 | en attente d'achat | 0 |
+| `yp-034-p02` | 034 | en attente d'achat | 0 |
+| `yp-034-p03` | 034 | en attente d'achat | 0 |
+| `yp-035-p01` | 035 | en attente d'achat | 0 |
+| `yp-035-p02` | 035 | en attente d'achat | 0 |
+| `yp-036-p01` | 036 | en attente d'achat | 0 |
+| `yp-036-p02` | 036 | en attente d'achat | 0 |
+| `yp-036-p03` | 036 | en attente d'achat | 0 |
+| `yp-037-p01` | 037 | en attente d'achat | 0 |
+| `yp-037-p02` | 037 | en attente d'achat | 0 |
+| `yp-038-p01` | 038 | en attente d'achat | 0 |
+| `yp-038-p02` | 038 | en attente d'achat | 0 |
+| `yp-039-p01` | 039 | en attente d'achat | 0 |
+| `yp-039-p02` | 039 | en attente d'achat | 0 |
+| `yp-040-p01` | 040 | en attente d'achat | 0 |
+| `yp-040-p02` | 040 | en attente d'achat | 0 |
+| `yp-040-p03` | 040 | en attente d'achat | 0 |
+| `yp-042-p01` | 042 | en attente d'achat | 0 |
+| `yp-042-p02` | 042 | en attente d'achat | 0 |
+| `yp-042-p03` | 042 | en attente d'achat | 0 |
+| `yp-043-p01` | 043 | en attente d'achat | 0 |
+| `yp-043-p02` | 043 | en attente d'achat | 0 |
+| `yp-044-p01` | 044 | en attente d'achat | 0 |
+| `yp-044-p02` | 044 | en attente d'achat | 0 |
 
 ## Adresses et identifiants complets
 
@@ -109,8 +159,17 @@ Les adresses de mineur et les identifiants de canal sont publics : chacun peut l
 | 015 | `5EPVdF3N8v58CrH41dMn4vauN7ffBq1zr3nZGcFJJntFNfqf` | `0x9262216b768fd0ccc73034f9e9cda7e0cc6c34e963b8ae21327a5f573f3f70a3` |
 | 016 | `5HN36mDHyawjSAqx33d5E8YbmVYpsiENNVzCaEUhHQ36xnos` | `0x2a858fdd369c1ca41ef2a351595ebcba1aacc52bfb15dec9dd154213d6ab09c6` |
 | 017 | `5HN36mDHyawjSAqx33d5E8YbmVYpsiENNVzCaEUhHQ36xnos` | `0x23cb50584199a9c94097bebc12af9b6995f48408aabd82b05ff07cd4a0510c2f` |
+| 018 | `5CqwxoNQYar5qdnanSKp889jAWtcu6DPxf1eVfd29psJheWW` | `0x4bda18df3272d6c7dae0abc97468ec21e68f22de7d576aa90501e90cbb2af4cc` |
+| 018 | `5G6SaGsNyhPjoRNAHAFTDrg1xkgtsn8Nifs9cYvUrZPsCSqJ` | `0x12cc17d3c44d9608de26ff1fda497c4e6325277a38d331a7f0c10593e3ad670f` |
+| 018 | `5DvKP6D9HQs41ixz74mqNcQJ4X3L9BcuzWU8qj6Pco1XA6GY` | `0x747de5f8aad8c72f51b0e5d5c14202a3aa03b63996eb02218790822280dbf521` |
+| 018 | `5G6SaGsNyhPjoRNAHAFTDrg1xkgtsn8Nifs9cYvUrZPsCSqJ` | `0x0af4611a722400a730f9fcba35b39a9bf821278f7261ef8768d30f357b2bba8a` |
 | 019 | `5HEW99y1m95amEterVyTEDrjNYcBoujek8zAy4j42aHjAuPr` | `0x05ffca9e80513c5f5afee08f504938ec8386427b3e3c81e8560a03099157bd71` |
 | 020 | `5HN36mDHyawjSAqx33d5E8YbmVYpsiENNVzCaEUhHQ36xnos` | `0xbd42dcf3a64d26ff984260cbbea29aaba3e81214d0758be9088a14332f555cff` |
+| 021 | `5HZ8JKhqhSWy4NPdvvsuKt46CwxXDR3c4FW55HUqnpgFxvBx` | `0x098b75cefd2dbc902b8d525ba159a742a8c146b75b5ddd515047081e0ac717fc` |
+| 021 | `5GuJqfgtHCUfX96cnqs1hXyiF4R7MEb1njjARJ6vuLtBw4tA` | `0x9bc9910eb6b9d5cc6025c2d90f729d581b4bdab55d9c9627eb2f9123c045d480` |
+| 022 | `5EbvK4GnuaNBanDTZPAr9WCvXh6y8JfYQ2r6vqMomVDjC6i2` | `0x79fd40f69468650fd94e67854a750f9e970762df65c29094f2165b8aa424bbcd` |
+| 025 | `5H1SzfwDx2dnY6FmcAq5U3ENg6hE33uoVbWjXU79gsRiNdLY` | `0x93e5ead2bae7021a9468654aac535a4cc7a58109b674054ac842e0d200a598cf` |
+| 026 | `5DJRKDKxWGR1ZAHZAsSyBuR7HbZZUFgyz51PhVq9kPmTmZK5` | `0x797110327b9831059130efb690188f829c9af241a1573031c55fe87cbe059862` |
 
 ## Ce que ce tableau prouve, et ce qu'il ne prouve pas
 

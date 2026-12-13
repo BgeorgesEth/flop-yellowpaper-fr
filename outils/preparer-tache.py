@@ -64,8 +64,36 @@ def preparer(numero: int) -> Path:
     return fichier
 
 
+def preparer_en_parties(numero: int, maxi: int) -> list[Path]:
+    """Une tâche par partie d'au plus `maxi` caractères (yp-NNNa, yp-NNNb…) : voir outils/parties.py. Chaque fiche
+    dit sa place (`partie`, `parties`) et comment elle se recolle (`jonction`, `entete`)."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import parties as decoupe
+    morceau = (RACINE / "morceaux" / "en" / f"{numero:03d}.md").read_text(encoding="utf-8").strip()
+    liste = decoupe.couper(morceau, maxi)
+    TACHES.mkdir(parents=True, exist_ok=True)
+    fichiers = []
+    for i, partie in enumerate(liste):
+        consigne = REGLES.format(glossaire=termes(partie["texte"]), texte=partie["texte"])
+        fichier = TACHES / f"yp-{numero:03d}{decoupe.suffixe(i)}.json"
+        fichier.write_text(json.dumps({
+            "usage": f"traduction française de la spécification FLOP, morceau {numero:03d}, partie {i + 1} sur {len(liste)}",
+            "morceau": numero, "partie": i + 1, "parties": len(liste), "jonction": partie["jonction"],
+            "entete": partie["entete"], "maxi": maxi, "sequestre_max": "1.5",
+            # Longueur de réponse demandée : environ un jeton pour deux caractères d'anglais, et de la marge.
+            "max_jetons": max(300, min(1536, int(len(partie["texte"]) * 0.7))), "consigne": consigne}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        fichiers.append(fichier)
+    print(f"morceau {numero:03d} : {len(liste)} partie(s), de {min(len(p['texte']) for p in liste)} à "
+          f"{max(len(p['texte']) for p in liste)} caractères → {fichiers[0].stem} … {fichiers[-1].stem}")
+    return fichiers
+
+
 if __name__ == "__main__":
-    if len(sys.argv) < 2:
+    arguments = sys.argv[1:]
+    maxi = None
+    if arguments[:1] == ["--max"]:              # python3 outils/preparer-tache.py --max 1000 27 28 …
+        maxi, arguments = int(arguments[1]), arguments[2:]
+    if not arguments:
         raise SystemExit(__doc__)
-    for argument in sys.argv[1:]:
-        preparer(int(argument))
+    for argument in arguments:
+        preparer_en_parties(int(argument), maxi) if maxi else preparer(int(argument))

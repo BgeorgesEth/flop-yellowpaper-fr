@@ -1,6 +1,6 @@
 # Spécification du protocole FLOP — traduction française en cours
 
-> **Traduction non officielle**, ni relue ni approuvée par FLOP Labs. En cas de divergence, **l'original anglais fait foi**. **Traduction inachevée : 17 morceaux relus sur 192 — 4 525 mots de l'original sur 55 612, soit 8,1 %.** Seuls les morceaux relus figurent ici, dans l'ordre de l'original ; les passages manquants sont signalés. Pour la plupart des morceaux, le premier jet est acheté à un mineur du testnet FLOP, puis contrôlé, relu et corrigé ; les plus courts sont traduits directement. Le détail, morceau par morceau, est dans `PROVENANCE.md`. Les mentions légales sont en fin de document.
+> **Traduction non officielle**, ni relue ni approuvée par FLOP Labs. En cas de divergence, **l'original anglais fait foi**. **Traduction inachevée : 22 morceaux relus sur 192 — 5 998 mots de l'original sur 55 612, soit 10,8 %.** Seuls les morceaux relus figurent ici, dans l'ordre de l'original ; les passages manquants sont signalés. Pour la plupart des morceaux, le premier jet est acheté à un mineur du testnet FLOP, puis contrôlé, relu et corrigé ; les plus courts sont traduits directement. Le détail, morceau par morceau, est dans `PROVENANCE.md`. Les mentions légales sont en fin de document.
 
 <small>Morceaux 001 et 002 : pas encore publiés (à traduire ou en cours de relecture).</small>
 
@@ -384,7 +384,41 @@ toucher. FRAME **DOIT** rester l'unique couche d'exécution et d'état.
 - **R2.7 — Budget d'octets.** Un profil de débit et de finalité revendiqué **DOIT** indiquer les budgets d'octets et
 de poids qu'il admet, et les valider sous une charge de travail et une topologie de réseau divulguées (§5.2, E.46).
 
-<small>Morceau 018 : pas encore publié (à traduire ou en cours de relecture).</small>
+<small>Morceau 018 — premier jet acheté à un mineur du testnet FLOP, puis relu et corrigé.</small>
+
+#### 2.2 Paramètres cibles
+
+| Paramètre | Valeur |
+| --- | --- |
+| Intervalle de bloc | 1 seconde (fixe) |
+| Finalité | BFT déterministe une fois l'ordre établi ; pas de cible de latence (AlephBFT ; BABE produit des blocs de 1 s) |
+| Tolérance byzantine | strictement Le plafond de 100 du comité découle des coûts. Au plancher d'origine de 1,5 FLOP, le pool de récompense des validateurs
+faisait vivre ~112 validateurs sur matériel dédié, et c'est à cette mesure que le plafond de 100 a été dimensionné. D-0436 a doublé le
+plancher à 3 FLOP/bloc, si bien que ce pool en fait désormais vivre **~224** : le plafond se situe à peu près 2,2x en deçà de la
+limite plutôt qu'à son niveau, et le coût des validateurs n'est plus la contrainte déterminante pour la taille du comité.
+L'analyse de capture est paramétrée par la taille réalisée du comité ; une borne `N=100` **NE DOIT PAS** être appliquée à
+un comité de taille insuffisante. L'amorçage et le comportement à la taille minimale sûre relèvent de E.42.
+
+#### 2.3 Sûreté — les trois sous-preuves
+
+La PoI conditionne la production à **la mise en jeu + un travail utile vérifié**, et non à la puissance de hachage, si bien qu'un théorème de
+sûreté à la Nakamoto, fondé sur la chaîne la plus longue, ne s'applique pas et qu'on **NE DOIT PAS** s'y fier. La sûreté se décompose à la place en trois
+sous-preuves indépendantes, chacune dans son propre domaine de confiance :
+
+- **Coût Sybil du comité.** Une identité du comité ne coûte que la mise en jeu de validateur, sans terme de matériel,
+de calibration ni de tâche fantôme (*Ghost Task*) : l'éligibilité, c'est une mise en jeu supérieure ou égale à `effective_minimum_stake()` (dont
+la valeur de référence est `validator_min_stake`) plus une tâche de vérification récente et acceptée
+(R15.4c), et cette tâche est une condition d'éligibilité, pas un coût. Les mises en jeu des validateurs et des mineurs sont
+uniquement des mises en jeu propres (la mise en jeu déléguée par des tiers est interdite). La mise en jeu parrainée (E.32) peut compter
+pour atteindre ce plancher, mais seule la mise en jeu propre compte comme capital Sybil d'une identité : le soutien d'un parrain n'a
+besoin ni d'appartenir à l'opérateur ni d'être distinct d'une identité à l'autre. Le coût de `k` identités est
+donc la somme de leurs mises en jeu propres, et non `k · effective_minimum_stake()`. Lorsqu'une caution déposée par un parrain
+compte comme mise en jeu propre (R6.1a), le coût des identités parrainées est le capital du parrain et
+repose sur l'admission des opérateurs par ce parrain. E.42
+doit borner cette mise en jeu propre et la relier, ainsi que l'échantillonnage implémenté, à la prémisse des sièges honnêtes de
+(2) ; un mode qui attribue un siège à des identités sans tâche récente est une exception au titre de E.42. `MaxSlotsPerEntity` est
+autodéclaré et n'est pas un coût Sybil. L'annexe H consigne les points sur lesquels le runtime déployé s'écarte de
+ce modèle.
 
 <small>Morceau 019 — premier jet acheté à un mineur du testnet FLOP, puis relu et corrigé.</small>
 
@@ -448,7 +482,146 @@ décomposition est confirmée par des résultats montrant qu'une règle de la pl
 (arXiv:2505.14891) et que la PoUW d'optimisation hérite du besoin de majorité honnête de la PoW (arXiv:2405.19027) —
 deux écueils évités en n'utilisant pas de règle de la plus longue chaîne.
 
-<small>Morceaux 021 à 192 : pas encore publiés (à traduire ou en cours de relecture).</small>
+<small>Morceau 021 — premier jet acheté à un mineur du testnet FLOP, puis relu et corrigé.</small>
+
+Sous-preuves rédigées : `q14-sybil-cost-proof.md`,
+`q14-bft-ordering-safety.md`,
+`q14-useful-work-integrity.md` ; analyse des options
+consensus-runtime-composition.md ; compte rendu d'implémentation
+alephbft-integration-plan.md ; modèle de coût Sybil
+`reference_sybil_mitigation.qnt`. Le pont de risque de
+l'échantillonnage du comité est vérifié par machine dans
+`FlopSpecs/CommitteeSampling.lean` ; sa borne
+de queue est conditionnée à `SelectionTailDominated`.
+L'argument fini d'intersection des quorums et d'absence de bifurcation des certificats est prouvé dans
+`FlopSpecs/Consensus.lean` :
+`Committee.quorum_inter_gt_third` et `FinalCtx.nonforking`. Pour le comité à sièges égaux d'AlephBFT,
+on instancie la fonction de poids du modèle avec un poids de un par siège : la prémisse de faute est `3f < n` et un quorum
+compte `3q > 2n` signataires distincts. Pour `n = 100`, cela autorise au plus 33 sièges byzantins et exige
+67 signatures. La preuve suppose une finalisation certifiée par quorum et l'absence d'équivoque chez les honnêtes ; elle
+n'établit ni la prémisse des sièges honnêtes de l'échantillonneur ni la vivacité du protocole en fonctionnement.
+Éléments de relecture et contre-exemples :
+prepublication-evidence.md. Énumération exacte de la population et
+périmètre des tests de régression sur l'échantillonneur réel : committee-sampler-evidence.md.
+L'échantillonneur actuel renvoie tous les membres de tout pool éligible non vide d'au plus 100 membres ; lorsqu'aucun validateur
+actif ne satisfait à la fois le plancher de mise en jeu et la condition de récence (y compris lorsque tous les validateurs ayant un travail récent sont
+sous le plancher), le runtime réessaie avec un ensemble fondé sur la seule mise en jeu. Ces modes relèvent de l'état
+de l'implémentation, et non de preuves de sûreté ; l'annexe H et E.42 suivent l'écart de conformité.
+Provenance : `D-0401`, `D-0501`
+(prémisse du nombre de sièges et pont d'échantillonnage conditionnel). Statut :
+annexe H.
+
+<small>Morceau 022 : pas encore publié (à traduire ou en cours de relecture).</small>
+
+<small>Morceau 023 — premier jet acheté à un mineur du testnet FLOP, puis relu et corrigé.</small>
+
+#### 3.2 La pile de vérification
+
+| Niveau | Ce qu'il apporte | Obligatoire ? |
+| --- | --- | --- |
+| 1 — Exécution déterministe attestée par TEE | environnement matériel authentique + liaison mesurée du modèle et des entrées-sorties ; ouvre le niveau d'assurance HARD et des plafonds de valeur plus élevés | Facultatif (R3.2) |
+| 2 — Engagement d'activation TOPLOC | détection peu coûteuse d'une substitution de modèle, de prompt ou de précision sur les activations de préremplissage engagées ; la couverture des étapes de décodage est un point ouvert (E.43) | Requis pour toutes les sessions (R3.1) |
+| 3 — Réexécution optimiste indépendante + confiscation / jeu de litige de session | la véritable défense contre une voie rapide compromise | Requis (R3.3) |
+| 4 — Règlement sur la chaîne + agrégation ZK + quorum BFT des validateurs | finalisation succincte sous attestation décentralisée | Requis (R3.4) |
+
+#### 3.3 Niveau 1 — Attestation TEE et mesure de `model_hash` (facultatif / niveau HARD)
+
+Lorsqu'une session s'exécute en informatique confidentielle, NVIDIA CC (H100/H200/Blackwell) et une CVM
+hôte Intel TDX attestent un appareil authentique, le mode CC et le chiffrement de la VRAM, ainsi que les mesures du micrologiciel et des RTMR ; le rapport d'attestation de l'hôte
+(MRTD, RTMR0-3, `report_data`) est vérifié par DCAP / `dcap-qvl`. L'attestation prouve l'*environnement*,
+**et non quel modèle a été exécuté** — elle ne remplace donc jamais le plancher des niveaux 2 et 3.
+
+**Mesure de `model_hash`.** `model_hash` est un engagement *mesuré* sur les poids que charge un chargeur, et non
+une somme de contrôle passée en paramètre. La chaîne stocke la racine attendue pour chaque `(model, precision)` dans
+`pallet_model_registry`, sous la forme d'un `H256` opaque, et la compare par égalité ; rien sur la chaîne ne la
+recalcule. L'empaqueteur reproductible est `[tools/modelpack]`.
+
+- **R3.2a — Schémas de racine mesurée.** Un `model_hash` enregistré **DOIT** être la racine mesurée des
+fichiers ordinaires du point de contrôle du modèle selon l'un des deux schémas suivants (formats d'octets à
+l'annexe F.1) :
+`content-v1` : la racine de contenu calculée sur la table `(path, SHA-256)` des fichiers. Les nouveaux enregistrements **DOIVENT**
+utiliser `content-v1`.
+
+- `verity-v1` : la racine de Merkle dm-verity (blocs de 4 KB) de l'image empaquetée. Un modèle enregistré sous
+`verity-v1` conserve cette racine jusqu'à son réenregistrement.
+
+- Une racine `content-v1` **PEUT** être calculée à partir de la table SHA-256 par fichier publiée par une source, à une
+révision immuable, sans transférer les poids. Une entrée de fichier volumineux dépourvue de SHA-256 **DOIT**
+être refusée : aucun autre condensé ne la remplace et aucun fichier n'est ignoré.
+
+- La quantification modifie les octets, et donc la racine : chaque variante de précision est ainsi un
+engagement distinct (ce qui concorde avec la détection de précision par TOPLOC).
+
+<small>Morceau 024 : pas encore publié (à traduire ou en cours de relecture).</small>
+
+<small>Morceau 025 — premier jet acheté à un mineur du testnet FLOP, puis relu et corrigé.</small>
+
+**Liaison de la sortie.** `report_data` **DOIT** aussi engager `output_hash` ; le validateur **DOIT** rejeter toute
+discordance. **Liaison de la politique de décodage.** `report_data` **DOIT** engager `decode_policy_hash` — un condensé
+canonique calculé sur `greedy`/température/top-p/top-k/graine et l'identifiant de transformation. La gouvernance **PEUT** épingler un modèle à
+un ensemble autorisé de politiques de décodage dans le registre (≤ `max_decode_policies_per_model`) ;
+en l'absence d'épingle, le déploiement de politiques n'est pas bloqué. La préimage de liaison complète figure à
+l'annexe F.
+
+#### 3.4 Niveau 2 — Engagements d'activation TOPLOC (plancher obligatoire)
+
+TOPLOC engage les 128 plus grandes valeurs, avec leurs indices, du dernier état caché de chaque token, encodées sous forme polynomiale en
+~258 octets / 32 tokens. Un vérificateur réexécute un seul préremplissage et compare les intersections d'exposants, puis
+l'erreur de mantisse, à une bande calibrée par la gouvernance pour chaque `(model, precision)`. Les voies engagées et
+l'étape réexécutée sont le préremplissage ; un engagement et un contrôle qui couvrent les étapes de décodage et les lient aux
+identifiants des tokens facturés (`h_ids`) sont un point ouvert en E.43.
+
+- **R3.4a.** Un engagement TOPLOC **DOIT** être présent pour chaque session (R3.1) et publié sur la DA pour
+alimenter le niveau 3. Une borne de détection cryptographique exige en outre que l'engagement lie le
+vecteur d'activation contesté, que l'aléa de la contestation soit fixé après l'engagement et que les ouvertures soient vérifiées
+par rapport à cet engagement ; le pont de protocole de bout en bout est E.43.
+
+- **R3.4b.** L'arbitrage par bande **DOIT** être à échec fermé (*fail-closed*) pour chaque cellule `(model, precision, backend, GPU)` : tant que
+la porte d'activation sur matériel hétérogène d'une cellule n'est pas franchie, l'engagement y est requis mais l'arbitrage y est inerte
+(aucune acceptation silencieuse). La politique à deux seuils est accepter / escalader / confisquer ; un verdict intermédiaire *escalader*
+**DOIT** être dirigé vers le cycle de vie de l'escalade dans le délai de
+`channel_toploc_escalation_window_blocks`, jamais vers
+une acceptation silencieuse.
+
+- **R3.4c.** Une substitution non autorisée de modèle, de précision, de prompt, de décodage ou numérique **DOIT** être traitée comme
+une fraude d'exécution pouvant faire l'objet d'un litige. La détection que revendique TOPLOC se limite aux cellules validées et aux hypothèses d'engagement,
+de contestation et d'arbitrage de E.43. La **qualité** des réponses est **hors du champ du protocole** — elle relève d'un
+recours par le marché ou la réputation, jamais d'un verdict de fraude du protocole. Cette frontière est normative.
+
+La formule de la bande de tolérance combine un modèle de divergence honnête et un modèle de projection à contestation secrète ;
+les constantes engagées par cellule (`kappa_profile_hash`, `band_tau_accept`, `band_tau_slash`, …) figurent à
+l'annexe A. Ces formules donnent des bornes mathématiques conditionnelles, sous les distributions qu'elles énoncent. Elles
+n'établissent pas une détection empirique pour chaque cellule modèle/backend/GPU et ne prouvent pas que la chaîne déployée d'engagement,
+de contestation, d'ouverture, d'audit et d'arbitrage fait respecter ces hypothèses. Avec un TEE compromis, le
+combinateur AND abstrait conserve la borne de secours fournie ; la borne ne vaut que ce que valent le mécanisme de secours
+et le pont opérationnel établis indépendamment en E.43.
+
+<small>Morceau 026 — premier jet acheté à un mineur du testnet FLOP, puis relu et corrigé.</small>
+
+#### 3.5 Niveau 3 — Réexécution optimiste indépendante et confiscation
+
+La sécurité face à une voie rapide compromise est conditionnée à une réexécution effective dans un **domaine de
+confiance différent**. Un jeu de preuve par échantillonnage (*Proof-of-Sampling*) vise une fraction aléatoire : les résultats sont publiés sous caution et un
+autre mineur réexécute le travail échantillonné. Pour un mineur neutre au risque, sous une surveillance fixe et des pénalités crédibles
+et recouvrables, une inégalité de dissuasion nécessaire est
+
+```
+p_effective · collectible_penalty > total_profitable_exposure
+```
+
+- **R3.5a.** Il **DOIT** exister ≥1 contestataire habilité (*standing challenger*) honnête — l'agent de la session (pour son propre
+canal) ou un validateur actif (pour tout canal), selon le §12.1.
+
+- **R3.5b.** La garantie confiscable **DOIT** couvrir l'exposition simultanée agrégée, et pas seulement une tâche isolée ;
+les tâches de grande valeur **DEVRAIENT** escalader vers une preuve ponctuelle ZK (§3.6). Le modèle de réservation et de gains est
+un point non résolu en E.45.
+
+- **R3.5c.** Les litiges **DOIVENT** se résoudre sur des données disponibles hors de l'hôte du mineur. Une DA hébergée par les validateurs
+supprime la garde par le seul mineur, mais n'est pas indépendante d'une coalition de validateurs (§5.3). La
+bissection du litige PEUT recourir à des contrôles ponctuels de Freivalds en `O(n²)`, de sorte qu'une seule couche/GEMM soit réexécutée à la
+feuille.
+
+<small>Morceaux 027 à 192 : pas encore publiés (à traduire ou en cours de relecture).</small>
 
 ---
 

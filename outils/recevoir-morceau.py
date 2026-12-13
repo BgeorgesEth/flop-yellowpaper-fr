@@ -43,7 +43,11 @@ def premier_jet(reponse: str) -> str:
 
 
 def principal(numero: int, fichier: Path) -> int:
-    jet = premier_jet(fichier.read_text(encoding="utf-8"))
+    return ranger(numero, premier_jet(fichier.read_text(encoding="utf-8")))
+
+
+def ranger(numero: int, jet: str) -> int:
+    """Range un premier jet déjà nettoyé (une réponse entière, ou des parties recollées par recevoir-tout.py)."""
     nom = f"{numero:03d}.md"
     for dossier in ("brut", "fr"):
         (RACINE / "morceaux" / dossier).mkdir(parents=True, exist_ok=True)

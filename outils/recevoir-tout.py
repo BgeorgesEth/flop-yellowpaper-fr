@@ -31,10 +31,16 @@ def outil(nom: str):
 def principal(taches: Path) -> int:
     recevoir, avancement = outil("recevoir-morceau"), outil("avancement")
     recus = 0
+    en_parties: dict = {}
     for fiche in sorted(taches.glob("yp-*.json")):
         try:
             d = json.loads(fiche.read_text(encoding="utf-8"))
         except (OSError, ValueError):
+            continue
+        if isinstance(d.get("partie"), int) and isinstance(d.get("morceau"), int):
+            # Morceau acheté en plusieurs parties (12/12/2026, outils/parties.py) : rangé plus bas, d'un bloc,
+            # quand TOUTES ses parties sont arrivées.
+            en_parties.setdefault(d["morceau"], {})[d["partie"]] = (d, fiche)
             continue
         numero, reponse = d.get("morceau"), fiche.with_name(str(d.get("reponse") or fiche.stem + ".reponse.txt")).name
         reponse = taches / reponse                      # jamais un chemin hors du dossier des tâches
@@ -45,6 +51,25 @@ def principal(taches: Path) -> int:
         if (RACINE / "morceaux" / "brut" / f"{numero:03d}.md").exists():
             continue                                    # déjà reçu : on n'écrase jamais un premier jet
         recevoir.principal(numero, reponse)
+        recus += 1
+    decoupe = outil("parties")
+    for numero, recues in sorted(en_parties.items()):
+        attendues = next(iter(recues.values()))[0].get("parties")
+        if (RACINE / "morceaux" / "brut" / f"{numero:03d}.md").exists() or not (RACINE / "morceaux" / "en" / f"{numero:03d}.md").exists():
+            continue
+        textes, manquantes = [], []
+        for k in range(1, int(attendues or 0) + 1):
+            d, fiche = recues.get(k, ({}, None))
+            reponse = taches / fiche.with_name(str(d.get("reponse") or fiche.stem + ".reponse.txt")).name if fiche else None
+            if d.get("fini") != "fait" or reponse is None or not reponse.is_file():
+                manquantes.append(k)
+            else:
+                textes.append(recevoir.premier_jet(reponse.read_text(encoding="utf-8")))
+        if manquantes or not attendues:
+            print(f"morceau {numero:03d} : {len(recues) - len([k for k in manquantes if k in recues])} partie(s) reçue(s) sur {attendues}, "
+                  f"il manque {', '.join(map(str, manquantes))} — pas encore rangé")
+            continue
+        recevoir.ranger(numero, decoupe.recoller(textes, [recues[k][0] for k in range(1, attendues + 1)]))
         recus += 1
     a_relire = [m for m in avancement.morceaux() if m["etat"] in ("premier jet, pas encore relu", "relecture en cours")]
     print(f"\n{recus} réponse(s) rangée(s). {len(a_relire)} morceau(x) à relire.")

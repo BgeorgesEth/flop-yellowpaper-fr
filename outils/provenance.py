@@ -25,7 +25,7 @@ import avancement  # noqa: E402
 RACINE = Path(__file__).resolve().parent.parent
 EXPLORATEUR = "https://testnet.flopscan.io"
 PARIS = ZoneInfo("Europe/Paris")
-CLES = ("morceau", "fini", "fait_le", "achat", "echecs_payants")
+CLES = ("morceau", "fini", "fait_le", "achat", "echecs_payants", "partie", "parties")
 MOIS = ("janvier février mars avril mai juin juillet août septembre octobre novembre décembre").split()
 
 
@@ -131,7 +131,12 @@ def rediger(fiches: list) -> str:
             conserve = pourcent(m["part_conservee"])
         else:
             conserve = "—"
-        if f["tache"] != f"yp-{f['morceau']:03d}":
+        if f.get("partie"):
+            notes.append(
+                f"- **Morceau {f['morceau']:03d}** : acheté en plusieurs parties d'au plus 1 000 caractères ; la tâche "
+                f"`{f['tache']}` en est la partie {f['partie']} sur {f.get('parties')}. Le coût du morceau est la "
+                "somme de ses lignes.")
+        elif f["tache"] != f"yp-{f['morceau']:03d}":
             notes.append(
                 f"- **Morceau {f['morceau']:03d}** : le premier jet vient de la tâche `{f['tache']}`, "
                 "un second dépôt de la même consigne (voir les achats sans texte plus bas).")

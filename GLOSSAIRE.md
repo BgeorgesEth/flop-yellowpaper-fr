@@ -270,3 +270,31 @@ Termes fixés à la relecture des premiers morceaux, le 10 décembre 2026.
 | voucher | bon | « bons cumulatifs » |
 | payer | payeur | |
 | provider | fournisseur | |
+| verification stack | pile de vérification | |
+| measured root | racine mesurée | « schémas de racine mesurée » |
+| loader | chargeur | le programme qui charge les poids |
+| packer | empaqueteur | « image empaquetée » pour *packed image* |
+| checkpoint (d'un modèle) | point de contrôle du modèle | les fichiers de poids, distinct du point de contrôle de la chaîne |
+| optimistic re-execution | réexécution optimiste | |
+| session dispute game | jeu de litige de session | |
+| digest | condensé | |
+| binding | liaison | « liaison de la sortie », « préimage de liaison » |
+| decode policy | politique de décodage | |
+| adjudication | arbitrage | le nom ; le verbe reste « trancher » |
+| fail-closed | à échec fermé (*fail-closed*) | |
+| cell | cellule | une combinaison `(model, precision, backend, GPU)` |
+| tolerance band | bande de tolérance | « bande » seul quand le contexte est clair |
+| escalate / escalation | escalader / escalade | |
+| Proof-of-Sampling | preuve par échantillonnage (*Proof-of-Sampling*) | |
+| standing challenger | contestataire habilité (*standing challenger*) | celui qui a qualité pour contester (§12.1) |
+| collateral | garantie | « garantie confiscable » ; distinct de « caution » (*bond*) |
+| collectible (pénalité) | recouvrable | |
+| ZK spot-proof | preuve ponctuelle ZK | |
+| sub-proof | sous-preuve | |
+| Sybil cost | coût Sybil | « capital Sybil » pour *Sybil capital* |
+| sponsored stake / sponsor | mise en jeu parrainée / parrain | « identité parrainée » |
+| liveness | vivacité | la propriété du protocole ; « faute de disponibilité » reste réservé à *liveness fault* |
+| equivocation | équivoque | « absence d'équivoque » pour *non-equivocation* |
+| bare-metal | sur matériel dédié | |
+| honest-seat premise | prémisse des sièges honnêtes | |
+| tail bound | borne de queue | |
