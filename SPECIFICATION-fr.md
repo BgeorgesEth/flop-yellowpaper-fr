@@ -1,6 +1,6 @@
 # Spécification du protocole FLOP — traduction française en cours
 
-> **Traduction non officielle**, ni relue ni approuvée par FLOP Labs. En cas de divergence, **l'original anglais fait foi**. **Traduction inachevée : 22 morceaux relus sur 192 — 5 998 mots de l'original sur 55 612, soit 10,8 %.** Seuls les morceaux relus figurent ici, dans l'ordre de l'original ; les passages manquants sont signalés. Pour la plupart des morceaux, le premier jet est acheté à un mineur du testnet FLOP, puis contrôlé, relu et corrigé ; les plus courts sont traduits directement. Le détail, morceau par morceau, est dans `PROVENANCE.md`. Les mentions légales sont en fin de document.
+> **Traduction non officielle**, ni relue ni approuvée par FLOP Labs. En cas de divergence, **l'original anglais fait foi**. **Traduction inachevée : 27 morceaux relus sur 192 — 7 450 mots de l'original sur 55 612, soit 13,4 %.** Seuls les morceaux relus figurent ici, dans l'ordre de l'original ; les passages manquants sont signalés. Pour la plupart des morceaux, le premier jet est acheté à un mineur du testnet FLOP, puis contrôlé, relu et corrigé ; les plus courts sont traduits directement. Le détail, morceau par morceau, est dans `PROVENANCE.md`. Les mentions légales sont en fin de document.
 
 <small>Morceaux 001 et 002 : pas encore publiés (à traduire ou en cours de relecture).</small>
 
@@ -511,7 +511,44 @@ Provenance : `D-0401`, `D-0501`
 (prémisse du nombre de sièges et pont d'échantillonnage conditionnel). Statut :
 annexe H.
 
-<small>Morceau 022 : pas encore publié (à traduire ou en cours de relecture).</small>
+<small>Morceau 022 — premier jet acheté à un mineur du testnet FLOP, puis relu et corrigé.</small>
+
+### 3. Preuve d'inférence — Architecture de vérification
+
+La PoI répond à la question : *un mineur a-t-il exécuté l'inférence revendiquée (ce modèle, cette sortie) avec la
+puissance de calcul revendiquée, ou en a-t-il simulé une moins coûteuse ?* Aucune primitive ne le fait à elle seule à bas coût ; FLOP emploie donc un **hybride à niveaux**
+dont la règle centrale est que **la couche de secours occupe un domaine de confiance différent de celui de la voie rapide**
+(§0). Prouver en ZK la passe avant est hors du périmètre : le coût du prouveur croît avec les FLOPs prouvés, avec un surcoût de 10³–10⁶× —
+**prouver un contrôle peu coûteux, jamais la passe avant.**
+
+#### 3.1 Exigences
+
+- **R3.1 — Plancher d'intégrité de l'exécution (indépendant du TEE, obligatoire).** Toute session réglée **DOIT**
+porter un engagement d'activation TOPLOC (§3.4) couvrant ses tours. L'absence d'une preuve requise **DOIT** faire échouer
+le règlement, à échec fermé ; il n'existe aucune voie de règlement sans TOPLOC.
+
+- **R3.2 — Le TEE est facultatif.** Une attestation TEE (§3.3) **PEUT** appuyer une session et, lorsqu'elle est présente,
+relève son niveau d'assurance (HARD) et son plafond de valeur autorisé. La solidité du protocole **NE DOIT PAS** dépendre
+de l'intégrité du TEE : si un rapport d'attestation (*quote*) TEE est falsifié ou si sa racine de confiance fait défaut, l'acceptation **DOIT** encore exiger
+un mécanisme de secours appliqué de façon indépendante, assorti d'une borne d'erreur déclarée. Combiner des probabilités d'erreur marginales
+par multiplication **DOIT** exiger un modèle d'indépendance conditionnelle justifié ; sans lui, deux
+barrières appliquées ne soutiennent que la borne générale d'intersection `min(ε_tee, ε_fallback)`. Une classe de mineurs
+non-TEE (SOFT) est un participant à part entière
+(`D-0432` ; sa définition de bout en bout est le point ouvert
+E.33).
+
+- **R3.3 — Réexécution indépendante.** La sécurité face à une voie rapide compromise **DOIT** provenir d'une
+réexécution optimiste dans un domaine de confiance différent (§3.5), avec une garantie recouvrable et une exposition
+agrégée qui satisfont la condition de dissuasion `p_effective` énoncée (E.45).
+
+- **R3.4 — Barrière de règlement.** Le crédit sur le rail direct de preuve PoI **DOIT** exiger un quorum BFT de
+validateurs actifs distincts (§3.6) : `ceil(active_count × validator_attestation_threshold).max(1)`.
+
+- **R3.5 — Liaison.** Une preuve ou attestation acceptée **DOIT** lier, au minimum, `task_hash`, le
+`gn_weight` compté, le `model_hash` mesuré et l'`output_hash` ; une discordance sur l'un quelconque des champs liés **DOIT**
+entraîner le rejet (`OutputHashMismatch` / discordance de racine).
+
+- **R3.6 — Rejeu.** Chaque `task_hash` **DOIT** pouvoir être crédité au plus une fois (garde `ProcessedTasks`).
 
 <small>Morceau 023 — premier jet acheté à un mineur du testnet FLOP, puis relu et corrigé.</small>
 
@@ -552,7 +589,33 @@ révision immuable, sans transférer les poids. Une entrée de fichier volumineu
 - La quantification modifie les octets, et donc la racine : chaque variante de précision est ainsi un
 engagement distinct (ce qui concorde avec la détection de précision par TOPLOC).
 
-<small>Morceau 024 : pas encore publié (à traduire ou en cours de relecture).</small>
+<small>Morceau 024 — premier jet acheté à un mineur du testnet FLOP, puis relu et corrigé.</small>
+
+- **R3.2b — Chargement vérifié.** Toute partie qui charge des poids pour servir, qualifier ou contrôler un modèle **DOIT**
+recalculer la racine des octets qu'elle charge et ne les accepter que si cette racine est égale au
+`model_hash` enregistré, selon l'un ou l'autre schéma ; tout autre résultat **DOIT** conduire au refus du modèle. Un chargeur qui lit
+les fichiers en flux en les confrontant à une table publiée **DOIT** s'arrêter au premier fichier dont le SHA-256 ou la taille diffère de son
+entrée.
+
+- **R3.2c — Sauvegarde DA.** La copie DA `Leased` d'un modèle `content-v1` **DOIT** comprendre l'image empaquetée,
+désignée par `ModelWeightsRef`, et un blob de table de fichiers (annexe F.1)
+qui désigne l'engagement DA de l'image ; le miroir DA du modèle **DOIT** désigner la table. L'approbation **DOIT**
+exiger que le blob de la table soit `Leased`, que son bail ne se termine pas avant celui de l'image, et que son contenu
+ait pour empreinte `model_hash` et désigne l'engagement `ModelWeightsRef`. L'éditeur **DOIT** lier
+`ModelWeightsRef` tant que le modèle est `Pending` ; dès qu'il quitte `Pending`, la chaîne **DOIT** rejeter toute
+liaison autre qu'un rejeu de la référence liée. Un chargeur **DOIT** refuser une table dont la racine
+`content-v1` diffère de `model_hash` avant de récupérer l'image, et **DOIT** recalculer l'empreinte de chaque fichier qu'il
+découpe dans l'image.
+
+- **R3.2d — Mesure TEE.** Lorsqu'une session TEE revendique un modèle, la CVM du mineur **DOIT** étendre la
+racine enregistrée dans RTMR3 sous la forme d'une entrée du journal d'événements TDX, de sorte qu'elle apparaisse dans le rapport d'attestation (*quote*) signé et se retrouve dans
+`report_data` ; aucun autre registre ni chemin de mesure n'est accepté. La chaîne **DOIT** n'accepter une preuve
+TEE que si la racine mesurée du rapport d'attestation ∈ registre (`Vk::V3` à échec fermé ; le vérificateur dstack analyse
+le journal d'événements TDX, le rejoue jusqu'au RTMR3 du rapport d'attestation, et exige que la racine du registre figure parmi les événements
+RTMR3). La CVM **DOIT** servir à partir d'une image empaquetée en lecture seule (EROFS) montée sous dm-verity, de sorte que le
+noyau vérifie chaque bloc à la lecture. Sous `verity-v1`, la racine de cette image est la racine enregistrée. Sous
+`content-v1`, la CVM **DOIT** d'abord contrôler chaque fichier par rapport à la racine de contenu enregistrée, puis l'empaqueter
+et la monter localement ; elle **PEUT** étendre la racine dm-verity locale sous la forme d'un événement RTMR3 supplémentaire.
 
 <small>Morceau 025 — premier jet acheté à un mineur du testnet FLOP, puis relu et corrigé.</small>
 
@@ -621,7 +684,116 @@ supprime la garde par le seul mineur, mais n'est pas indépendante d'une coaliti
 bissection du litige PEUT recourir à des contrôles ponctuels de Freivalds en `O(n²)`, de sorte qu'une seule couche/GEMM soit réexécutée à la
 feuille.
 
-<small>Morceaux 027 à 192 : pas encore publiés (à traduire ou en cours de relecture).</small>
+<small>Morceau 027 — premier jet acheté à un mineur du testnet FLOP, puis relu et corrigé.</small>
+
+- **R3.5d — Voie de réexécution.** La réexécution des tours échantillonnés ou contestés **DOIT** être effectuée par des
+**contrôleurs** cautionnés, dans un domaine de confiance différent de celui du mineur, jamais par des validateurs. Le plancher est de
+trois contrôleurs par tour — des opérateurs distincts du mineur et distincts entre eux, assignés par VRF —
+qui rendent un verdict **unanime** ; tout désaccord, ou toute indisponibilité des preuves, du modèle ou de la capacité,
+**DOIT** être escaladé (§12.1) et **NE DOIT PAS** devenir une acceptation implicite. Un verdict de contrôleur portant une attestation
+TEE de la réexécution est un renforcement FACULTATIF qui relève le niveau d'assurance du verdict
+et son plafond de valeur autorisé ; il **NE DOIT PAS** abaisser le plancher. Avant de cosigner un quorum de discordance ou de conformité
+au seuil du §3.6, un validateur **DOIT** vérifier l'assignation, les cautions des contrôleurs, la liaison des signatures
+à l'engagement et au tour, ainsi que l'unanimité. L'identité d'un contrôleur **DOIT** être une identité de mineur calibrée
+au sens du §2.4 — mise en jeu propre proportionnelle à la capacité, plafond de calibration accepté et empreinte matérielle
+attestée de façon indépendante — à laquelle s'ajoute la caution de contrôleur ; un simple compte cautionné n'est pas éligible comme contrôleur.
+L'assignation **DOIT** être un échantillonnage par VRF, pondéré par la mise en jeu, sur ce pool, à l'exclusion du compte
+et de l'empreinte du mineur de la session, et les trois contrôleurs assignés **DOIVENT** porter des empreintes distinctes deux à deux, de sorte qu'un
+adversaire détenant la part `q` du poids de sélection du pool s'empare des trois sièges avec une probabilité
+d'au plus `q³`, bornée par le coût Sybil du §2.4. Une acceptation unanime n'est pas définitive : pendant la fenêtre de
+contestation de R12.1f, tout contestataire habilité (*standing challenger*) PEUT l'escalader, en tirant une nouvelle assignation disjointe de la
+première, et un contrôleur dont le verdict est infirmé **DOIT** perdre sa caution. Les champs du verdict et la rémunération
+des contrôleurs relèvent de E.53.
+
+Ici, `p_effective` est la chaîne de probabilités
+`P(selected) · P(data | selected) · P(challenge | selected,data) · P(included | selected,data,challenge) · P(upheld | selected,data,challenge,included) · P(collectible | selected,data,challenge,included,upheld)`. Chaque facteur est conditionné par tous les événements
+qui précèdent ; c'est la règle de la chaîne, et non une hypothèse d'indépendance ou de Markov. L'inégalité ne suffit pas, à elle seule, à établir un équilibre de Nash pour
+les contestataires, les coalitions, la corruption ou les acteurs byzantins. La confiscation relève de `pallet_miner_slashing` ; le jeu
+de litige de session est décrit au §12.1.
+
+<small>Morceau 028 — premier jet acheté à un mineur du testnet FLOP, puis relu et corrigé.</small>
+
+#### 3.6 Niveau 4 — Règlement sur la chaîne, agrégation ZK et quorum BFT de validateurs
+
+Le **rail direct par preuve** règle le travail synthétique ou fantôme, de calibration et de simulateur ; **les sessions payées
+des agents se règlent par le canal de calcul** (§12.1), où le quorum de validateurs agit comme instance de résolution
+des litiges plutôt que comme gardien de chaque crédit. Sur le rail direct :
+
+- **R3.6a.** Un mineur soumet une preuve via `submit_stark_batch(...)`, enregistrée dans `PendingVerifications`
+avec une protection contre le rejeu (`ProcessedTasks[task_hash]`).
+
+- **R3.6b.** Le crédit **DOIT** exiger un quorum BFT de validateurs. Les validateurs exécutent hors chaîne la vérification
+du rapport d'attestation (*quote*) TEE DCAP/dstack et soumettent des lots signés de `ValidatorAttestation` via
+`submit_validator_attestations`. La chaîne **DOIT** : vérifier chaque signature sr25519 ; contrôler que chaque signataire
+est un validateur actif (`pallet_validators::ActiveValidators`) ; imposer l'accord sur
+`(task_hash, gn_weight, latency_ms, model_hash, output_hash, decode_policy_hash, tee_type, quote_verified, event_log_verified, hardware_id_hash)` dans tout le lot ; exiger les deux booléens
+de vérification ; et exiger
+`ceil(active_count × validator_attestation_threshold).max(1)` validateurs distincts (seuil par défaut
+`validator_attestation_threshold` = 2/3, modifiable par la gouvernance root).
+
+- **R3.6c.** Une fois le quorum atteint, la chaîne **DOIT** vérifier la liaison de `report_data` et la concordance de l'`output_hash`, créditer
+`gn_weight` et déclencher `OnProofVerified`.
+
+Il n'existe **aucun** registre d'oracles distinct ; l'autorité d'attestation est un quorum BFT de validateurs actifs
+qui sécurisent déjà le consensus. Le **pallet Aggregate** rassemble les empreintes des énoncés vérifiés (`keccak256`)
+en racines de Merkle par domaine, pour l'envoi vers d'autres chaînes ; les vérificateurs de règlement (Groth16-161 …
+EZKL-169, TEE-170) relèvent de
+**l'agrégation zkVerify — ils ne prouvent pas l'inférence.** Des preuves ponctuelles ZK facultatives couvrent les tâches de plus grande valeur.
+
+<small>Morceau 029 — le mineur payé pour le premier jet a rendu ce passage en anglais ; il a été traduit à la main.</small>
+
+#### Justification et sources (non normatif)
+
+La pile s'appuie sur des mécanismes et des prototypes publiés (inférence confidentielle en TEE — Azure CVMs, Phala, Tinfoil ;
+mesure du modèle par dm-verity — Tinfoil Modelpack ; engagements d'activation TOPLOC — Prime Intellect,
+arXiv:2501.16007 ; voie rapide TEE + réexécution par échantillonnage + confiscation — VeriLLM, coût de ~1 %, arXiv:2509.24257,
+SPEX arXiv:2503.18899, EigenAI arXiv:2602.00182 dont l'inférence *déterministe* supprime la bande de bruit
+en virgule flottante, Optimistic TEE-Rollups arXiv:2512.20176 ; liaison des poids à l'attestation — Laminator
+arXiv:2406.17548, Attestable Audits arXiv:2506.23706). La reformulation qui rend le TEE facultatif s'appuie sur
+`sessionVerifier_survives_broken_tee`, vérifié par machine (le combinateur ET abstrait conserve la borne de secours
+qui lui est fournie face à un rapport d'attestation falsifié), et sur la conception du niveau SOFT (E.33). Les schémas d'engagement
+qui prennent la suite (TensorCommitments arXiv:2602.12630, DiFR
+arXiv:2511.20621, suivi des log-probabilités arXiv:2512.03816) s'y insèrent comme des points (ε, φ) mesurés — leur gain
+porte sur le *coût* de la vérification, pas sur la garantie.
+
+Présentations pas à pas : ELI5 ·
+Feynman ·
+session-lifecycle-runbook.md. Documentation par niveaux :
+verification-architecture.md, verification.md,
+verification-economics-bounds.md,
+dispute-reexecution-tradeoffs.md,
+formal-to-implementation-bridge.md. Dérivation de la bande :
+toploc-band-derivation.md ; R1–R4 opérationnels :
+toploc-r1-r4-research.md ; écart de conformité côté décodage par rapport à
+R3.4c : decode-substitution-gap.md. Granularité de l'audit des
+générations longues : turn-audit-granularity.md. Primitives du niveau 3 :
+freivalds-bisection-spec.md,
+commodity-reexecution-reference.md (tinygrad + Colibri comme candidats pour réexécuter les feuilles sans GPU obligatoire),
+distribution-audit-tier-design.md,
+cheap-miner-hardware-profiles.md,
+claim-then-audit-image-commitments.md. Mesure du travail
+GPU + voie de certificats premium : gpu-work-measurement-verification-study.md,
+batch-work-certificates-spike.md,
+gemm-certificate-format-spec.md,
+kv-commitment-carryover-design.md,
+zk-prover-overhead-audit-lane.md,
+zk-audit-settlement-design.md (verdicts d'audit enveloppés en ZK + comptabilité du règlement, étude exploratoire de conception) ; gouvernance de la pile
+verification-scheme-registry.md. Surface de confiance :
+`docs/trust-surface.md`. Éléments de relecture et classification des hypothèses :
+prepublication-evidence.md. Gains d'audit conditionnels, garantie
+partagée et éléments sur la voie de recouvrement : audit-economics-evidence.md.
+Provenance : `D-0404` (`model_hash`
+mesuré), `D-0535` (identité `content-v1` tirée des SHA-256 publiés par fichier), `D-0406`/`D-0414`
+(autorité d'attestation), `D-0431` (TOPLOC obligatoire), `D-0501`
+(portée des affirmations et garanties conditionnelles). Formel :
+`FlopSpecs/Crypto.lean`,
+`FlopSpecs/TeeAttestationFlow.lean`,
+`FlopSpecs/Verification.lean`,
+`FlopSpecs/VerificationComparison.lean`,
+`reference_proof_verification.qnt`. Statut :
+annexe H.
+
+<small>Morceaux 030 à 192 : pas encore publiés (à traduire ou en cours de relecture).</small>
 
 ---
 

@@ -22,11 +22,12 @@ RACINE = Path(__file__).resolve().parent.parent
 # Tout ce qui doit traverser la traduction sans être touché.
 IDENTIFIANTS = re.compile(
     r"\b(?:D-\d{4}|R\d+\.\d+[a-z]?|PoUI|PoI|HTLC|HARD|SOFT|TEE|GFLOP/s|FLOPs?)\b"
-    r"|(?<![\d.,])\d{4}\.\d{4,5}(?![\d,])"
+    r"|(?<![\d.,])\d{4}\.\d{4,5}(?!\d|,\d)"
 )
 # Un identifiant arXiv (2501.16007) n'est pas un nombre : il garde son point en français.
 # Il est comparé tel quel comme identifiant et retiré de la comparaison des valeurs.
-ARXIV = re.compile(r"(?<![\d.,])\d{4}\.\d{4,5}(?![\d,])")
+# Une virgule de ponctuation peut le suivre (« 2509.24257, ») ; une virgule suivie d'un chiffre, non.
+ARXIV = re.compile(r"(?<![\d.,])\d{4}\.\d{4,5}(?!\d|,\d)")
 # Les nombres sont comparés en valeur, pas en écriture : l'anglais écrit « 10,000 » et
 # « 2.5% » là où le français écrit « 10 000 » et « 2,5 % ». Comparer les chaînes
 # signalerait chaque conversion correcte et laisserait passer les vraies erreurs.

@@ -298,3 +298,9 @@ Termes fixés à la relecture des premiers morceaux, le 10 décembre 2026.
 | bare-metal | sur matériel dédié | |
 | honest-seat premise | prémisse des sièges honnêtes | |
 | tail bound | borne de queue | |
+| forward pass | passe avant | |
+| prover | prouveur | |
+| replay | rejeu | « rejouer » pour le verbe |
+| file table | table de fichiers | « blob de table de fichiers » |
+| hardware fingerprint | empreinte matérielle | « empreinte » seul quand le contexte est clair |
+| mismatch | discordance | |
