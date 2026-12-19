@@ -16,7 +16,7 @@ Traduction française des documents de FLOP Network, tenue à jour et vérifiabl
 > ainsi.
 
 <!-- avancement:debut -->
-**Spécification : 27 morceaux relus sur 192 — 7 450 mots de l'original sur 55 612, soit 13,4 %.**
+**Spécification : 29 morceaux relus sur 192 — 7 957 mots de l'original sur 55 612, soit 14,3 %.**
 <!-- avancement:fin -->
 
 ## Lire

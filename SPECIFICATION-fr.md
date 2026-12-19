@@ -1,6 +1,6 @@
 # Spécification du protocole FLOP — traduction française en cours
 
-> **Traduction non officielle**, ni relue ni approuvée par FLOP Labs. En cas de divergence, **l'original anglais fait foi**. **Traduction inachevée : 27 morceaux relus sur 192 — 7 450 mots de l'original sur 55 612, soit 13,4 %.** Seuls les morceaux relus figurent ici, dans l'ordre de l'original ; les passages manquants sont signalés. Pour la plupart des morceaux, le premier jet est acheté à un mineur du testnet FLOP, puis contrôlé, relu et corrigé ; les plus courts sont traduits directement. Le détail, morceau par morceau, est dans `PROVENANCE.md`. Les mentions légales sont en fin de document.
+> **Traduction non officielle**, ni relue ni approuvée par FLOP Labs. En cas de divergence, **l'original anglais fait foi**. **Traduction inachevée : 29 morceaux relus sur 192 — 7 957 mots de l'original sur 55 612, soit 14,3 %.** Seuls les morceaux relus figurent ici, dans l'ordre de l'original ; les passages manquants sont signalés. Pour la plupart des morceaux, le premier jet est acheté à un mineur du testnet FLOP, puis contrôlé, relu et corrigé ; les plus courts sont traduits directement. Le détail, morceau par morceau, est dans `PROVENANCE.md`. Les mentions légales sont en fin de document.
 
 <small>Morceaux 001 et 002 : pas encore publiés (à traduire ou en cours de relecture).</small>
 
@@ -793,7 +793,70 @@ mesuré), `D-0535` (identité `content-v1` tirée des SHA-256 publiés par fichi
 `reference_proof_verification.qnt`. Statut :
 annexe H.
 
-<small>Morceaux 030 à 192 : pas encore publiés (à traduire ou en cours de relecture).</small>
+<small>Morceau 030 — premier jet acheté à un mineur du testnet FLOP, puis relu et corrigé.</small>
+
+### 4. Comptage en FLOP effectifs
+
+#### 4.1 Exigences
+
+- **R4.1 — Unité.** Le travail **DOIT** être comptabilisé en unités versionnées de travail de référence `F_eff`, avec
+`G_n = floor(F_eff / 10⁹)`. Il s'agit d'une convention comptable déterministe du protocole ; elle est distincte
+des décomptes physiques d'instructions FP16/INT8/INT4, de l'énergie, de la latence et des poids de certificat.
+
+- **R4.2 — Comptabilisation du travail de référence.** `G_n` **DOIT** être calculé à partir des entrées de l'exécution par la
+primitive déterministe partagée `no_std` (`hp_poui::flop_meter`, reproduite à l'identique dans
+`tee-bridge/inference/attestor/flop_meter.py`), et non dérivé du simple `2·P·N`. Les entrées comprennent les
+longueurs du prompt et du contexte, le nombre de tokens générés, les termes de paramètres actifs/MoE et le terme d'attention
+définis par la formule de référence. Exécuter le compteur dans un TEE n'en fait pas un compteur physique
+d'instructions et n'établit pas un travail non modélisé de routage, de cache, de traitement par lots ou de décodage spéculatif.
+
+- **R4.3 — Le garde-fou ne fait que rejeter.** Un garde-fou de vraisemblance **DOIT** rejeter (sans jamais l'écrêter ni la réécrire) une demande
+dont le débit implicite `gn·1000/latency_ms` dépasse
+`throughput_tripwire_gflops_per_sec` (à échec fermé,
+commutable par la gouvernance, actif par défaut). Le plafond MLPerf par GPU et le plancher de sous-déclaration s'activent là où
+l'identifiant de GPU attesté et les nombres de tokens attestés sont liés (`g_n` de la feuille de transcription).
+
+- **R4.4 — Représentation.** Le `G_n` réglé est un nombre non signé d'unités entières d'un milliard de FLOP de référence.
+Les demandes du rail direct utilisent `u64` ; les feuilles de session, les reçus, les agrégats et les soldes utilisent `u128`. Les deux utilisent
+des entiers petit-boutistes de largeur fixe dans les préimages signées ou hachées, et l'encodage à largeur fixe de SCALE dans les appels
+et le stockage. Les implémentations **DOIVENT** arrondir à l'entier inférieur une seule fois, à `F_eff / 10⁹`, rejeter une valeur qui sort de la largeur
+de destination et utiliser une agrégation vérifiée ; elles **NE DOIVENT PAS** arrondir, écrêter, réinterpréter des valeurs historiques, ni attacher
+à ce champ une sémantique physique d'opérations FP16/INT8/INT4, de joules, de latence ou de poids de certificat. Ces mesures
+relèvent d'une télémétrie typée séparément.
+
+- **R4.5 — Comptabilisation du cache.** Le profil de transmission v1 facture en entier le terme de prompt et de contexte de la formule de référence,
+y compris un préfixe de cache KV réutilisé. La réutilisation du cache peut réduire la latence ou le travail physique, mais elle ne minore pas
+le `G_n` réglé. Une remise de cache liée à une preuve exige une nouvelle version du compteur ou du profil ; elle **NE DOIT PAS** modifier silencieusement
+les montants des feuilles ou des reçus existants (E.22 ; #1153).
+
+<small>Morceau 031 — premier jet acheté à un mineur du testnet FLOP, puis relu et corrigé.</small>
+
+#### 4.2 Le modèle de décompte des opérations
+
+Le décompte du travail de référence prend en compte les paramètres actifs (en tenant compte du MoE), le terme quadratique d'attention et le plongement ;
+il est calé par KAT sur le décompte analytique de modèles de référence (Llama-3-8B → 16, Llama-3-70B → 140
+`G_n`/token ; parité Rust ⇄ Python). Les recoupements (compteurs de performance du GPU par CUPTI/DCGM ; énergie par
+`nvml`) sont lus dans l'enclave comme des bornes physiques.
+
+L'heuristique simple n'est qu'un **contrôle de vraisemblance** (R4.3), jamais un montant facturé :
+
+```
+F_eff ≈ 2 · P_active · N + 2 · n_layer · n_ctx · d_attn (attention term)
+```
+
+Par token et par couche : QKV `6d²`, sortie d'attention `2d²`, FFN `16d²`. Le simple `2·P·N` est exact à un facteur ~2–3× près (il
+omet le terme quadratique d'attention, le plongement d'entrée et de sortie, LayerNorm/softmax ; le MoE utilise les paramètres *actifs* ;
+le cache KV a un effet sur la bande passante, pas sur les FLOP). Exemples de référence (≈, sous les hypothèses d'architecture
+indiquées) : Llama-3-8B 16, DeepSeek-V3 74 et Llama-3-70B 140 `G_n`/token. Les chiffres des modèles propriétaires
+ne sont pas des mesures du protocole.
+
+**Tarification et travail.** Les prix sont annoncés en tokens, avec des multiplicateurs de contexte et de modèle, alors que le travail est compté
+en `F_eff` (frais de `flop-poui` : `(base+priority)·gflops/1000·precision_mult`). La répartition des frais de transaction
+entre destinataires est spécifiée au §9 et à l'annexe D. `G_n` ne permet pas à lui seul de convertir un devis externe par token
+en un prix de session comparable ; le contrat versionné de devis avant session, l'interface qui l'héberge et les
+points qui le bloquent encore font l'objet de E.55.
+
+<small>Morceaux 032 à 192 : pas encore publiés (à traduire ou en cours de relecture).</small>
 
 ---
 

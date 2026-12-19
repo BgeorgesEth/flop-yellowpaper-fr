@@ -304,3 +304,18 @@ Termes fixés à la relecture des premiers morceaux, le 10 décembre 2026.
 | file table | table de fichiers | « blob de table de fichiers » |
 | hardware fingerprint | empreinte matérielle | « empreinte » seul quand le contexte est clair |
 | mismatch | discordance | |
+| reference work | travail de référence | « unités de travail de référence » |
+| tripwire | garde-fou | « garde-fou de débit » pour *throughput tripwire* |
+| reject-only | qui ne fait que rejeter | jamais d'écrêtage ni de réécriture |
+| clamp (verbe) | écrêter | |
+| sanity check | contrôle de vraisemblance | |
+| under-report floor | plancher de sous-déclaration | |
+| wire profile | profil de transmission | |
+| token (d'un modèle) | token | « jeton » reste réservé à la monnaie |
+| prompt | prompt | usage établi |
+| embedding | plongement | |
+| op-count | décompte des opérations | |
+| leaf | feuille | « feuille de transcription », « feuille de session » |
+| receipt | reçu | |
+| telemetry | télémétrie | |
+| quote (de prix) | devis | distinct du rapport d'attestation (*quote* TEE) |
