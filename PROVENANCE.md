@@ -16,8 +16,8 @@ Ce que cela ne dit pas : l'inférence achetée fournit un brouillon, pas la trad
 
 ## Où en est la traduction
 
-- **29 morceaux relus sur 192 — 7 957 mots de l'original sur 55 612, soit 14,3 %.**
-- Achats ayant produit un premier jet : **43**, auprès de 21 mineurs différents, pour **65,612852 FLOP de test** au total.
+- **37 morceaux relus sur 192 — 10 146 mots de l'original sur 55 612, soit 18,2 %.**
+- Achats ayant produit un premier jet : **64**, auprès de 26 mineurs différents, pour **101,046793 FLOP de test** au total.
 - Achats payés n'ayant produit aucun texte (mineur resté muet) : **55**. Leur coût n'est pas consigné dans les fiches ; il n'est donc pas compris dans le total ci-dessus.
 - Morceaux traduits à la main, **sans aucun achat** : **4** (801 mots de l'original).
 
@@ -70,6 +70,27 @@ Les heures sont en heure de Paris. « Reçu le » est le moment où l'agent a fi
 | 030 | 17 décembre 2026, 0 h 27 | [`5Da2G4RfWw…vW7iKp`](https://testnet.flopscan.io/mining/5Da2G4RfWwodXzgTrNQZcPBfxYfvmrv9dXTeD7nLj9vW7iKp) | [`0x9fc00691…dddfa8`](https://testnet.flopscan.io/channels/0x9fc00691bf96156eb5a961babc9ff6e2cd84f7496d8074b189ef49291bdddfa8) | 1,422333 | 1,448072 | 305 | 51 % | relu |
 | 031 | 17 décembre 2026, 0 h 32 | [`5CFkhTMJdi…rujX2c`](https://testnet.flopscan.io/mining/5CFkhTMJdiremUbJdLHWS3EViCAcB9ggo8ajNe4ng2rujX2c) | [`0xaea93feb…62697b`](https://testnet.flopscan.io/channels/0xaea93febcb2ee1f878cafd707ea18ec06502bb0e6f36c53c32970e6e7c62697b) | 1,000000 | 1,024700 | 202 | 18 % | relu |
 | 031 | 17 décembre 2026, 9 h 20 | [`5CFkhTMJdi…rujX2c`](https://testnet.flopscan.io/mining/5CFkhTMJdiremUbJdLHWS3EViCAcB9ggo8ajNe4ng2rujX2c) | [`0x5776412a…11fb7e`](https://testnet.flopscan.io/channels/0x5776412a9f742a036d8680e02c22e492abeb8d3d2f0db7649b9ee918ae11fb7e) | 1,250000 | 2,059247 | 202 | 18 % | relu |
+| 032 | 20 décembre 2026, 22 h 42 | [`5H65o72L5j…5iLcCj`](https://testnet.flopscan.io/mining/5H65o72L5jSBe7BquVPbU2WQjm86EdmtsXhYJqxEGK5iLcCj) | [`0x4db4ead0…53fb4a`](https://testnet.flopscan.io/channels/0x4db4ead0db9ecd7cff9317fd33260562b0dd4be5394b170999cdcfa46453fb4a) | 4,000000 | 5,161851 | 288 | 68 % | relu |
+| 032 | 20 décembre 2026, 22 h 42 | [`5H65o72L5j…5iLcCj`](https://testnet.flopscan.io/mining/5H65o72L5jSBe7BquVPbU2WQjm86EdmtsXhYJqxEGK5iLcCj) | [`0x4db4ead0…53fb4a`](https://testnet.flopscan.io/channels/0x4db4ead0db9ecd7cff9317fd33260562b0dd4be5394b170999cdcfa46453fb4a) | 4,000000 | 0,000000 | 288 | 68 % | relu |
+| 032 | 20 décembre 2026, 22 h 42 | [`5H65o72L5j…5iLcCj`](https://testnet.flopscan.io/mining/5H65o72L5jSBe7BquVPbU2WQjm86EdmtsXhYJqxEGK5iLcCj) | [`0x4db4ead0…53fb4a`](https://testnet.flopscan.io/channels/0x4db4ead0db9ecd7cff9317fd33260562b0dd4be5394b170999cdcfa46453fb4a) | 4,000000 | 0,000000 | 288 | 68 % | relu |
+| 033 | 20 décembre 2026, 22 h 42 | [`5H65o72L5j…5iLcCj`](https://testnet.flopscan.io/mining/5H65o72L5jSBe7BquVPbU2WQjm86EdmtsXhYJqxEGK5iLcCj) | [`0x4db4ead0…53fb4a`](https://testnet.flopscan.io/channels/0x4db4ead0db9ecd7cff9317fd33260562b0dd4be5394b170999cdcfa46453fb4a) | 4,000000 | 0,000000 | 359 | 66 % | relu |
+| 033 | 20 décembre 2026, 22 h 42 | [`5H65o72L5j…5iLcCj`](https://testnet.flopscan.io/mining/5H65o72L5jSBe7BquVPbU2WQjm86EdmtsXhYJqxEGK5iLcCj) | [`0x4db4ead0…53fb4a`](https://testnet.flopscan.io/channels/0x4db4ead0db9ecd7cff9317fd33260562b0dd4be5394b170999cdcfa46453fb4a) | 4,000000 | 0,000000 | 359 | 66 % | relu |
+| 033 | 20 décembre 2026, 23 h 46 | [`5CAgdKDcY9…p1GG9c`](https://testnet.flopscan.io/mining/5CAgdKDcY94BU2ffXKohqmDQmKP3azywAPtNqQMQbCp1GG9c) | [`0x0ac6428e…e4d265`](https://testnet.flopscan.io/channels/0x0ac6428e9bca2b9369bd3a14591e34013c00b441d11eb59814774caf30e4d265) | 7,100000 | 8,261851 | 359 | 66 % | relu |
+| 033 | 20 décembre 2026, 23 h 46 | [`5CAgdKDcY9…p1GG9c`](https://testnet.flopscan.io/mining/5CAgdKDcY94BU2ffXKohqmDQmKP3azywAPtNqQMQbCp1GG9c) | [`0x0ac6428e…e4d265`](https://testnet.flopscan.io/channels/0x0ac6428e9bca2b9369bd3a14591e34013c00b441d11eb59814774caf30e4d265) | 7,100000 | 0,000000 | 359 | 66 % | relu |
+| 034 | 20 décembre 2026, 23 h 46 | [`5CAgdKDcY9…p1GG9c`](https://testnet.flopscan.io/mining/5CAgdKDcY94BU2ffXKohqmDQmKP3azywAPtNqQMQbCp1GG9c) | [`0x0ac6428e…e4d265`](https://testnet.flopscan.io/channels/0x0ac6428e9bca2b9369bd3a14591e34013c00b441d11eb59814774caf30e4d265) | 7,100000 | 0,000000 | 336 | 59 % | relu |
+| 034 | 20 décembre 2026, 23 h 46 | [`5CAgdKDcY9…p1GG9c`](https://testnet.flopscan.io/mining/5CAgdKDcY94BU2ffXKohqmDQmKP3azywAPtNqQMQbCp1GG9c) | [`0x0ac6428e…e4d265`](https://testnet.flopscan.io/channels/0x0ac6428e9bca2b9369bd3a14591e34013c00b441d11eb59814774caf30e4d265) | 7,100000 | 0,000000 | 336 | 59 % | relu |
+| 034 | 20 décembre 2026, 23 h 46 | [`5CAgdKDcY9…p1GG9c`](https://testnet.flopscan.io/mining/5CAgdKDcY94BU2ffXKohqmDQmKP3azywAPtNqQMQbCp1GG9c) | [`0x0ac6428e…e4d265`](https://testnet.flopscan.io/channels/0x0ac6428e9bca2b9369bd3a14591e34013c00b441d11eb59814774caf30e4d265) | 7,100000 | 0,000000 | 336 | 59 % | relu |
+| 035 | 20 décembre 2026, 23 h 46 | [`5CAgdKDcY9…p1GG9c`](https://testnet.flopscan.io/mining/5CAgdKDcY94BU2ffXKohqmDQmKP3azywAPtNqQMQbCp1GG9c) | [`0x0ac6428e…e4d265`](https://testnet.flopscan.io/channels/0x0ac6428e9bca2b9369bd3a14591e34013c00b441d11eb59814774caf30e4d265) | 7,100000 | 0,000000 | 211 | 63 % | relu |
+| 035 | 21 décembre 2026, 16 h 02 | [`5CAUnvLJiG…8kXU7e`](https://testnet.flopscan.io/mining/5CAUnvLJiGYXFCMeX2KiZJ3ErcR6RaMxZtS9WsrsJY8kXU7e) | [`0x87bc66ed…8c031f`](https://testnet.flopscan.io/channels/0x87bc66ed8633982936aaa2cf8f14783362b568128e07d0700051f8b1aa8c031f) | 8,000000 | 9,161851 | 211 | 63 % | relu |
+| 036 | 21 décembre 2026, 16 h 02 | [`5CAUnvLJiG…8kXU7e`](https://testnet.flopscan.io/mining/5CAUnvLJiGYXFCMeX2KiZJ3ErcR6RaMxZtS9WsrsJY8kXU7e) | [`0x87bc66ed…8c031f`](https://testnet.flopscan.io/channels/0x87bc66ed8633982936aaa2cf8f14783362b568128e07d0700051f8b1aa8c031f) | 8,000000 | 0,000000 | 262 | 68 % | relu |
+| 036 | 21 décembre 2026, 16 h 02 | [`5CAUnvLJiG…8kXU7e`](https://testnet.flopscan.io/mining/5CAUnvLJiGYXFCMeX2KiZJ3ErcR6RaMxZtS9WsrsJY8kXU7e) | [`0x87bc66ed…8c031f`](https://testnet.flopscan.io/channels/0x87bc66ed8633982936aaa2cf8f14783362b568128e07d0700051f8b1aa8c031f) | 8,000000 | 0,000000 | 262 | 68 % | relu |
+| 036 | 21 décembre 2026, 16 h 02 | [`5CAUnvLJiG…8kXU7e`](https://testnet.flopscan.io/mining/5CAUnvLJiGYXFCMeX2KiZJ3ErcR6RaMxZtS9WsrsJY8kXU7e) | [`0x87bc66ed…8c031f`](https://testnet.flopscan.io/channels/0x87bc66ed8633982936aaa2cf8f14783362b568128e07d0700051f8b1aa8c031f) | 8,000000 | 0,000000 | 262 | 68 % | relu |
+| 037 | 21 décembre 2026, 16 h 02 | [`5CAUnvLJiG…8kXU7e`](https://testnet.flopscan.io/mining/5CAUnvLJiGYXFCMeX2KiZJ3ErcR6RaMxZtS9WsrsJY8kXU7e) | [`0x87bc66ed…8c031f`](https://testnet.flopscan.io/channels/0x87bc66ed8633982936aaa2cf8f14783362b568128e07d0700051f8b1aa8c031f) | 8,000000 | 0,000000 | 177 | 67 % | relu |
+| 037 | 21 décembre 2026, 16 h 02 | [`5CAUnvLJiG…8kXU7e`](https://testnet.flopscan.io/mining/5CAUnvLJiGYXFCMeX2KiZJ3ErcR6RaMxZtS9WsrsJY8kXU7e) | [`0x87bc66ed…8c031f`](https://testnet.flopscan.io/channels/0x87bc66ed8633982936aaa2cf8f14783362b568128e07d0700051f8b1aa8c031f) | 8,000000 | 0,000000 | 177 | 67 % | relu |
+| 038 | 21 décembre 2026, 16 h 39 | [`5GpczAQ5zP…TgLxer`](https://testnet.flopscan.io/mining/5GpczAQ5zPMFQrrauPpqXVGBUNWDqvejCFXHxdeNDjTgLxer) | [`0xf89d8354…e2a3f7`](https://testnet.flopscan.io/channels/0xf89d8354def56e6e4ea09e005a9e924ba0eb8b272c0b03cd82552d0266e2a3f7) | 6,520000 | 7,681851 | 284 | 78 % | relu |
+| 038 | 21 décembre 2026, 16 h 39 | [`5GpczAQ5zP…TgLxer`](https://testnet.flopscan.io/mining/5GpczAQ5zPMFQrrauPpqXVGBUNWDqvejCFXHxdeNDjTgLxer) | [`0xf89d8354…e2a3f7`](https://testnet.flopscan.io/channels/0xf89d8354def56e6e4ea09e005a9e924ba0eb8b272c0b03cd82552d0266e2a3f7) | 6,520000 | 0,000000 | 284 | 78 % | relu |
+| 039 | 21 décembre 2026, 16 h 39 | [`5GpczAQ5zP…TgLxer`](https://testnet.flopscan.io/mining/5GpczAQ5zPMFQrrauPpqXVGBUNWDqvejCFXHxdeNDjTgLxer) | [`0xf89d8354…e2a3f7`](https://testnet.flopscan.io/channels/0xf89d8354def56e6e4ea09e005a9e924ba0eb8b272c0b03cd82552d0266e2a3f7) | 6,520000 | 0,000000 | 272 | 68 % | relu |
+| 039 | 21 décembre 2026, 21 h 35 | [`5DfSevSp6P…rr1fVr`](https://testnet.flopscan.io/mining/5DfSevSp6PhJbW94FfvXwZymDuJpFGrDK2sRaCUmhUrr1fVr) | [`0xe5653e1d…d57952`](https://testnet.flopscan.io/channels/0xe5653e1d82a79c666b916633dcb4337383b8f342ed416246cc3273648dd57952) | 4,000000 | 5,166537 | 272 | 68 % | relu |
 
 ### Remarques
 
@@ -106,6 +127,27 @@ Les heures sont en heure de Paris. « Reçu le » est le moment où l'agent a fi
 - **Morceau 030** : acheté en plusieurs parties d'au plus 1 000 caractères ; la tâche `yp-030-p04` en est la partie 4 sur 4. Le coût du morceau est la somme de ses lignes.
 - **Morceau 031** : acheté en plusieurs parties d'au plus 1 000 caractères ; la tâche `yp-031-p01` en est la partie 1 sur 2. Le coût du morceau est la somme de ses lignes.
 - **Morceau 031** : acheté en plusieurs parties d'au plus 1 000 caractères ; la tâche `yp-031-p02` en est la partie 2 sur 2. Le coût du morceau est la somme de ses lignes.
+- **Morceau 032** : acheté en plusieurs parties d'au plus 1 000 caractères ; la tâche `yp-032-p01` en est la partie 1 sur 3. Le coût du morceau est la somme de ses lignes.
+- **Morceau 032** : acheté en plusieurs parties d'au plus 1 000 caractères ; la tâche `yp-032-p02` en est la partie 2 sur 3. Le coût du morceau est la somme de ses lignes.
+- **Morceau 032** : acheté en plusieurs parties d'au plus 1 000 caractères ; la tâche `yp-032-p03` en est la partie 3 sur 3. Le coût du morceau est la somme de ses lignes.
+- **Morceau 033** : acheté en plusieurs parties d'au plus 1 000 caractères ; la tâche `yp-033-p01` en est la partie 1 sur 4. Le coût du morceau est la somme de ses lignes.
+- **Morceau 033** : acheté en plusieurs parties d'au plus 1 000 caractères ; la tâche `yp-033-p02` en est la partie 2 sur 4. Le coût du morceau est la somme de ses lignes.
+- **Morceau 033** : acheté en plusieurs parties d'au plus 1 000 caractères ; la tâche `yp-033-p03` en est la partie 3 sur 4. Le coût du morceau est la somme de ses lignes.
+- **Morceau 033** : acheté en plusieurs parties d'au plus 1 000 caractères ; la tâche `yp-033-p04` en est la partie 4 sur 4. Le coût du morceau est la somme de ses lignes.
+- **Morceau 034** : acheté en plusieurs parties d'au plus 1 000 caractères ; la tâche `yp-034-p01` en est la partie 1 sur 3. Le coût du morceau est la somme de ses lignes.
+- **Morceau 034** : acheté en plusieurs parties d'au plus 1 000 caractères ; la tâche `yp-034-p02` en est la partie 2 sur 3. Le coût du morceau est la somme de ses lignes.
+- **Morceau 034** : acheté en plusieurs parties d'au plus 1 000 caractères ; la tâche `yp-034-p03` en est la partie 3 sur 3. Le coût du morceau est la somme de ses lignes.
+- **Morceau 035** : acheté en plusieurs parties d'au plus 1 000 caractères ; la tâche `yp-035-p01` en est la partie 1 sur 2. Le coût du morceau est la somme de ses lignes.
+- **Morceau 035** : acheté en plusieurs parties d'au plus 1 000 caractères ; la tâche `yp-035-p02` en est la partie 2 sur 2. Le coût du morceau est la somme de ses lignes.
+- **Morceau 036** : acheté en plusieurs parties d'au plus 1 000 caractères ; la tâche `yp-036-p01` en est la partie 1 sur 3. Le coût du morceau est la somme de ses lignes.
+- **Morceau 036** : acheté en plusieurs parties d'au plus 1 000 caractères ; la tâche `yp-036-p02` en est la partie 2 sur 3. Le coût du morceau est la somme de ses lignes.
+- **Morceau 036** : acheté en plusieurs parties d'au plus 1 000 caractères ; la tâche `yp-036-p03` en est la partie 3 sur 3. Le coût du morceau est la somme de ses lignes.
+- **Morceau 037** : acheté en plusieurs parties d'au plus 1 000 caractères ; la tâche `yp-037-p01` en est la partie 1 sur 2. Le coût du morceau est la somme de ses lignes.
+- **Morceau 037** : acheté en plusieurs parties d'au plus 1 000 caractères ; la tâche `yp-037-p02` en est la partie 2 sur 2. Le coût du morceau est la somme de ses lignes.
+- **Morceau 038** : acheté en plusieurs parties d'au plus 1 000 caractères ; la tâche `yp-038-p01` en est la partie 1 sur 2. Le coût du morceau est la somme de ses lignes.
+- **Morceau 038** : acheté en plusieurs parties d'au plus 1 000 caractères ; la tâche `yp-038-p02` en est la partie 2 sur 2. Le coût du morceau est la somme de ses lignes.
+- **Morceau 039** : acheté en plusieurs parties d'au plus 1 000 caractères ; la tâche `yp-039-p01` en est la partie 1 sur 2. Le coût du morceau est la somme de ses lignes.
+- **Morceau 039** : acheté en plusieurs parties d'au plus 1 000 caractères ; la tâche `yp-039-p02` en est la partie 2 sur 2. Le coût du morceau est la somme de ses lignes.
 
 ## Morceaux traduits à la main, sans achat
 
@@ -132,27 +174,6 @@ Un achat peut être payé sans rien rapporter : le mineur accepte la session pui
 | `yp-022` | 022 | abandonnée après 4 achats payants ratés | 4 |
 | `yp-024` | 024 | abandonnée après 4 achats payants ratés | 4 |
 | `yp-027` | 027 | abandonnée après 4 achats payants ratés | 4 |
-| `yp-032-p01` | 032 | en attente d'achat | 1 |
-| `yp-032-p02` | 032 | en attente d'achat | 0 |
-| `yp-032-p03` | 032 | en attente d'achat | 0 |
-| `yp-033-p01` | 033 | en attente d'achat | 0 |
-| `yp-033-p02` | 033 | en attente d'achat | 0 |
-| `yp-033-p03` | 033 | en attente d'achat | 0 |
-| `yp-033-p04` | 033 | en attente d'achat | 0 |
-| `yp-034-p01` | 034 | en attente d'achat | 0 |
-| `yp-034-p02` | 034 | en attente d'achat | 0 |
-| `yp-034-p03` | 034 | en attente d'achat | 0 |
-| `yp-035-p01` | 035 | en attente d'achat | 0 |
-| `yp-035-p02` | 035 | en attente d'achat | 0 |
-| `yp-036-p01` | 036 | en attente d'achat | 0 |
-| `yp-036-p02` | 036 | en attente d'achat | 0 |
-| `yp-036-p03` | 036 | en attente d'achat | 0 |
-| `yp-037-p01` | 037 | en attente d'achat | 0 |
-| `yp-037-p02` | 037 | en attente d'achat | 0 |
-| `yp-038-p01` | 038 | en attente d'achat | 0 |
-| `yp-038-p02` | 038 | en attente d'achat | 0 |
-| `yp-039-p01` | 039 | en attente d'achat | 0 |
-| `yp-039-p02` | 039 | en attente d'achat | 0 |
 | `yp-040-p01` | 040 | en attente d'achat | 0 |
 | `yp-040-p02` | 040 | en attente d'achat | 0 |
 | `yp-040-p03` | 040 | en attente d'achat | 0 |
@@ -213,6 +234,27 @@ Les adresses de mineur et les identifiants de canal sont publics : chacun peut l
 | 030 | `5Da2G4RfWwodXzgTrNQZcPBfxYfvmrv9dXTeD7nLj9vW7iKp` | `0x9fc00691bf96156eb5a961babc9ff6e2cd84f7496d8074b189ef49291bdddfa8` |
 | 031 | `5CFkhTMJdiremUbJdLHWS3EViCAcB9ggo8ajNe4ng2rujX2c` | `0xaea93febcb2ee1f878cafd707ea18ec06502bb0e6f36c53c32970e6e7c62697b` |
 | 031 | `5CFkhTMJdiremUbJdLHWS3EViCAcB9ggo8ajNe4ng2rujX2c` | `0x5776412a9f742a036d8680e02c22e492abeb8d3d2f0db7649b9ee918ae11fb7e` |
+| 032 | `5H65o72L5jSBe7BquVPbU2WQjm86EdmtsXhYJqxEGK5iLcCj` | `0x4db4ead0db9ecd7cff9317fd33260562b0dd4be5394b170999cdcfa46453fb4a` |
+| 032 | `5H65o72L5jSBe7BquVPbU2WQjm86EdmtsXhYJqxEGK5iLcCj` | `0x4db4ead0db9ecd7cff9317fd33260562b0dd4be5394b170999cdcfa46453fb4a` |
+| 032 | `5H65o72L5jSBe7BquVPbU2WQjm86EdmtsXhYJqxEGK5iLcCj` | `0x4db4ead0db9ecd7cff9317fd33260562b0dd4be5394b170999cdcfa46453fb4a` |
+| 033 | `5H65o72L5jSBe7BquVPbU2WQjm86EdmtsXhYJqxEGK5iLcCj` | `0x4db4ead0db9ecd7cff9317fd33260562b0dd4be5394b170999cdcfa46453fb4a` |
+| 033 | `5H65o72L5jSBe7BquVPbU2WQjm86EdmtsXhYJqxEGK5iLcCj` | `0x4db4ead0db9ecd7cff9317fd33260562b0dd4be5394b170999cdcfa46453fb4a` |
+| 033 | `5CAgdKDcY94BU2ffXKohqmDQmKP3azywAPtNqQMQbCp1GG9c` | `0x0ac6428e9bca2b9369bd3a14591e34013c00b441d11eb59814774caf30e4d265` |
+| 033 | `5CAgdKDcY94BU2ffXKohqmDQmKP3azywAPtNqQMQbCp1GG9c` | `0x0ac6428e9bca2b9369bd3a14591e34013c00b441d11eb59814774caf30e4d265` |
+| 034 | `5CAgdKDcY94BU2ffXKohqmDQmKP3azywAPtNqQMQbCp1GG9c` | `0x0ac6428e9bca2b9369bd3a14591e34013c00b441d11eb59814774caf30e4d265` |
+| 034 | `5CAgdKDcY94BU2ffXKohqmDQmKP3azywAPtNqQMQbCp1GG9c` | `0x0ac6428e9bca2b9369bd3a14591e34013c00b441d11eb59814774caf30e4d265` |
+| 034 | `5CAgdKDcY94BU2ffXKohqmDQmKP3azywAPtNqQMQbCp1GG9c` | `0x0ac6428e9bca2b9369bd3a14591e34013c00b441d11eb59814774caf30e4d265` |
+| 035 | `5CAgdKDcY94BU2ffXKohqmDQmKP3azywAPtNqQMQbCp1GG9c` | `0x0ac6428e9bca2b9369bd3a14591e34013c00b441d11eb59814774caf30e4d265` |
+| 035 | `5CAUnvLJiGYXFCMeX2KiZJ3ErcR6RaMxZtS9WsrsJY8kXU7e` | `0x87bc66ed8633982936aaa2cf8f14783362b568128e07d0700051f8b1aa8c031f` |
+| 036 | `5CAUnvLJiGYXFCMeX2KiZJ3ErcR6RaMxZtS9WsrsJY8kXU7e` | `0x87bc66ed8633982936aaa2cf8f14783362b568128e07d0700051f8b1aa8c031f` |
+| 036 | `5CAUnvLJiGYXFCMeX2KiZJ3ErcR6RaMxZtS9WsrsJY8kXU7e` | `0x87bc66ed8633982936aaa2cf8f14783362b568128e07d0700051f8b1aa8c031f` |
+| 036 | `5CAUnvLJiGYXFCMeX2KiZJ3ErcR6RaMxZtS9WsrsJY8kXU7e` | `0x87bc66ed8633982936aaa2cf8f14783362b568128e07d0700051f8b1aa8c031f` |
+| 037 | `5CAUnvLJiGYXFCMeX2KiZJ3ErcR6RaMxZtS9WsrsJY8kXU7e` | `0x87bc66ed8633982936aaa2cf8f14783362b568128e07d0700051f8b1aa8c031f` |
+| 037 | `5CAUnvLJiGYXFCMeX2KiZJ3ErcR6RaMxZtS9WsrsJY8kXU7e` | `0x87bc66ed8633982936aaa2cf8f14783362b568128e07d0700051f8b1aa8c031f` |
+| 038 | `5GpczAQ5zPMFQrrauPpqXVGBUNWDqvejCFXHxdeNDjTgLxer` | `0xf89d8354def56e6e4ea09e005a9e924ba0eb8b272c0b03cd82552d0266e2a3f7` |
+| 038 | `5GpczAQ5zPMFQrrauPpqXVGBUNWDqvejCFXHxdeNDjTgLxer` | `0xf89d8354def56e6e4ea09e005a9e924ba0eb8b272c0b03cd82552d0266e2a3f7` |
+| 039 | `5GpczAQ5zPMFQrrauPpqXVGBUNWDqvejCFXHxdeNDjTgLxer` | `0xf89d8354def56e6e4ea09e005a9e924ba0eb8b272c0b03cd82552d0266e2a3f7` |
+| 039 | `5DfSevSp6PhJbW94FfvXwZymDuJpFGrDK2sRaCUmhUrr1fVr` | `0xe5653e1d82a79c666b916633dcb4337383b8f342ed416246cc3273648dd57952` |
 
 ## Ce que ce tableau prouve, et ce qu'il ne prouve pas
 

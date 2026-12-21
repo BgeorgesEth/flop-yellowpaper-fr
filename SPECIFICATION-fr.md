@@ -1,6 +1,6 @@
 # Spécification du protocole FLOP — traduction française en cours
 
-> **Traduction non officielle**, ni relue ni approuvée par FLOP Labs. En cas de divergence, **l'original anglais fait foi**. **Traduction inachevée : 29 morceaux relus sur 192 — 7 957 mots de l'original sur 55 612, soit 14,3 %.** Seuls les morceaux relus figurent ici, dans l'ordre de l'original ; les passages manquants sont signalés. Pour la plupart des morceaux, le premier jet est acheté à un mineur du testnet FLOP, puis contrôlé, relu et corrigé ; les plus courts sont traduits directement. Le détail, morceau par morceau, est dans `PROVENANCE.md`. Les mentions légales sont en fin de document.
+> **Traduction non officielle**, ni relue ni approuvée par FLOP Labs. En cas de divergence, **l'original anglais fait foi**. **Traduction inachevée : 37 morceaux relus sur 192 — 10 146 mots de l'original sur 55 612, soit 18,2 %.** Seuls les morceaux relus figurent ici, dans l'ordre de l'original ; les passages manquants sont signalés. Pour la plupart des morceaux, le premier jet est acheté à un mineur du testnet FLOP, puis contrôlé, relu et corrigé ; les plus courts sont traduits directement. Le détail, morceau par morceau, est dans `PROVENANCE.md`. Les mentions légales sont en fin de document.
 
 <small>Morceaux 001 et 002 : pas encore publiés (à traduire ou en cours de relecture).</small>
 
@@ -856,7 +856,245 @@ entre destinataires est spécifiée au §9 et à l'annexe D. `G_n` ne permet pas
 en un prix de session comparable ; le contrat versionné de devis avant session, l'interface qui l'héberge et les
 points qui le bloquent encore font l'objet de E.55.
 
-<small>Morceaux 032 à 192 : pas encore publiés (à traduire ou en cours de relecture).</small>
+<small>Morceau 032 — premier jet acheté à un mineur du testnet FLOP, puis relu et corrigé.</small>
+
+#### Justification et sources (non normatif)
+
+Le `G_n` en travail de référence, assorti d'un garde-fou qui ne fait que rejeter (sans jamais réécrire le montant facturé), relève de `D-0405` ;
+`D-0501` précise que le compteur est une règle comptable et non une mesure physique exacte. Fondements :
+latency-gflop-calibration.md,
+workload-class-metering.md,
+gpu-precision-tripwire-note.md. Formalisation :
+`FlopSpecs/Calibration.lean`,
+`FlopSpecs/Computable.lean`. Éléments de revue :
+prepublication-evidence.md. Points ouverts : E.34 (classes de charge de travail
+hors LLM) et E.22 (remise de cache liée à la preuve). État :
+annexe H.
+
+### 5. Architecture en chaîne / hors chaîne et dimensionnement
+
+#### 5.1 La séparation
+
+| En chaîne (minimal, critique pour le consensus) | Hors chaîne (lourd, non fiable mais vérifié) |
+| --- | --- |
+| Vérification des attestations des validateurs (signatures sr25519 + quorum BFT + report_data) ; rejeu ; crédit des G_n | Exécution de l'inférence ; production du rapport d'attestation (*quote*) (lorsqu'elle s'appuie sur un TEE) |
+| Racines de Merkle d'agrégation des preuves ; arbitrage des litiges + confiscation | Vérification DCAP (tee-bridge, dstack-verifier) — par les validateurs, hors chaîne |
+| Mise en jeu, acquisition progressive, registres, références de calibration, règlement HTLC ; engagements de DA (DataRef) + audits « servir ou être confisqué » (pallet_da_registry) | Engagement TOPLOC + réexécution ; DA souveraine assurée par les validateurs pour les preuves, les rapports d'attestation et les entrées-sorties (§5.3) ; relais inter-chaînes |
+
+**Asymétrie de la vérification (normatif).** La chaîne **NE DOIT PAS** réexécuter le modèle ; elle ne tranche
+que les attestations et les litiges. La confiance se reporte sur (a) la racine de confiance (RoT) matérielle *là où elle est revendiquée*, (b) la confiscation économique,
+(c) la réexécution indépendante — jamais sur l'exécutant.
+
+#### 5.2 Dimensionnement des blocs et des transactions
+
+Le runtime configure une longueur maximale de bloc de 5 MiB : les appels de classe Normal peuvent consommer au plus 3 932 160 B
+(75 %), tandis que les appels de classe Operational peuvent utiliser la totalité des 5 242 880 B. Son plafond de ref-time, indépendant, est de
+750 000 000 000 par bloc, dont 562 500 000 000 sont disponibles pour la classe Normal ; la taille de preuve est elle aussi une
+dimension du poids. Le travail de base des blocs et des extrinsèques ainsi que le trafic concurrent consomment ces enveloppes.
+
+Ce sont des maxima d'admission, et non un profil de propagation, d'exécution, de débit, de service ou de finalité. D-0502
+propose de retirer l'ancien scénario à 125 000 B. Savoir ce qui contraint en premier — les octets, le ref-time, la taille de preuve, l'accès à l'état,
+la capacité de service ou les communications de finalité — exige les mesures du runtime et du réseau prévues par E.46.
+
+<small>Morceau 033 — premier jet acheté à un mineur du testnet FLOP, puis relu et corrigé.</small>
+
+#### 5.3 L'empreinte d'une tâche vérifiée et la DA souveraine
+
+Une tâche vérifiée **DOIT** n'engager en chaîne que ~32 B par blob, et non les octets eux-mêmes. Le plafond de ~2 MB de `StarkProof`
+est un **chemin de données d'appel à la soumission** (la preuve voyage transitoirement dans l'extrinsèque et est élaguée avec le bloc), et non
+un stockage permanent — les preuves, les rapports d'attestation et les entrées-sorties vivent dans la DA, référencés par leur empreinte :
+
+```
+direct-rail attestation Vec bytes/claim = compact_len(quorum_size) + 275 B × quorum_size
+off-chain (DA, by DataRef) = proof_data, TEE quote (5–10 KB), event log (≤256 KB)
+```
+
+La taille SCALE actuelle, à champs fixes, est de 275 B par `ValidatorAttestation` ; le sous-ensemble signé fait 179 B.
+Le lot de signatures croît linéairement avec la taille du quorum. Les jeux d'essai SCALE, vérifiés contre le code source, comprennent les
+indices de pallet et d'appel du runtime, le préambule nu v5, la longueur compacte externe et les signatures de validateurs incorporées. Avec
+la règle par défaut des deux tiers, 100 validateurs actifs exigent 67 signatures : le vecteur d'arguments fait
+18 427 B et l'extrinsèque complet 18 434 B. Au maximum pris en charge pour l'ensemble actif, soit 200, 134
+signatures donnent respectivement 36 852 B et 36 859 B. La différence de sept octets se compose de deux octets d'indice
+d'appel, d'un octet de préambule nu et d'un préfixe de longueur de quatre octets. Le comité de finalité est un ensemble distinct,
+plafonné à 100 ; 1 000 validateurs actifs n'est pas un état du runtime pris en charge. Aucune agrégation de signatures
+de taille constante n'est spécifiée. Ces mesures en octets ne sont pas converties par division en une affirmation de débit ; les poids
+facturés, le trafic concurrent et la finalité restent des contraintes distinctes. Jeux d'essai complets et limites :
+prepublication evidence.
+
+**Exigences de DA (souveraine, hébergée par les validateurs, libellée en FLOP).**
+
+- **R5.3a.** Le stockage de la DA **DOIT** ne dépendre d'aucune monnaie, d'aucun jeton ni d'aucun réseau externe ; **les validateurs sont les
+nœuds de stockage**, sous mise en jeu. `pallet_da_registry` ne conserve qu'un
+`DataRef = (commitment, provider_id, retention_class)`, ainsi que le sous-ensemble de validateurs assigné et la comptabilité
+des audits ; les octets codés par effacement (Reed–Solomon de rendement ½, `da_shard_count`
+R=6, `da_min_replication_factor` k=3 fragments quelconques suffisant à reconstruire) vivent
+hors chaîne sur un sous-ensemble déterministe tiré uniformément parmi les sièges actifs (`hash(commitment) → subset` ;
+sièges égaux, D-0539). Comme
+l'éditeur peut influencer un engagement, la règle anti-*grinding* de l'assignation, la diversité des opérateurs et des domaines de
+défaillance, le processus de réparation et le budget cumulé de rétention restent ouverts dans
+E.47.
+
+- **R5.3b — Servir ou être confisqué.** Les audits de récupérabilité (selon le schéma à réponse connue de la tâche fantôme, *Ghost Task*) **DOIVENT** confisquer
+une part bornée (`da_serve_or_slash_percent`, classe des fautes de disponibilité, et non
+fraude) de la caution d'un validateur qui ne sert pas. Une pénalité **DOIT** être recalculée à partir de l'ensemble de validateurs *en vigueur*
+(sans jamais confisquer, sur une base périmée, un fournisseur sorti par rotation).
+
+<small>Morceau 034 — premier jet acheté à un mineur du testnet FLOP, puis relu et corrigé.</small>
+
+- **R5.3c — Tâche de DA du protocole.** La DA des preuves du protocole et celle des modèles sous bail, au titre de cette section, sont des
+**tâches** des validateurs, financées par la part des validateurs dans les récompenses de bloc et les frais ; ces tâches **NE DOIVENT PAS** facturer
+de frais de stockage ou de récupération à l'octet. Le mécanisme « servir ou être confisqué » fait respecter la tâche financée. Les objets applicatifs payants
+**DOIVENT** utiliser le contrat distinct du §5.4.
+
+- **R5.3d — Classes de rétention.** `Ephemeral` (≥ fenêtre de contestation, puis élagable) couvre
+les rapports d'attestation, les preuves, les transcriptions et les entrées-sorties — **sans frais**, le spam étant borné parce que ces blobs ne peuvent être créés que
+par des flux soumis à des frais. `Leased` couvre les poids des modèles (les images empaquetées et leurs tables de fichiers, R3.2c) — une durée fixe, **sans
+frais de stockage** mais avec un **dépôt anti-spam remboursable** (`bytes ×``da_lease_deposit_per_byte`,
+retenu sous un motif de retenue dédié, **restitué en totalité** à l'élagage ou au retrait — jamais un revenu),
+prolongeable gratuitement par n'importe qui (`top_up_lease`, frais de transaction seulement), élagué seulement après `lease_end + grace`
+(14 j). Pour les deux classes de rétention, l'élagage **DOIT** rejeter un blob tant qu'un consommateur détient une
+**épingle** d'utilisation (`pin_count > 0`) ; une épingle **NE DOIT PAS** repousser l'échéance de rétention ni permettre une nouvelle
+utilisation après l'expiration. L'élagage **DOIT** être récupérable : l'empaquetage et la
+racine mesurée sont déterministes, si bien qu'un nouveau téléversement reproduit les mêmes engagements et que l'identité
+(`MeasuredRoots`) survit.
+
+- **R5.3f — Retrait d'un bail.** L'éditeur, et aucun autre compte, **PEUT** appeler
+`withdraw_lease(commitment)` pour un blob `Leased`. L'appel **DOIT** rejeter un blob inconnu ou qui n'est pas sous bail,
+un signataire autre que l'éditeur, ou tout blob dont `pin_count > 0` ; l'éligibilité **NE DOIT PAS**
+dépendre de `lease_end`. Aux fins du retrait, un `top_up_lease` fait par un tiers **DOIT** seulement repousser
+l'horizon d'élagage : il **NE DOIT PAS** lier l'éditeur à cet horizon ni donner à celui qui a prolongé le bail droit à un
+remboursement. Un retrait réussi **DOIT** supprimer le blob, de sorte qu'aucun nouvel audit ne puisse être émis contre
+lui, et rembourser la totalité du dépôt à l'éditeur. Le retrait ne résout pas à lui seul un audit
+déjà émis contre le blob ; la manière dont un tel audit se résout reste ouverte (E.47).
+
+- **R5.3e — Service à l'épreuve des réorganisations.** L'indexeur hors chaîne **DOIT** ne servir que les hauteurs situées dans le préfixe
+finalisé d'AlephBFT (un bloc finalisé ne peut jamais devenir orphelin), jamais la meilleure tête de chaîne.
+
+<small>Morceau 035 — premier jet acheté à un mineur du testnet FLOP, puis relu et corrigé.</small>
+
+- **R5.3g — Allocation des preuves de session.** Seul le mineur désigné d'un canal financé à l'état Open
+**PEUT** allouer des preuves Ephemeral par l'intermédiaire du pallet de session composant. L'allocation **DOIT**
+être bornée à un emplacement d'activation immuable par tour du SLA et à une seule transcription finale. Les octets
+d'activation **NE DOIVENT PAS** dépasser le plafond d'activation de session ;
+les octets de la transcription canonique FCC4 **NE DOIVENT PAS** dépasser 40 + 351 × max_turns du SLA. Une nouvelle tentative identique
+**DOIT** vérifier l'éditeur d'origine, la taille, la classe de rétention et la liaison de registre non expirée,
+sans renouveler l'expiration ; une liaison d'emplacement occupé contradictoire, expirée ou manquante **DOIT** entraîner un rejet.
+L'enregistrement **NE DOIT PAS** suffire à remplir les conditions TOPLOC, de preuve ou de paiement. Les éditeurs **DOIVENT** établir
+un enregistrement finalisé avant le téléversement vers les fournisseurs assignés, et vérifier la garde et la reconstruction.
+Après la génération de la preuve, la mise hors service **DOIT** revérifier les octets exacts des preuves, la garde actuelle et
+la rétention naturelle sur tout l'horizon de litige, avant le règlement. La fermeture terminale du canal
+**DOIT** supprimer la comptabilité des allocations sans modifier le contrat de rétention de la DA.
+
+Le bail remplace un niveau « persistant » non borné — un modèle reste pertinent 6–12 mois. Sortir le rapport d'attestation (*quote*) TEE
+du serveur HTTP du mineur supprime la garde par le seul mineur. Cela ne rend pas la disponibilité indépendante de
+l'ensemble des validateurs : l'enregistrement, une entrée non expirée, des audits ponctuels réussis et la possibilité de reconstruction sur
+tout le cycle de vie du litige sont des prédicats distincts. « Servir ou être confisqué » est une incitation conditionnée aux audits et à la
+réparation, non une garantie inconditionnelle de disponibilité (E.47).
+
+<small>Morceau 036 — premier jet acheté à un mineur du testnet FLOP, puis relu et corrigé.</small>
+
+#### Justification et sources (non normatif)
+
+Cible de dimensionnement et décision d'une DA souveraine : `D-0402` (DA souveraine assurée par les validateurs), `D-0412` (la DA est une
+tâche des validateurs, sans frais à l'octet ; remplace les dispositions de D-0402/D-0407 relatives aux frais), `D-0407` (stockage des modèles sous bail).
+`D-0521` étend aux blobs Ephemeral la protection de l'élagage par épingle, sans repousser leur expiration.
+R5.3f combine la règle de D-0407, selon laquelle les baux en cours d'utilisation restent stockés, avec le retrait par l'éditeur et
+la règle du dépôt intégralement remboursable de D-0412.
+Conception complète : da-sovereign-validator-design.md ; dimensionnement :
+indexer-scaling.md, scaling-500k-agents.md,
+scaling-500m-1b-agents.md,
+r3-throughput-ceiling.md. Formel :
+`FlopSpecs/DataAvailability.lean`,
+`FlopSpecs/DaProviderRotation.lean`,
+`FlopSpecs/IndexerReorgSafety.lean`,
+`reference_da_retrievability.qnt`. Arithmétique de revue et hypothèses de
+disponibilité : prepublication-evidence.md. Clarification de la provenance :
+`D-0501`. État :
+annexe H.
+
+#### 5.4 Mémoire des agents et stockage payant de données
+
+**Exigences**
+
+- **R5.4a — Périmètre et empreinte sur la chaîne.** Les agents **PEUVENT** stocker des octets applicatifs arbitraires, notamment
+des mémoires, des documents, des jeux de données et des index chiffrés, dans un espace de noms `PaidObject` distinct, hébergé
+par des validateurs cautionnés. FLOP n'est pas une chaîne de stockage : la chaîne **DOIT** ne détenir que l'état du tarif et de la
+capacité par époque, une `CapacityReservation` par payeur, les points de contrôle d'époque par fournisseur, les voies de service
+et la comptabilité ; les engagements d'objets, les manifestes et les têtes de mémoire ordinaires **DOIVENT** résider auprès du
+groupe de fournisseurs assigné et n'atteindre la chaîne que par les racines de points de contrôle et les litiges. Les tâches
+`Ephemeral` du protocole et `Leased` des modèles **DOIVENT** conserver la tarification du §5.3. Les téléversements applicatifs généraux
+**NE DOIVENT PAS** entrer dans ces classes subventionnées par l'API des objets payants. L'admission **DOIT**
+authentifier le flux d'origine, de protocole ou de modèle, et faire respecter ses limites de ressources ; une étiquette de classe
+ou de type de contenu fournie par l'appelant **NE DOIT PAS** établir l'éligibilité. Une réservation **PEUT** contenir de nombreux
+espaces de noms, objets et têtes de mémoire ; les agents, les sessions et les sous-agents **DEVRAIENT** opérer à l'intérieur de la
+réservation d'un seul payeur, au moyen d'habilitations déléguées ancrées dans les limites de clé de session du portefeuille d'agent,
+de sorte que l'état sur la chaîne croisse avec le nombre de payeurs, et non avec celui des agents, des sessions ou des objets.
+
+<small>Morceau 037 — premier jet acheté à un mineur du testnet FLOP, puis relu et corrigé.</small>
+
+- **R5.4b — Confidentialité et autorité.** Les clients **DOIVENT** chiffrer le contenu privé et son manifeste
+privé avant le codage par effacement, au moyen d'un chiffrement authentifié, avec une clé d'objet neuve et des nonces
+uniques. L'authentification **DOIT** lier la chaîne, l'espace de noms, la version de l'objet et la position du segment. Ces
+obligations de chiffrement et de génération de clés **DOIVENT** être appliquées par les clients conformes ; l'admission d'une enveloppe
+**NE DOIT PAS** être présentée comme la preuve qu'un téléverseur quelconque a chiffré de manière sûre ou gardé sa clé
+secrète. Les validateurs **DOIVENT** contrôler les bornes des champs de l'enveloppe versionnée, ses suites déclarées, ses engagements,
+ses signatures et son autorisation ; ils **NE DOIVENT PAS** exiger le texte en clair ni les clés de déchiffrement. Sans
+preuve spécifiée séparément, les validateurs **NE DOIVENT PAS** prétendre vérifier les étiquettes AEAD, l'entropie des clés ou
+l'absence de texte en clair. Les autorités de lecture, d'écriture, de renouvellement, de suppression et de paiement
+**DOIVENT** être délimitées séparément par des habilitations autorisées par le propriétaire et liées au sujet, à l'espace de noms/objet,
+à l'opération, à l'expiration, à l'époque de politique et aux limites. Chaque requête **DOIT** prouver la possession de la clé du
+sujet autorisé et lier sa méthode, sa ressource, le condensé de son corps et son nonce anti-rejeu. La délégation **NE DOIT PAS**
+élargir l'autorité. Les contrôles d'habilitation **DOIVENT** utiliser l'état de politique finalisé et échouer de manière fermée lorsqu'il est périmé.
+L'autorisation de paiement **DOIT** aussi respecter les plafonds de dépense agrégés du portefeuille d'agent et de la clé de session.
+
+<small>Morceau 038 — premier jet acheté à un mineur du testnet FLOP, puis relu et corrigé.</small>
+
+- **R5.4c — Intégrité, têtes de mémoire et points de contrôle.** Un objet **DOIT** être immuable et engagé
+par l'empreinte du texte chiffré, les engagements des fragments encodés, la longueur du texte chiffré et la version du codec/profil. Le
+manifeste privé **DOIT** authentifier l'interprétation du texte en clair et la disposition des segments. Chaque
+espace de noms **DOIT** avoir un `NamespaceManifest` (objets, versions, marqueurs de suppression et têtes) séquencé
+par le groupe de fournisseurs assigné : le fournisseur placé en premier dans l'ordre de la génération d'assignation finalisée
+est le séquenceur ; une mise à jour de tête **DOIT** être une comparaison-échange (*compare-and-swap*), autorisée par le propriétaire, par rapport à la
+version précédente exacte, et un `HeadReceipt` **DOIT** porter le quorum de tête E.54 de signatures de fournisseurs
+couvrant l'espace de noms, la clé, la version précédente, la nouvelle version, l'objet et la séquence, avant qu'un client ne considère
+la mise à jour comme engagée. Les mises à jour périmées **DOIVENT** échouer. La mise à jour d'une tête **NE DOIT PAS** supprimer une
+version conservée. Deux reçus signés par un même fournisseur pour des successeurs contradictoires de la même version
+**DOIVENT** constituer une faute d'équivoque objective. Chaque fournisseur assigné **DOIT** publier un
+`ProviderCheckpoint` par époque, qui engage les racines de manifeste et de têtes de chaque espace de noms qu'il
+sert ; un client **DOIT** pouvoir obtenir une preuve d'inclusion, et un point de contrôle manquant ou contradictoire
+**DOIT** constituer une faute après la fenêtre de grâce E.54. La lecture d'une tête **DOIT** ne nécessiter ni voie ni
+frais : c'est une lecture auprès d'un fournisseur, vérifiée par rapport au quorum de reçus et, lorsqu'il est disponible, au dernier
+point de contrôle. Un propriétaire **PEUT**, à la place, épingler une tête sur la chaîne avec `set_memory_head` ; une tête finalisée
+sur la chaîne **DOIT** faire autorité pour cette clé sur les reçus des fournisseurs. Si le séquenceur manque le délai de
+réponse E.54, le fournisseur suivant dans l'ordre de la génération **DOIT** prendre le relais, en reprenant à partir de la
+séquence la plus élevée couverte par un reçu de quorum. Les clients **DOIVENT** vérifier les preuves de fragments, l'engagement du texte chiffré
+reconstruit, l'authentification du déchiffrement et la version demandée avant d'accepter les données. L'authenticité
+du stockage **NE DOIT PAS** être présentée comme la vérité des déclarations stockées.
+
+<small>Morceau 039 — premier jet acheté à un mineur du testnet FLOP, puis relu et corrigé.</small>
+
+- **R5.4d — Capacité, assignation et activation.** À chaque époque, un validateur éligible **PEUT** publier une
+`CapacityDeclaration` des octets encodés qu'il servira au tarif de cette époque, la garantie E.54
+étant réservée ; la déclaration **DOIT** valoir consentement à l'assignation, et la capacité déclarée
+comme la garantie **NE DOIVENT PAS** être réutilisées pour des obligations simultanées. L'unité financée **DOIT** être une
+`CapacityReservation` qui lie un payeur, un nonce unique, les octets encodés réservés `c_i` par fournisseur,
+la durée, la version du tarif, la génération d'assignation, le profil de service et le séquestre. L'assignation **DOIT** être un
+échantillon aléatoire du protocole, pondéré par la mise en jeu, parmi les déclarants disposant de capacité libre, tiré de l'aléa
+finalisé après l'ouverture, selon le profil d'anti-manipulation de l'aléa (*anti-grinding*) et de domaines de défaillance de E.47 ; le payeur
+**NE DOIT PAS** choisir ni influencer ses fournisseurs. Une réservation **DOIT** devenir active, et le loyer
+**DOIT** commencer à courir, lorsque l'assignation est finalisée ; pour un payeur dont l'ouverture ne peut pas être placée,
+celle-ci **DOIT** aboutir à un échec fermé (*fail-closed*), le séquestre étant restitué. Chaque écriture d'objet **DOIT** viser une réservation active
+disposant d'assez d'octets réservés libres pour l'empreinte encodée complète de l'objet, et **DOIT** achever sa
+propre activation hors chaîne : un objet est lisible dès qu'un seuil de reconstruction de fournisseurs
+assignés a émis des reçus de garde signés pour des fragments validés, et entièrement répliqué dès que tous
+les fournisseurs assignés l'ont fait ; un reçu manquant après la fenêtre d'activation E.54 **DOIT** constituer une
+faute de ce fournisseur et déclencher une réparation à ses frais. Une garde manquante, un encodage invalide ou un
+ensemble de reçus indépendants insuffisant **DOIVENT** faire échouer l'écriture. La seule réception de fragments **NE DOIT PAS**
+faire débuter les revenus de mise en place. Les envois en attente **DOIVENT** réserver un débit d'entrée, un travail de validation et une
+concurrence bornés avant tout travail coûteux ; une activation abandonnée **NE DOIT PAS** rétablir les budgets
+de ressources consommés. Une provision de mise en place remboursable **NE DOIT PAS** être traitée comme le paiement d'un travail d'admission qui a échoué.
+
+<small>Morceaux 040 à 192 : pas encore publiés (à traduire ou en cours de relecture).</small>
 
 ---
 

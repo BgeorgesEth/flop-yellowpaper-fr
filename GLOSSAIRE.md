@@ -319,3 +319,31 @@ Termes fixés à la relecture des premiers morceaux, le 10 décembre 2026.
 | receipt | reçu | |
 | telemetry | télémétrie | |
 | quote (de prix) | devis | distinct du rapport d'attestation (*quote* TEE) |
+| retention class | classe de rétention | `Ephemeral` et `Leased` restent tels quels |
+| erasure-coded | codé par effacement | |
+| fixture | jeu d'essai | « jeux d'essai SCALE » |
+| hold reason | motif de retenue | |
+| retrievability | récupérabilité | « audit de récupérabilité » |
+| failure domain | domaine de défaillance | |
+| indexer | indexeur | |
+| reorg | réorganisation | « à l'épreuve des réorganisations » pour *reorg-safe* |
+| leased (modèle, blob) | sous bail | |
+| slot | emplacement | « emplacement d'activation » |
+| namespace | espace de noms | |
+| capability | habilitation | « capacité » reste réservé à *capacity* |
+| chunk | segment | distinct du fragment (*shard*) |
+| ciphertext / plaintext | texte chiffré / texte en clair | |
+| envelope | enveloppe | « enveloppe versionnée » |
+| tombstone | marqueur de suppression | |
+| sequencer | séquenceur | |
+| head quorum | quorum de tête | |
+| grace window | fenêtre de grâce | |
+| compare-and-swap | comparaison-échange (*compare-and-swap*) | |
+| custody | garde | « garde par le seul mineur » pour *miner-only custody* |
+| retirement (d'une allocation) | mise hors service | distinct du retrait (*withdrawal*) |
+| assignment (de fournisseurs) | assignation | « fournisseur assigné », « génération d'assignation » |
+| rent | loyer | « le loyer commence à courir » |
+| nonce | nonce | usage établi |
+| custody receipt | reçu de garde | |
+| setup (earnings, allowance) | mise en place | « revenus de mise en place », « provision de mise en place » |
+| anti-grinding | anti-manipulation de l'aléa (*anti-grinding*) | |
