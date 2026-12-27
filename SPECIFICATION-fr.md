@@ -1,6 +1,6 @@
 # Spécification du protocole FLOP — traduction française en cours
 
-> **Traduction non officielle**, ni relue ni approuvée par FLOP Labs. En cas de divergence, **l'original anglais fait foi**. **Traduction inachevée : 37 morceaux relus sur 192 — 10 146 mots de l'original sur 55 612, soit 18,2 %.** Seuls les morceaux relus figurent ici, dans l'ordre de l'original ; les passages manquants sont signalés. Pour la plupart des morceaux, le premier jet est acheté à un mineur du testnet FLOP, puis contrôlé, relu et corrigé ; les plus courts sont traduits directement. Le détail, morceau par morceau, est dans `PROVENANCE.md`. Les mentions légales sont en fin de document.
+> **Traduction non officielle**, ni relue ni approuvée par FLOP Labs. En cas de divergence, **l'original anglais fait foi**. **Traduction inachevée : 52 morceaux relus sur 192 — 14 848 mots de l'original sur 55 612, soit 26,7 %.** Seuls les morceaux relus figurent ici, dans l'ordre de l'original ; les passages manquants sont signalés. Pour la plupart des morceaux, le premier jet est acheté à un mineur du testnet FLOP, puis contrôlé, relu et corrigé ; les plus courts sont traduits directement. Le détail, morceau par morceau, est dans `PROVENANCE.md`. Les mentions légales sont en fin de document.
 
 <small>Morceaux 001 et 002 : pas encore publiés (à traduire ou en cours de relecture).</small>
 
@@ -1094,7 +1094,472 @@ faire débuter les revenus de mise en place. Les envois en attente **DOIVENT** r
 concurrence bornés avant tout travail coûteux ; une activation abandonnée **NE DOIT PAS** rétablir les budgets
 de ressources consommés. Une provision de mise en place remboursable **NE DOIT PAS** être traitée comme le paiement d'un travail d'admission qui a échoué.
 
-<small>Morceaux 040 à 192 : pas encore publiés (à traduire ou en cours de relecture).</small>
+<small>Morceau 040 — premier jet acheté à un mineur du testnet FLOP, puis relu et corrigé.</small>
+
+- **R5.4e — Tarif d'époque.** Tous les paiements de service **DOIVENT** transférer des FLOP existants du payeur vers
+les validateurs qui exécutent le service convenu. Les prix **DOIVENT** provenir d'un seul `EpochTariff` par
+époque : un taux de loyer rationnel positif ou nul `p/q`, en unités de base par octet encodé réservé et par bloc, avec
+`q > 0`, des frais de mise en place uniques `F`, en unités de base par écriture d'objet et par fournisseur, un taux de récupération
+`r/s` par octet encodé acquitté, avec `s > 0`, et des frais de demande `f`. Le tarif **DOIT** être
+la médiane, pondérée par la mise en jeu, des votes des validateurs qui ont aussi déclaré de la capacité pour cette époque,
+écrêtée à la borne de variation par époque E.54 autour du tarif précédent ainsi qu'à tout plancher et
+plafond de gouvernance ; un validateur qui ne déclare pas de capacité **NE DOIT PAS** voter. Si la capacité libre
+déclarée est restée inférieure à la marge de demande E.54 pendant le nombre d'époques consécutives fixé par E.54, le
+tarif **DOIT** augmenter d'un pas égal à la borne, quels que soient les votes ; en l'absence de déclarants, l'époque **DOIT**
+n'admettre aucune nouvelle réservation. Le séquestre d'une réservation **DOIT** être égal à `C_rent = Σ_s ceil(c_s × T × p / q)`
+au tarif de l'époque d'ouverture, dans la limite du plafond signé du payeur ; chaque écriture **DOIT** être financée à hauteur de `F`
+par fournisseur assigné, d'où `C_store = C_rent + Σ_writes n × F`. Le remplissage dû au chiffrement et au codage
+d'un objet **DOIT** être compté dans les octets réservés qu'il occupe, et le profil **DOIT** indiquer
+l'encodage et le seuil de reconstruction. `F` **PEUT** être nul ; il **DOIT** couvrir tout le travail
+ponctuel d'ingestion et d'activation d'une écriture. Les audits planifiés, la réparation, les points de contrôle et la rétention
+finale bornée **DOIVENT** être inclus dans le loyer. Le loyer **DOIT** courir sur les octets réservés, qu'ils soient
+occupés ou non. Les taux d'une réservation **DOIVENT** rester fixes pendant toute sa durée ; une prolongation **DOIT** utiliser le
+tarif de l'époque où elle est financée et **NE DOIT PAS** répéter silencieusement les frais de mise en place. Chaque
+prolongation **DOIT** financer une tranche distincte dans la limite de son plafond signé par le payeur. Pour l'emplacement `s` doté de `c_s`
+octets réservés, la tranche `k` couvrant les positions de durée `S_k, S_k + L_k)` à `p_k/q_k` **DOIT**
+contenir `B_sk = ceil(c_s × L_k × p_k / q_k)` ; les tranches **NE DOIVENT PAS** se chevaucher. Les produits, arrondis
+supérieurs, sommes et différences de montants **DOIVENT** utiliser une arithmétique vérifiée et aboutir à un échec fermé (*fail-closed*) en cas de dépassement,
+de soupassement ou de dénominateur nul.
+Le règlement **NE DOIT PAS** nécessiter d'oracle de prix du jeton. Le vote **NE DOIT PAS** être présenté comme une preuve
+de la sincérité des coûts ou d'une capacité suffisante ; la déclaration volontaire de capacité et la règle de variation par pas constituent le
+mécanisme d'équilibrage du marché. Le choix du tarif **NE DOIT PAS** assouplir les conditions de placement, de capacité ou de garantie
+de R5.4d.
+
+<small>Morceau 041 : pas encore publié (à traduire ou en cours de relecture).</small>
+
+<small>Morceau 042 — premier jet acheté à un mineur du testnet FLOP, puis relu et corrigé.</small>
+
+- **R5.4g — Voies de service et règlement.** Un payeur **DOIT** financer une `ServiceLane` par fournisseur
+assigné avant toute écriture ou tout transfert payants ; la voie paie les frais de mise en place et la récupération, et **DOIT** être
+partagée par tous les espaces de noms, sessions et habilitations déléguées relevant de la réservation. L'achat de
+stockage **NE DOIT PAS** autoriser des lectures illimitées. La récupération ordinaire **DOIT** être un téléchargement direct
+et authentifié, à l'initiative du lecteur, sans retransmission dirigée par l'appelant, ni liste de destinataires, ni diffusion par les validateurs. Une voie **DOIT**
+épingler la version du tarif de son époque de financement pour ses compteurs cumulatifs ; un changement de tarif **DOIT**
+ne s'appliquer qu'aux voies financées par la suite, les créances de la voie précédente étant préservées. `W_i` **DOIT** compter
+les écritures activées, `B_i` **DOIT** additionner les octets acquittés une seule fois par nonce et plage de demande (une nouvelle
+demande autorisée portant sur la même plage ajoute de nouveau ses octets), et `N_i` compte les demandes
+acquittées. Le montant cumulé **DOIT** être `A_i = W_i × F + ceil(B_i × r / s) + N_i × f`. Les
+frais de demande **DOIVENT** être avancés : le bon qui incrémente `N_i` et les frais correspondants **DOIVENT** accompagner
+la demande, avant que le fournisseur n'envoie le premier segment de cette demande, et un fournisseur **PEUT** refuser de
+servir une demande qui en est dépourvue ; les octets s'accumulent ensuite à mesure que les segments sont acquittés. Les bons
+cumulatifs signés par le payeur **DOIVENT** lier la voie, la séquence, l'objet et sa version, l'engagement sur les plages acquittées, les compteurs
+et le montant. Seul le fournisseur de la voie, directement ou par un mandataire autorisé agissant en tant que ce
+fournisseur, **PEUT** soumettre un encaissement. L'encaissement **DOIT** exiger une séquence strictement supérieure à la dernière
+séquence encaissée, chaque compteur cumulatif au moins égal à sa dernière valeur encaissée, un montant égal à
+la formule au tarif épinglé, et `already_paid_i < A_i ≤ budget_i`. Il **DOIT** ne verser que
+`A_i − already_paid_i` à ce fournisseur fixe, après vérification des signatures, du domaine et de la version, de
+l'habilitation et de l'autorisation de dépense, ainsi que du budget de la voie ; une réassignation de fournisseur **NE DOIT PAS** invalider
+une créance. Un fournisseur **DOIT** ne servir que contre un bon qui domine le dernier qu'il a accepté,
+et **DEVRAIT** encaisser au plus une fois par époque et par voie. La chaîne **DOIT** attribuer les identifiants de voie
+à partir de nonces propres à chaque payeur, qui **NE DOIVENT PAS** être réutilisés, y compris après finalisation ou élagage.
+Les budgets des voies **NE DOIVENT PAS** dépasser collectivement le séquestre.
+Un rejeu, des compteurs périmés, un dépassement, un mauvais bénéficiaire ou un domaine ou une version contradictoires **DOIVENT** aboutir à un échec fermé (*fail-closed*).
+Les journaux des validateurs **NE DOIVENT PAS**, à eux seuls, autoriser un débit.
+
+<small>Morceau 043 — premier jet acheté à un mineur du testnet FLOP, puis relu et corrigé.</small>
+
+- **R5.4h — Risque de transfert borné.** Le client **DOIT** authentifier un segment avant de l'acquitter ;
+le fournisseur **DOIT** plafonner les octets non acquittés et s'arrêter en l'absence d'acquittement de paiement. Les nouvelles tentatives
+portant sur une plage déjà acquittée au titre de la même demande **NE DOIVENT PAS** en augmenter la facture ; une nouvelle
+demande **DOIT** obtenir une nouvelle autorisation du payeur. Les segments en échec, corrompus ou non acquittés **NE DOIVENT PAS**
+être facturés. Chaque demande **DOIT** avoir des bornes sur les octets et le nombre de nouvelles tentatives, l'échéance et la concurrence ;
+leur épuisement **DOIT** arrêter le transfert et exiger une nouvelle autorisation payée et une nouvelle admission. La déduplication
+de la facturation **NE DOIT PAS** autoriser une remise illimitée des mêmes données. Chaque opération de disque ou de processeur tentée et chaque
+octet transmis, y compris l'encapsulation, les nouvelles tentatives et les données non acquittées, **DOIVENT** consommer le budget de ressources
+du service correspondant. Avant tout travail, les fournisseurs **DOIVENT** réserver de façon atomique la capacité de demandes, d'E/S, de débit sortant, de concurrence
+et de crédit impayé, toutes voies, clés déléguées et connexions confondues, avec des plafonds agrégés par payeur et
+à l'échelle du fournisseur. Les remboursements, les nouvelles identités, demandes ou voies et les redémarrages **NE DOIVENT PAS** remettre à zéro
+les budgets consommés à l'échelle du fournisseur ; leur reconstitution **DOIT** suivre une politique bornée, fondée sur un temps monotone et
+indépendante de la facturation par blocs finalisés. Les budgets délégués **DOIVENT** partager la provision du parent.
+Ces bornes **DOIVENT** survivre à un redémarrage ou aboutir à un échec fermé (*fail-closed*). Les plafonds par compte **NE DOIVENT PAS** être présentés
+comme résistants aux attaques Sybil, ni les frais des fournisseurs comme une taxe sur le trafic extérieure à la coalition. Le protocole **NE DOIT PAS** prétendre assurer
+un échange équitable atomique : les acquittements retenus consomment l'exposition impayée bornée, qui, par
+demande, **NE DOIT PAS** dépasser le plafond de segments non acquittés au taux de la voie, diminué des frais de demande
+avancés ; les frais avancés constituent l'exposition bornée symétrique du payeur face à un fournisseur qui ne sert pas. Les lectures
+en échec **PEUVENT** déclencher une contestation de disponibilité objective et distincte ; l'accusation d'un lecteur, à elle seule,
+**NE DOIT PAS** entraîner la confiscation de la mise en jeu d'un validateur.
+
+<small>Morceau 044 — premier jet acheté à un mineur du testnet FLOP, puis relu et corrigé.</small>
+
+- **R5.4i — Sécurité du service.** L'entrée de données, les lectures et la réparation payantes **DOIVENT** authentifier l'autorité
+compétente (propriétaire, lecteur ou pair assigné) avant tout travail coûteux. L'analyse syntaxique et les négociations de connexion non authentifiées,
+ainsi que les vérifications de signature, **DOIVENT** avoir une admission distincte et bornée, en travail comme en mémoire.
+Les lectures publiques de preuves, les anciennes routes et les caches **NE DOIVENT PAS** devenir un moyen de contourner les lectures d'objets payantes.
+L'autorité de réparation **DOIT** lier une tâche unique, une génération d'assignation finalisée, un objet, une destination
+authentifiée, une borne d'octets et de travail et une échéance ; les tâches en double et les nouvelles tentatives **DOIVENT** consommer la même
+réserve bornée. Un pair assigné **NE DOIT PAS** obtenir un accès arbitraire aux objets payants. Les ouvertures d'audit
+**DOIVENT** être bornées par leur contestation, sans privilège de récupération de plages arbitraires. Les validateurs **DOIVENT** isoler
+la capacité et le trafic payants du consensus, des preuves du protocole et des réserves d'audit et de réparation. Les audits
+**DOIVENT** lier des contestations imprévisibles, postérieures à l'engagement, aux données de fragments engagées et à l'historique d'assignation ;
+publier une réponse attendue puis en accepter l'écho **NE DOIT PAS** établir la garde ni ouvrir droit à des revenus.
+L'échantillonnage des audits **DOIT** satisfaire, par fournisseur et par époque, `p_a × c_r ≥ c_s`, où `p_a` est la
+probabilité, par époque, qu'un fragment détenu soit contesté, `c_s` est la part de loyer de ce fournisseur pour
+l'époque, et `c_r` est le coût d'une nouvelle récupération d'un ensemble de fragments permettant la reconstruction, au taux de
+récupération et aux frais de demande du tarif d'époque ; `c_r` **DOIT** être évalué selon la prémisse d'indépendance de E.47 et
+**NE DOIT PAS** être pris en compte lorsque les pairs assignés peuvent être de connivence. L'échantillonnage des audits, les défenses
+contre le service sélectif, l'arbitrage objectif, les délais de réparation, les plafonds de pertes corrélées et la compensation
+finale **DOIVENT**, pour le reste, suivre le profil d'activation de E.54 et E.47.
+
+<small>Morceau 045 — premier jet acheté à un mineur du testnet FLOP, puis relu et corrigé.</small>
+
+- **R5.4j — Rotation, révocation et terminaison.** Les obligations payées et la garantie **DOIVENT** rester
+imputables au validateur assigné pendant l'intervalle contesté jusqu'à la passation et à l'expiration de la
+responsabilité, y compris après une sortie de l'ensemble des validateurs. Les remplaçants **NE DOIVENT PAS** hériter de la faute
+d'un autre fournisseur. La valeur susceptible d'être perdue **DOIT** inclure le loyer couru mais non libéré, retenu pendant toute la
+fenêtre de contestation ; le profil de caution E.54 **PEUT** déduire ce montant retenu de la garantie explicite
+exigée, et le loyer retenu **DOIT** rester susceptible d'être perdu pendant toute la fenêtre de responsabilité.
+L'équivoque sur une tête ou un point de contrôle, l'absence d'un point de contrôle après le délai de grâce et l'échec d'un audit
+**DOIVENT** être des fautes objectives, traitées selon les dispositions de E.54. La révocation **DOIT** refuser les nouvelles demandes à la
+nouvelle époque de politique finalisée, tout en préservant les bons valides selon les règles de fermeture et de créance de la voie
+financée. La borne de fermeture d'une voie **DOIT** être le bloc qui inclut la fermeture par le payeur, ou la fin de la
+réservation si elle est antérieure, et **NE DOIT PAS** bouger une fois fixée, y compris en cas de fermeture répétée, de révocation ou de rotation
+du fournisseur. La fermeture **DOIT** arrêter tout nouveau financement et préserver l'emplacement réservation-fournisseur de la voie ainsi que
+son séquestre jusqu'à la finalisation. L'échéance des créances **DOIT** être cette borne augmentée du paramètre épinglé du profil
+`lane_claim_window_blocks`, un nombre non nul de blocs au moins égal à une époque de stockage payant, fixé au
+financement. Une voie en cours de fermeture (Closing) **DOIT** n'être encaissée qu'à une hauteur finalisée connue, inférieure ou égale à l'échéance,
+et **DOIT** n'être finalisée qu'à une hauteur finalisée connue, strictement supérieure à celle-ci ; une hauteur finalisée inconnue
+**DOIT** faire rejeter les deux opérations. Un blocage de la finalité **DOIT** figer l'horloge de l'échéance ; le rattrapage
+**PEUT** franchir l'échéance d'un seul coup, de sorte que la fenêtre **NE DOIT PAS** être promise après la reprise.
+Le règlement **DOIT** accepter jusqu'à l'échéance les bons par ailleurs valides, qu'ils aient été
+signés avant ou après la fermeture. Une fois la fermeture finalisée, les payeurs et délégués conformes
+**DOIVENT** cesser de signer pour la voie et les fournisseurs conformes **DOIVENT** cesser d'admettre de nouvelles demandes.
+La fermeture **NE DOIT PAS** être présentée comme une preuve de la date de signature. Les fonds déjà engagés dans la voie **DOIVENT**
+rester réservés, à hauteur du plafond signé, jusqu'à l'échéance des créances ; l'exposition du payeur après la fermeture est
+le budget non dépensé de la voie, et la révocation **NE DOIT PAS** en promettre l'annulation immédiate.
+La finalisation **DOIT** rembourser exactement ce séquestre restant. La terminaison d'une réservation **NE DOIT PAS**
+libérer des fonds encore alloués à une voie.
+La suppression d'un objet par son propriétaire **DOIT** y apposer un marqueur de suppression dans le manifeste, arrêter les nouvelles lectures ordinaires et
+libérer les octets réservés de l'objet à la prochaine limite de point de contrôle ; elle **NE DOIT PAS** modifier le loyer
+qui court. L'expiration de la réservation **DOIT** arrêter le cours du loyer et les nouvelles lectures ordinaires à la fin de la durée. Les lectures en cours,
+bornées, les audits et la réparation **DOIVENT** respecter leurs échéances financées ; les épingles payées **NE DOIVENT PAS**
+prolonger la rétention indéfiniment. Une fois closes les créances et contestations en suspens, le protocole **DOIT**
+régler les réparations de fautes selon la cause de la terminaison, rembourser les budgets de voie inutilisés, lever
+les retenues qui peuvent l'être et autoriser l'élagage. Tout chemin terminal, y compris l'expiration ordinaire, **DOIT**
+régler tous les droits valides et restituer au payeur le séquestre non alloué (y compris les économies inutilisées du budget de
+remplacement) ; les réservations fermées ou abandonnées (Closed/Aborted) **DOIVENT** avoir un séquestre restant nul. Un tel
+excédent **NE DOIT PAS** inclure des fonds encore soumis à des créances. Une perte irrécupérable **DOIT**
+emprunter ce chemin d'échec et de compensation, sans prétendre qu'un remboursement restaure les données. Les clients
+**DOIVENT** distinguer la suppression ou la révocation de clé de l'effacement des copies déjà obtenues par un lecteur
+ou un validateur. On **NE DOIT PAS** prétendre que la tarification empêche la redistribution, hors du service, de copies
+acquises. Le service **NE DOIT PAS** promettre de masquer les tailles, les horaires, les liens de propriété ou les schémas d'accès.
+
+<small>Morceau 046 — premier jet acheté à un mineur du testnet FLOP, puis relu et corrigé.</small>
+
+- **R5.4k — Porte d'activation.** Le stockage payant **DOIT** rester désactivé tant que les limites d'encodage, de cryptographie,
+de comptabilité, d'économie et de service de E.54 ne sont pas ratifiées et implémentées, et que les prémisses de placement et de réparation
+de E.47 ne sont pas démontrées pour ce profil. Les versions de profil inconnues **DOIVENT** aboutir à un échec fermé (*fail-closed*). R5.4q
+définit la seule exception.
+
+- **R5.4q — Exception pour les réseaux de développement.** Un réseau de développement (devnet) dont le jeton n'a aucune
+valeur **PEUT** embarquer l'extension avant E.54 uniquement si son runtime est compilé avec une option de compilation non activée par défaut,
+réservée au développement, qu'aucun runtime, aucune spécification de chaîne ni aucune mise à niveau de runtime de testnet ou de mainnet
+n'active ; un runtime compilé sans cette option **NE DOIT PAS** contenir la moindre partie de l'extension. Sur un tel
+réseau, le profil actif **DOIT** porter une version explicite de développement non ratifiée, ses valeurs
+provisoires **DOIVENT** être marquées comme non ratifiées et **NE DOIVENT PAS** entrer dans l'ensemble canonique de paramètres, et chaque
+appel et chaque hook **DOIVENT** toujours rejeter un profil absent ou inconnu (R5.4p). La condition d'acceptation d'audit
+de R5.4f **PEUT** être remplacée par un marqueur explicite d'absence d'audit sur chaque libération. Les résultats observés sur
+un tel réseau **NE DOIVENT PAS** être cités comme preuves au titre de E.54 ou de E.47, ni comme une affirmation de disponibilité, de tarification,
+de compensation ou de conformité.
+
+**Structures de données**
+
+- **R5.4l — Structures de données.** Les structures logiques `EpochTariff`, `CapacityDeclaration`,
+`CapacityReservation`, `ServiceLane`, `ProviderCheckpoint`, `NamespaceManifest`, `PaidObject` et
+`HeadReceipt`, les habilitations et les bons **DOIVENT** suivre l'annexe F.7. L'encodage de 34 octets de `DataRef` v1
+et ses étiquettes de rétention **NE DOIVENT PAS** être réinterprétés comme des réservations ou des objets payants.
+
+**Interfaces**
+
+- **R5.4m — Interfaces.** Les interfaces de cycle de vie et de règlement sur la chaîne **DOIVENT** suivre l'annexe
+G.4. Les clients hors chaîne **DOIVENT** prendre en charge la consultation du tarif et de la capacité, l'ouverture, la prolongation et le transfert de réservation, le financement de voies, l'écriture
+et la suppression d'objets chiffrés auprès du groupe de fournisseurs, la récupération authentifiée de plages, la consultation et la mise à jour de tête avec
+vérification des reçus, les preuves d'inclusion dans un point de contrôle et l'état des réservations. Une habilitation déléguée
+**PEUT** autoriser un sous-agent ou une session à écrire dans la limite d'un quota d'octets borné de la réservation
+du payeur et à lire dans la limite d'une part bornée de ses voies, sans détenir de fonds propres.
+La recherche sémantique ou vectorielle privée **PEUT** s'exécuter côté client sur des objets d'index chiffrés. La recherche
+ou l'inférence côté serveur sur une mémoire déchiffrée **DOIT** exiger un contrat de calcul et de confidentialité autorisé
+séparément.
+
+**Machine à états**
+
+<small>Morceau 047 — premier jet acheté à un mineur du testnet FLOP, puis relu et corrigé.</small>
+
+- **R5.4n — Machine à états.** Réservation : `Pending → Active → Closing → Closed` ;
+`Pending → Aborted` lorsque le placement échoue ; une assignation au sein d'une réservation active **PEUT** être `Repairing`. Objet (dans le manifeste) :
+`Staged → Readable → Replicated → Tombstoned`, avec `Staged → Aborted` ; un objet portant un marqueur de suppression libère
+ses octets à la prochaine limite de point de contrôle et ne revient jamais. L'activation d'une réservation **DOIT** être
+l'assignation finalisée ; les états des objets **DOIVENT** suivre R5.4d ; la réparation **DOIT** suspendre les revenus pour
+les intervalles non prouvés et soit achever une passation vérifiée dans le budget et l'échéance existants, soit fermer
+avec remboursements. Un remplacement dont les conditions ne tiennent pas dans le budget **NE DOIT PAS** être accepté sans une
+prolongation autorisée séparément. Les réservations en attente (Pending) et les objets préparés (Staged) **DOIVENT** avoir une expiration
+bornée. La fermeture (Closing) **DOIT** préserver les preuves jusqu'à l'échéance bornée des créances et contestations ; les états Closed/Aborted
+**DOIVENT** rejeter les nouvelles créances, les nouvelles écritures et les activations rejouées.
+
+**Parcours de la mémoire d'un agent et modèle de coûts** *(non normatif)*
+
+Les exigences ci-dessus sont rédigées pour les implémenteurs. Voici le même mécanisme vu du
+côté d'un agent : ce qu'un agent peut faire avec des données, dans quel ordre, et ce que coûte chaque étape. Les prix de
+l'exemple sont une illustration de calibrage dans la bande de référence de
+agent-memory-storage-market.md ; E.54 et #1565 fixent le
+tarif de lancement.
+
+*Parcours.*
+
+- **Tarification par époque.** Chaque validateur qui souhaite du travail de stockage payant vote un tarif et déclare les
+octets encodés qu'il servira au tarif obtenu (R5.4d, R5.4e). Un seul vecteur tarifaire est inscrit sur la chaîne par
+époque.
+
+- **Réserver, une fois par portefeuille et par durée.** Le payeur ouvre une réservation avec un nombre d'octets, une durée et un
+plafond de coût maximal ; la chaîne tire au hasard, parmi les déclarants, le nombre de fournisseurs prévu par le profil (six dans cette
+illustration) et met le loyer sous séquestre. Il
+n'y a pas d'aller-retour de confirmation : la déclaration valait consentement.
+
+- **Financer les voies.** Une voie de service par fournisseur assigné (R5.4g). Par défaut, le SDK dimensionne les voies
+pour au moins une lecture complète permettant la reconstruction, remboursée à la fermeture si elle n'est pas utilisée.
+
+- **Déléguer.** Le portefeuille délivre aux clés de session des agents des habilitations comportant un espace de noms, un quota d'octets,
+une part de voie et une expiration (R5.4b), ancrées dans les plafonds de dépense du portefeuille d'agent. Les sessions et les sous-agents
+sont des habilitations, pas des réservations.
+
+- **Écrire.** L'agent chiffre, encode et téléverse les fragments avec un bon cumulatif ; les reçus de garde
+d'un seuil de reconstruction rendent l'objet lisible, ceux de tous les fournisseurs assignés le rendent
+entièrement répliqué (R5.4d). L'engagement va dans le manifeste de l'espace de noms, pas sur la chaîne.
+
+<small>Morceau 048 — premier jet acheté à un mineur du testnet FLOP, puis relu et corrigé.</small>
+
+- **Mettre à jour et lire les têtes.** Une comparaison-échange (*compare-and-swap*) passant par le séquenceur du groupe renvoie un reçu de quorum
+en un seul aller-retour ; une lecture de tête est la réponse de n'importe quel fournisseur, vérifiée par rapport à ce reçu et au
+dernier point de contrôle (R5.4c). Ni l'une ni l'autre ne touche à la chaîne ou à une voie.
+
+- **Point de contrôle.** Chaque fournisseur publie une racine par époque ; les agents peuvent récupérer des preuves d'inclusion, et
+des reçus contradictoires constituent une faute objective (R5.4c, R5.4j).
+
+- **Lire les corps, régler, fermer.** Les lectures de corps récupèrent des segments contre des frais de demande avancés ; les fournisseurs
+encaissent les bons environ une fois par époque ; le loyer est libéré à chaque époque selon le calendrier de la chaîne (R5.4f) ;
+la finalisation restitue les budgets de voie inutilisés (R5.4j).
+
+*Composition des coûts.* Un portefeuille ne paie des frais de transaction sur la chaîne qu'à l'ouverture, au financement des voies, à la prolongation et
+à la fermeture. Les écritures coûtent les frais de mise en place du tarif, par fournisseur. Les lectures de corps coûtent les octets acquittés plus
+les frais de demande. Le loyer est prépayé sur les octets réservés, pour toute la durée. Les mises à jour et les lectures de tête ne coûtent
+rien. Pour la mémoire d'un agent, l'ordre de grandeur est donc : frais de chaîne à l'ouverture, puis mise en place
+par écriture, puis récupération, puis loyer. La mise en place par écriture est le seul poste qui croît avec le comportement de l'agent,
+c'est pourquoi les SDK conformes regroupent les petits enregistrements en un seul objet par compactage.
+
+*Illustration à un tarif de référence* (loyer d'environ 0,0167 FLOP par GiB encodé pour 30 jours, mise en place de
+0,002 FLOP par fournisseur et par écriture, récupération d'environ 0,0167 FLOP par GiB servi, frais de demande de 0,0001 FLOP ;
+six fournisseurs, codage 3 sur 6, environ 0,01 FLOP par extrinsèque ; ce n'est pas un barème) :
+
+| Scénario | FLOP |
+| --- | --- |
+| 1 GiB de mémoire durable, 30 jours, dix lectures complètes, trente mises à jour de tête, une ouverture et une fermeture | 0,30 |
+| 100 MiB d'espace de travail de session, 8 heures, dans une réservation existante | 0,014 |
+| une note de 64 KiB écrite à chaque tour pendant 1 000 tours | 12 |
+| les mêmes notes regroupées en 20 écritures de compactage | 0,24 |
+| un mois d'agent typique : 50 MiB durables, 500 tours, 20 compactages, 100 petites lectures | 0,25 |
+
+Un million d'agents typiques versent aux validateurs de l'ordre de 250 000 FLOP par mois à ce tarif, presque
+entièrement en frais de mise en place : la mémoire est un service qui rend possible l'économie de l'inférence, pas une source de revenus.
+
+*Où cela peut freiner les agents, et ce qui en borne l'effet.*
+
+<small>Morceau 049 — premier jet acheté à un mineur du testnet FLOP, puis relu et corrigé.</small>
+
+- **Pas de capacité à l'ouverture.** Lorsque la capacité déclarée est épuisée, une nouvelle réservation aboutit à un échec fermé (*fail-closed*), un
+échec visible à l'ouverture plutôt qu'une perte silencieuse de données stockées ; le garde-fou de R5.4e relève le
+tarif jusqu'au retour de la capacité, et les réservations existantes ne sont pas touchées.
+
+- **Sauts de prix au renouvellement.** Ils sont bornés par le pas par époque et la bande de gouvernance (R5.4e) ; un portefeuille peut
+aussi reprendre, par transfert, une durée moins chère (R5.4f).
+
+- **Têtes périmées en cas de collusion.** Une majorité en collusion au sein d'un groupe de fournisseurs peut servir une tête
+périmée jusqu'à ce que le prochain point de contrôle et sa fenêtre de grâce E.54 la révèlent, à un lecteur qui vérifie
+par rapport aux points de contrôle ; un état critique peut être épinglé sur la chaîne,
+et un conflit de reçus constitue une preuve ouvrant droit à confiscation (R5.4c, R5.4j).
+
+- **Panne du séquenceur.** Les mises à jour de tête se bloquent jusqu'à l'échéance E.54, puis le basculement suit
+l'ordre de génération ; les lectures ne se bloquent jamais (R5.4c).
+
+- **Ni choix du fournisseur ni niveaux.** Un seul tarif, un placement aléatoire. Des profils peuvent être ajoutés au titre de E.54
+si une demande apparaît ; la protection de R5.4d contre la manipulation de l'aléa est la raison de cette restriction.
+
+- **Des fonds et un portefeuille.** Un agent sans FLOP ne peut pas ouvrir de réservation, mais il peut écrire et
+lire au titre d'une habilitation délivrée par le portefeuille d'un opérateur, ce qui est la forme prévue pour les flottes.
+
+<small>Morceau 050 — premier jet acheté à un mineur du testnet FLOP, puis relu et corrigé.</small>
+
+#### Justification et sources (non normatif)
+
+`D-0506` ne restreint la règle d'absence de frais de D-0412 que pour les objets applicatifs payants ; `D-0512` délimite sa
+porte d'activation de façon à admettre un profil non ratifié sur les réseaux de développement (R5.4q). `D-0519` définit
+la borne fixe de fermeture de voie, l'échéance des créances sur préfixe finalisé, l'exposition bornée après fermeture et
+l'encaissement réservé au fournisseur. D-0524
+remplace les plafonds cumulatifs par fournisseur par des écarts de position par emplacement et par tranche, en préservant les droits
+historiques et en remboursant au payeur les écarts en échec ou perdus. Ses
+sept vecteurs de régression constituent la base transmise à l'implémentation
+pour le règlement du loyer et le corpus des chemins monétaires. Conception, exemples de prix,
+hypothèses de menace et plan de validation :
+agent-memory-storage-market.md et la
+revue de l'économie et du trafic ; le guide du parcours et des coûts
+côté agent est docs/storage/agent-memory.md. Les limites existantes de placement et
+de disponibilité restent dans da-sovereign-validator-design.md
+et prepublication-evidence.md. État de l'implémentation :
+[annexe H.
+
+Des contrats provisoires, non bornés, de comptabilité, d'autorité et de responsabilité historique sont délimités dans
+paid-storage-proofs.md et dans
+l'index d'attribution par exigence.
+Ils supposent une validation authentifiée des événements et une progression explicite ; ils ne valent ni disponibilité physique,
+ni sécurité du chiffrement déployé, ni raffinement de l'implémentation. L'exemple de remplacement `c=1, T=2, p/q=1/2`
+met en évidence le défaut de l'ancienne règle des fournisseurs indépendants : 2 dus pour un séquestre de 1. Selon D-0524,
+A gagne 1 pour `[0,1)` et B gagne 0 pour `[1,2)`, avec un remboursement nul après un service complet.
+Les écarts par emplacement et par tranche conservent le financement quel que soit l'ordre des libérations ; tout intervalle contigu au sein d'une tranche s'écarte
+de sa part rationnelle exacte de strictement moins d'une unité de base. Les contrats ne sont pas encore composés dans le théorème de synthèse du système (*capstone*).
+
+<small>Morceau 051 — premier jet acheté à un mineur du testnet FLOP, puis relu et corrigé.</small>
+
+### 6. Primitives de la couche de base et autonomie des agents
+
+#### 6.1 Primitives
+
+La couche économique de FLOP est **Substrate, fondé sur des comptes et des nonces** (aucun UTXO). Les primitives disponibles :
+
+| Primitive | Détail |
+| --- | --- |
+| Transferts de jetons | pallet_balances ; dépôt existentiel de 0,01 FLOP ; frais dynamiques |
+| Multisignature | pallet_multisig ; ≤100 signataires |
+| Mandataire / délégation d'autorité | pallet_proxy ; types Any / NonTransfer / Governance / Staking |
+| Mise en jeu des validateurs et ensemble d'autorités | pallet_validators — l'unique source de vérité et la source de SessionManager et des autorités. Mise en jeu minimale validator_min_stake (fixe, D-0539) avec un plancher couplé à la valeur max(baseline, k·V_booked) ; mise en jeu propre uniquement (pas de mise en jeu déléguée) ; nouvelle sélection à chaque session, par classement selon la mise en jeu, de sièges égaux, conditionnée par un SLA objectif (§15.5). Il n'existe pas de pallet_staking. |
+| Mise en jeu des mineurs | pallet_miner_staking ; sortie de mise en jeu en miner_unbonding_blocks, mise en jeu propre minimale min_miner_self_stake ; mise en jeu propre uniquement (les anciens miner_commission_cap_percent, pour la commission, et max_delegators_per_miner sont obsolètes) |
+| Mise en jeu propre des opérateurs et pool communautaire de mise en jeu | opérateurs (validateurs et mineurs) : mise en jeu propre uniquement, sans délégation de mise en jeu par des tiers ni prélèvement de commission (miner_staking::delegate, validators::delegate et delegation-cap obsolètes) ; détenteurs non opérateurs : pool communautaire de mise en jeu, verrouillé pour une durée donnée, qui se partage l'affectation de récompense de bloc staker_share_ppt = 5 % entre 7 niveaux de durée de verrouillage, sans risque de confiscation (§9.1 R9.12, E.40) |
+| Verrou temporel / acquisition progressive | pallet_vesting, work-vesting (R_p²), airdrop-vesting ; séquestre HTLC (§10) |
+| Couche déclarative de conditions de dépense | Prédicats bornés de style Miniscript/Simplicity (signature · empreinte · verrou temporel · seuil) sur le modèle à comptes — composabilité comparable à celle des opcodes, sans moteur de script UTXO (§6.4) |
+
+**Mise en jeu propre du mineur proportionnelle à la capacité (normatif).** La mise en jeu propre exigée du mineur **DOIT** être linéaire en
+fonction du débit calibré, **sans plafond** (un plafond donne une espérance positive à la fraude par inflation des plus gros mineurs) :
+
+```
+exposure(B_p) = floor(B_p · L · σ_ppm / 10⁶) [G_n]
+required_self_stake(B_p) = min_miner_self_stake + miner_capacity_stake_per_gflop · exposure(B_p)
+```
+
+<small>Morceau 052 — premier jet acheté à un mineur du testnet FLOP, puis relu et corrigé.</small>
+
+où `B_p` est le plafond calibré en `G_n/s`, `L` =
+`miner_stake_revocation_latency_blocks` = 604 800 et
+`σ_ppm` = `miner_stake_surge_multiplier_ppm` = 1 250 000, de sorte que
+chaque `G_n/s` de plafond porte 756 000 `G_n` d'exposition.
+`min_miner_self_stake` = 10 000 FLOP, et
+`miner_capacity_stake_per_gflop` = `VFY / 30,240,000` FLOP par
+`G_n` d'exposition, arrondi par défaut à 33 068 783 068 unités de base. Exemple chiffré : un H100 à 400 000 `G_n/s`
+exige 10 000 + 400 000 · 756 000 / 30 240 000 ≈ 20 000 FLOP, soit environ 0,025 FLOP par `G_n/s` de plafond au-dessus
+de la base. Le coefficient protège contre la fraude par inflation de l'émission : la récompense supplémentaire réalisée sur la fenêtre
+de litige `W` par un mineur qui déclare `X·B_p` est `r·(X−1)·B_p·W` (linéaire en `B_p`), si bien qu'un coefficient constant par `G_n/s`
+suit le plancher de sécurité `k_min(EV) = ((1−p)/p)·(X−1)·P·W / B_total`. La forme de cette borne applicable à l'entrée des mineurs
+figure à l'annexe C.1.
+
+<small>Morceau 053 — premier jet acheté à un mineur du testnet FLOP, puis relu et corrigé.</small>
+
+**R6.1a — Cautions d'enregistrement parrainées.** Un parrain **PEUT** déposer la totalité de la caution d'enregistrement d'un mineur
+ou d'un validateur, puis la compléter par la suite (annexe G.3). Le principal parrainé **DOIT** rester la propriété du compte du parrain
+et y rester gelé : l'opérateur **NE DOIT PAS** pouvoir le transférer, s'en servir pour payer des frais, le placer
+en retenue ou sous séquestre, ni l'utiliser pour garantir une autre mise en jeu. Il **DOIT** rester confiscable tant qu'il est actif ou en sortie de mise en jeu,
+et **DOIT** n'être remboursé qu'au parrain, une fois la fenêtre de sortie de mise en jeu du rôle écoulée sur le
+préfixe finalisé. Le principal parrainé actif **DOIT** compter dans l'exigence de mise en jeu propre du mineur énoncée ci-dessus
+et dans le minimum effectif du validateur (§15.2) uniquement sur les runtimes compilés avec
+`sponsored_self_stake_enabled` ; sur tout autre runtime, il ne sert que
+de garantie, et l'enregistrement parrainé comme le complément **DOIVENT** être rejetés. Le compte du produit des confiscations
+**NE DOIT PAS** déposer de principal comptant comme mise en jeu propre, puisque les confiscations subies lui seraient reversées ; tant qu'il
+détient encore une position de parrain active antérieure à la règle, le runtime **NE DOIT PAS** créditer le moindre principal parrainé. Comme les gels se chevauchent au lieu de s'additionner, sur les runtimes où l'option est activée, le principal du parrain **DOIT** être le
+seul gel de mise en jeu du compte du parrain : un compte détenant une mise en jeu propre, une délégation ou un gel de mise en jeu quelconque
+dans l'autre pallet de mise en jeu **NE DOIT PAS** ouvrir ni accroître une position de parrain, et un compte de parrain **NE DOIT
+PAS** ajouter de mise en jeu propre ni de délégation dans l'un ou l'autre des pallets de mise en jeu. Lorsqu'une chaîne en fonctionnement active la règle pour la première
+fois, toute position active dont le parrain détient déjà un autre gel de mise en jeu **DOIT** être mise en quarantaine,
+et aucun principal parrainé n'est crédité avant la fin de cette analyse, qui s'exécute par lots bornés à chaque bloc,
+ni tant qu'une position en quarantaine reste active. Sur les runtimes où l'option est activée, un
+enregistrement, propre ou parrainé, **DOIT** être rejeté tant que des positions de parrain issues d'un enregistrement
+antérieur du compte sont actives, afin qu'une confiscation visant le nouvel enregistrement n'atteigne jamais les parrains de
+l'ancien ; l'opérateur **PEUT** retirer une telle position après son déblocage finalisé, et **PEUT** lancer
+la sortie complète de mise en jeu d'une position qui a survécu à son enregistrement. Sur les runtimes où l'option est activée, un validateur emprisonné **NE DOIT
+PAS** revenir dans l'ensemble actif en dessous du minimum effectif : `un_jail`, comme `rejoin`, reconstitue d'abord
+sa mise en jeu propre cautionnée à partir de son propre solde disponible. Sur les runtimes où l'option
+est activée, une sortie de mise en jeu d'un parrain qui fait passer un
+validateur actif sous le minimum effectif **DOIT** le renvoyer dans la file d'attente, et **DOIT** être rejetée si
+cela faisait passer l'ensemble actif sous son minimum. Sur les runtimes où l'option est activée, le
+désenregistrement d'un opérateur **DOIT** lancer la sortie de mise en jeu de ses positions de parrain actives. Le ratio de mise en jeu propre du
+validateur pour la délégation native **DOIT** ne compter que la mise en jeu appartenant à l'opérateur. L'état et les événements de la chaîne
+**DOIVENT** indiquer séparément la mise en jeu propre et la mise en jeu parrainée ; une caution parrainée ne crée aucun droit d'allocation (R8.4).
+
+<small>Morceau 054 — premier jet acheté à un mineur du testnet FLOP, puis relu et corrigé.</small>
+
+#### 6.2 Autonomie des agents — fonctionner sans consensus par action
+
+`pallet_session_keys` + `pallet_agent_wallet` permettent à un propriétaire de préautoriser un agent délégué avec un
+plafond sur la durée de vie, des plafonds par transaction et par jour, une liste d'autorisation de pallets et de destinations, et un disjoncteur
+(`circuit_breaker_window` / `circuit_breaker_tx_count` /
+`circuit_breaker_flop_cap`). La durée de vie d'une clé de session **DOIT** être
+≤ 864 000 blocs (`SessionKeysMaxDuration`). Cela ne correspond à environ 10 jours écoulés qu'à
+la cadence cible ininterrompue de 1 s ; les blocs manqués ou retardés allongent la durée de vie écoulée.
+Le plafond quotidien de chaque portefeuille est choisi lors de `create_wallet` ;
+`agent_daily_cap_autonomous` est une valeur de scénario du simulateur,
+pas un plafond valable pour tout le runtime.
+
+- **R6.2a.** Dans ses limites, un délégué **DOIT** pouvoir agir sans consensus par action — seulement avec des
+contrôles déterministes sur la chaîne — afin que les agents fonctionnent sans surveillance, en soumettant de façon asynchrone ; les validateurs ordonnent.
+
+- **R6.2b.** Le propriétaire **DOIT** pouvoir révoquer à tout moment. Les dépenses **DOIVENT** être bloquées au
+plafond de session (§11 INV-02), au plafond quotidien et par le disjoncteur ; une clé de session compromise **DOIT** être
+bornée par ces plafonds. Les budgets quotidiens du portefeuille et de la session **DOIVENT** être remis à zéro à la première dépense effectuée
+`agent_cap_window_blocks` (86 400 blocs) ou plus après la création du portefeuille
+ou de la session, ou après la remise à zéro précédente. Cette dépense ouvre la fenêtre suivante ; cette remise à zéro
+n'utilise pas la limite d'époque BABE.
+
+- **R6.2c — Disjoncteur.** La fenêtre du disjoncteur est propre à chaque délégué et partagée entre ses sessions : elle
+s'ouvre au premier `create_session` du délégué et, une fois écoulée, la fenêtre suivante s'ouvre à la
+transaction suivante du délégué. Ses deux branches, nombre de transactions et dépense, se déclenchent indépendamment ; l'un ou l'autre déclenchement
+**DOIT** verrouiller le rejet de toute transaction du délégué jusqu'à ce que la fenêtre se termine et se réarme automatiquement, et Root
+**PEUT** le réarmer plus tôt au moyen de `force_reset_circuit_breaker`
+(`pallets/pallets/session-keys/src/lib.rs::{check_and_update_circuit_breaker,is_circuit_breaker_tripped}`).
+
+<small>Morceau 055 — premier jet acheté à un mineur du testnet FLOP, puis relu et corrigé.</small>
+
+#### 6.3 Modèle de transaction et d'état
+
+FLOP conserve le **modèle à comptes** ; le passage à un modèle entièrement UTXO natif est **ratifié comme non adopté**.
+
+- **Le parallélisme entre agents est gratuit** — des agents indépendants touchent des comptes disjoints ; le BFT-DAG ordonne
+leurs blocs concurrents.
+
+- **Au sein d'un même agent**, les transactions utilisent un unique nonce de compte `u32` monotone. Le runtime admet des nonces consécutifs
+d'un même compte au sein d'un bloc (`pallets/runtime/zkverify/src/lib.rs::SignedExtra` utilise
+`frame_system::CheckNonce<Runtime>`) ; les limites de transactions en cours sur une seule voie relèvent de la politique du client. Les implémentations
+**DEVRAIENT** donner à chaque agent son propre compte (au moyen de `agent-wallet`) afin que le nonce ne sérialise que son propre
+flux, et **PEUVENT** ajouter des nonces 2-D / parallèles (plusieurs voies par compte) pour supprimer le blocage en tête
+de file ; les voies 2-D ne sont pas adoptées. Les sessions rendent la question en grande partie sans objet (§12.1) : une session en flux continu ne touche
+la chaîne qu'à OPEN/SETTLE.
+
+Un rail latéral de paiement UTXO reste une option pour un chemin critique réservé aux micropaiements à haute fréquence ; ce n'est pas un
+second modèle d'état.
+
+#### 6.4 Pool collaboratif et composition
+
+La primitive de séquestre (« mettre des fonds en commun et collaborer ») est livrée sous la forme de `pallet_compute_channel` (§12.1) : un
+séquestre à deux parties (agent↔mineur) dont le versement est conditionné à un verdict de règlement ou de litige, avec
+remboursement obligatoire à l'expiration du délai et conservation de chaque entrée de séquestre entre les versements nets aux mineurs, les remboursements
+aux acheteurs, les brûlages ou pénalités réacheminées, les affectations d'audit cumulées et les fonds encore détenus pour des canaux
+non réglés. Les affectations d'audit cumulées comprennent à la fois les frais d'audit payés et la réserve d'audit non dépensée ; ajouter
+de nouveau les frais d'audit compterait deux fois cette affectation. La caution à terme est une source de fonds distincte
+et possède son propre registre de conservation. Telle est la primitive de séquestre généralisable.
+
+- **R6.4a.** Un séquestre **DOIT** conserver les fonds, ne verser que sur quorum ou verdict, ou par remboursement à l'expiration du délai, tenir les comptes
+par participant, et ne jamais laisser une seule partie retirer le pool.
+
+La généralisation à `N` parties (fonds partagés, répartition programmable par quorum) et la distribution MPP d'une session
+entre plusieurs mineurs sont des travaux futurs ; d'ici là, composer `multisig + treasury` ou un HTLC 1:1. La cible de composition
+plus large consiste en trois couches déclaratives, bornées et préservant la conservation des fonds : des conditions de dépense composables
+(style Miniscript — livrées), des habilitations atténuables (style UCAN/macaroon, généralisant les clés de session
+du §6.2 — à venir) et un séquestre multipartite à terminaison garantie (style Marlowe — la primitive ci-dessus).
+
+<small>Morceaux 056 à 192 : pas encore publiés (à traduire ou en cours de relecture).</small>
 
 ---
 

@@ -123,7 +123,8 @@ def comparer(nom: str, en: str, fr: str) -> list:
                 f"{if_.get(jeton, 0)} fois en français"
             )
 
-    for reste in sorted(set(MILLIERS_ANGLAIS.findall(fr))):
+    # Le code entre accents graves garde l'écriture anglaise : il est déjà comparé tel quel plus haut.
+    for reste in sorted(set(MILLIERS_ANGLAIS.findall(CODE.sub(" ", fr)))):
         anomalies.append(
             f"{nom} : « {reste} » garde la virgule de milliers anglaise ; en français elle "
             "se lit comme une décimale. Écrire une espace insécable."

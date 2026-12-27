@@ -347,3 +347,23 @@ Termes fixés à la relecture des premiers morceaux, le 10 décembre 2026.
 | custody receipt | reçu de garde | |
 | setup (earnings, allowance) | mise en place | « revenus de mise en place », « provision de mise en place » |
 | anti-grinding | anti-manipulation de l'aléa (*anti-grinding*) | |
+| setup fee | frais de mise en place | |
+| request fee | frais de demande | |
+| redemption / redeem (un bon) | encaissement / encaisser | distinct du remboursement (*refund*) |
+| claim (d'un fournisseur) | créance | la somme due au titre d'une voie |
+| retry | nouvelle tentative | |
+| checked arithmetic | arithmétique vérifiée | « dépassement » et « soupassement » pour *overflow* et *underflow* |
+| handoff (entre fournisseurs) | passation | distinct du transfert de données ou de réservation |
+| claim deadline | échéance des créances | |
+| lane close / close boundary | fermeture de voie / borne de fermeture | |
+| activation gate | porte d'activation | |
+| ratified / unratified | ratifié / non ratifié | |
+| stale | périmé | « tête périmée » |
+| compaction | compactage | |
+| circuit breaker | disjoncteur | |
+| session key | clé de session | |
+| agent wallet | portefeuille d'agent | `agent-wallet` reste tel quel |
+| freeze (de fonds) | gel | distinct de la retenue (*hold*) |
+| sponsored registration bond | caution d'enregistrement parrainée | |
+| slash proceeds | produit des confiscations | |
+| community staking pool | pool communautaire de mise en jeu | |
