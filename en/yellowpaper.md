@@ -311,7 +311,11 @@ review rules. All durations assume 1-second blocks. Values of record are in Appe
 | Calibration burst | 10 min (calibration_min_burst_blocks = 600) | miner aggregate-host entry measurement | active renewable cap gates serving (§7) |
 | Challenge / dispute window | 7 days (channel_dispute_window_blocks = 604,800) | force-settle contestation | time-to-open D; the full dispute-lifetime bound is R1.2a in the DA-retention row. A rightsize to ~1 d is analysed and deferred |
 | Miner unbonding | 7 days (miner_unbonding_blocks) | miner stake exit | blocked while sessions/disputes active; MUST be ≥ dispute window so stake outlives contestation |
-| DA retention (Ephemeral) | 14 days (da_ephemeral_retention_blocks) | transcript/quote retrievability | R1.2a full-lifecycle bound: W > D + (2·⌈log₂ n_max⌉ + 2)·R; today, 604,800 + 22·7,200 = 763,200
+| DA retention (Ephemeral) | 14 days (da_ephemeral_retention_blocks) | transcript/quote retrievability | R1.2a full-lifecycle bound: W > D + (2·⌈log₂ n_max⌉ + 2)·R; today, 604,800 + 22·7,200 = 763,200 < 1,209,600. Loss after the guaranteed lifetime ⇒ degraded fail-closed refund, no default verdict (§13.0) |
+| Checkpoints | daily; light-client freshness 21 days | weak-subjectivity anchors | high-value exits SHOULD cool until the next checkpoint (§15) |
+| Validator unbonding | 21 days (validator_unbonding_blocks) | validator/delegator stake exit | any governance change raising obligations SHOULD have enactment delay ≥ this (E.9) |
+| Session key lifetime | ≤ 864,000 blocks (SessionKeysMaxDuration; ~10 days at uninterrupted 1 s target cadence) | delegated agent authority | budget + pallet-scope bound the blast radius. (The "60 day" figure in some code comments is a stale 6 s-block reading; see session_key_expiry_days.) |
+| Halving era | ~730 days (halving_interval_blocks; 5 halvings + floor) | emission steps; the Labs/Foundation subsidy halves with the reward and terminates at the era-5 floor | per-halving anti-exodus boundary conditions hedge the 96→48 participant step |
 
 - **R1.2a — Complete-dispute transcript retention.** Ephemeral DA retention `W` **MUST** exceed
 `D + (2·⌈log₂ n_max⌉ + 2)·R`, covering maximum-depth bisection, the terminal leaf response,
@@ -467,7 +471,12 @@ weight budgets and validate them under a disclosed workload and network topology
 | --- | --- |
 | Block interval | 1 second (fixed) |
 | Finality | deterministic BFT once ordered; no latency target (AlephBFT; BABE authors 1 s blocks) |
-| Byzantine tolerance | strictly The committee cap of 100 is cost-derived. At the original 1.5 FLOP floor the validator reward pool
+| Byzantine tolerance | strictly < ⅓ Byzantine committee seats (3f < n) |
+| Committee selection | PoI-gated and live: stake + recent accepted verification duty + session liveness, drawn uniformly (hp_consensus::select_committee; R15.4a–R15.4d) |
+| Committee size | finality_committee_size = 100 (200 pending E.58) |
+| Capacity/latency profile | none; E.46 remains open |
+
+The committee cap of 100 is cost-derived. At the original 1.5 FLOP floor the validator reward pool
 sustained ~112 bare-metal validators, which is where the cap of 100 was sized. D-0436 doubled the
 floor to 3 FLOP/block, so that pool now sustains **~224**: the cap sits roughly 2.2x inside the
 ceiling rather than at it, and validator cost is no longer the binding constraint on committee size.
@@ -1840,7 +1849,8 @@ Status: [Appendix H](#appendix-h--conformance--implementation-status-matrix).
 ```
 R_p ≔ min(G_n_actual / B_p, 1) ∈ [0, 1]
 UnlockRate = R_p² (R_p = 0.5 → unlock 0.25)
-Blackout: capacity
+Blackout: capacity < 10% for blackout_revoke_blocks continuous blocks  →  grant revoked (1.0× slash)
+```
 
 - **R8.1.** A work-vesting grant created by `create_grant` **MUST** take as `B_p` its non-zero finalized
 §7 calibration baseline, snapshotted at grant creation; the Root-only `force_create_grant` bypasses that
@@ -2869,7 +2879,16 @@ into a miner payout. Each degraded-state row below is a normative settlement pol
 | V4 | DA loss beyond k | distinct failed shard audits + elapsed repair deadline | temporary unavailability extends once; unrecoverable → fail-closed refund + challenger-bond return, no fraud slash (E.31 residual: last-co-signed-prefix split) | agent made whole from escrow |
 | V5 | Collusion (co-signing fake proof) | Tier-3 independent re-execution | 100% slash (to Foundation) + eject + blacklist | dispute wins on transcript evidence |
 | V6 | Transaction censorship | none (no inclusion monitoring) | FOCIL/EIP-7805 fork-choice-enforced inclusion list on the committee (approach set; [GAP] wiring) | delayed settlement |
-| V7 | Ordering games / MEV | finalized-head deadline guards + signed receipts | dispute/finalize commute at one finalized head (zero advantage); cooperative/force-settle miner-side exposure ≤ one escrow; safe broadcast requires broadcast + maxDelay Active validators run DCAP/dstack off-chain and submit `ValidatorAttestation` bundles; the chain checks
+| V7 | Ordering games / MEV | finalized-head deadline guards + signed receipts | dispute/finalize commute at one finalized head (zero advantage); cooperative/force-settle miner-side exposure ≤ one escrow; safe broadcast requires broadcast + maxDelay < challengeEnd (E.24) | bounded payout selection |
+| V8 | Validator-Leader abuse (self-graded ghost tasks) | nothing on-chain validates ghost-task well-formedness | VRF-assigned tasks + commit-reveal answers (approach set; [GAP] wiring) | n/a (miner-side harm) |
+| V9 | Rotation gaming (wash work to survive cut) | rank keys on stake, not the gameable metric | rotation orders by stake subject to a min-performance floor (D-0416); floor-gaming residual | n/a |
+| V10 | Audit collusion (rubber-stamp custody) | audits are known-answer (blake2(audit_id‖shard)) | possession-binding makes pure rubber-stamping fail | late discovery = V4 |
+| V11 | Stake-exit timing | unbond completion blocked while a session/dispute/audit is open (D-0419); 21 d cooldown vs retention W (14 d) and the R1.2a worst-case dispute lifetime (D + (2·⌈log₂ n_max⌉ + 2)·R = 763,200 blocks = 8 d 20 h at n_max = 1,024, R = 2 h; sequential W + 8 d 20 h = 22 d 20 h exceeds 21 d by 1 d 20 h, whereas starting inside W under the §1.2 coupling 763,200 ≤ W finishes within 14 d) | margin composition and validator-side freeze are E.57; slash-lock covers the miner side (M11) | n/a |
+| V12 | Committee capture / sampling bias | uniform draw over live seats (R15.4a, R15.4d) off a seed hashed from a per-block VRF window ending before the session, with a warned/evented epoch fallback for an empty window (R15.4b) | exact without-replacement capture tail over equal seats (ValidatorSetV2); δ=60 and k=10 are placeholders, not a seed-influence proof; lookahead and committee size remain E.42/E.58 | n/a (open safety premise) |
+
+### 13.3 Validator attestation quorum (BFT fraction)
+
+Active validators run DCAP/dstack off-chain and submit `ValidatorAttestation` bundles; the chain checks
 distinct active-validator signatures against
 `ceil(active_count ×`[`validator_attestation_threshold`](#param-validator_attestation_threshold)`).max(1)`
 (default 2/3).
@@ -2879,7 +2898,9 @@ distinct active-validator signatures against
 | O1 | Quorum outage (>⅓ offline) | scoped attestation-outage pause for attestation-dependent channel clocks only (cap attestation_outage_pause_cap_blocks = 4 h); stale channel attestation rejects settlement (AttestationStale); no global halt |
 | O2 | Quorum collusion (≥⅔ collude) | BFT assumption broken; same deterrence as consensus (validators staked + slashable); no separate oracle bond |
 | O3 | Selective attestation (censoring a miner's proofs) | per-validator liveness/coverage reputation (approach set; bounded — liveness faults not always attributable) |
-| O4 | Validator key compromise (subset
+| O4 | Validator key compromise (subset < ⅓) | quorum still holds; rotation + slashing cover key compromise |
+
+### 13.4 Finality & block production
 
 | ID | Failure | Protocol response |
 | --- | --- | --- |
@@ -2887,7 +2908,9 @@ distinct active-validator signatures against
 | F2 | ≥⅓ Byzantine committee seats | AlephBFT's safety premise is violated; agreement is no longer guaranteed; §2.3 and E.42 |
 | F3 | Long-range / posterior-corruption | weak-subjectivity checkpoints (daily finalized + upgrade/authority-set); light clients bootstrap from a proof-verified checkpoint no older than the 21 d window |
 | F4 | Block-production halt (authors offline) | BABE secondary slots mitigate; AlephBFT is the finality engine, not the authoring fallback |
-| F5 | Network partition | under the
+| F5 | Network partition | under the <⅓ Byzantine-seat premise, insufficient quorum halts finality; liveness resumes on heal/recovery without best-head payout |
+
+### 13.5 Agent (fast, malicious, or crashed)
 
 | ID | Failure | Protocol response |
 | --- | --- | --- |
@@ -3491,7 +3514,21 @@ Enforced parameters (`params/flop-protocol-params.yaml`); every value below is m
 | channel_max_merkle_path_len | 64 count | §12.1 | | Max Merkle authentication-path length per VerifiedTurn (proves membership in a tree of up to 2^64 leaves). |
 | channel_base_per_turn | 1 base unit (10^-18 FLOP) | §12.1 | D-0554 | Per-turn flat fee of the two-part tariff (#719 option A): turn_pay = BasePerTurn + price_per_gn · G_n, where a spot channel's price_per_gn is the model registry price pinned at open (D-0554); forward channels and spot channels opened before D-0554 keep one atom per G_n. |
 | channel_c_turn_fixed | 1 base unit (10^-18 FLOP) | §12.1 | | Fixed per-turn cost floor that BasePerTurn must cover (#719). integrity_test asserts BasePerTurn ≥ CTurnFixed so dust turns are not net-negative for miner/network. |
-| channel_dispute_window_blocks | 604_800 blocks | §12.1 | D-0403 | Session dispute/challenge window (7 d); integrity_test enforces **Derived TOPLOC band (governance-set per model/precision; #685, #705)**
+| channel_dispute_window_blocks | 604_800 blocks | §12.1 | D-0403 | Session dispute/challenge window (7 d); integrity_test enforces <= DaEphemeralRetention (14 d). yellowpaper §12.1. |
+| channel_dispute_response_window_blocks | 7_200 blocks | §12.1 | D-0403 | Time to respond to an open dispute (2 h); non-response defaults to a fraud verdict. yellowpaper §12.1. |
+| channel_toploc_escalation_window_blocks | 7_200 blocks | §12.1 | D-0431 | #754: validators' window (2 h) to resolve a middle-band TOPLOC escalation (stronger report → slash, or quorum clear) before it times out inconclusive (full agent refund, no miner pay, no slash). |
+| channel_challenger_bond | 100 FLOP | §12.1 |  | Bond a challenger posts to open a session dispute (anti-griefing). yellowpaper §12.1. |
+| slash_fraud_percent | 100 percent | §13.2 | D-0529 | Full-slash fault class (100% routed to FLOPFoundationAccount, zero burn per D-0529): Collusion / EvidenceForgery / TEE-attestation failure / correlated equivocation / double-spend → 100% slash + eject + blacklist. yellowpaper §13.2. |
+| channel_audit_forfeit_slash_ppm | 1_000_000 ppm | §12.1 | D-0403 | #844 publish-or-forfeit: audit-data liveness-forfeit slash floor, in ppm of the withheld settlement window's value. |
+| inference_fee_miner_share_ppt | 850 parts-per-thousand | §12.1 | D-0525 | #2702 (D-0525): Executive ruling (Shu, 2026-10-14). |
+| inference_fee_validator_share_ppt | 150 parts-per-thousand | §9 | D-0525 | #2702 (D-0525): Executive ruling (Shu, 2026-10-14). |
+| inference_fee_initialization_batch | 1 validators-per-block | §12.1 | D-0545 | Maximum validator seats initialized per block before prospective fee-credit activation. |
+| audit_fee_split_ppm | 10_000 ppm | §9 | D-0403 | #846, #2702 (D-0525): ratified 1% (10_000 ppm) of the settlement payment funded out of the 15% validator fee leg into the audit pool that pays validators for audit work. |
+| audit_fee_per_turn | 1 FLOP | §12.1 | D-0403 | #846: flat fee a VRF-assigned validator claims per audit verdict from the audit pool (claim_audit_fee), gated on submitted evidence and pool solvency (no unpaid-duty path). 1 FLOP placeholder; governance may recalibrate against measured audit cost. |
+| channel_ack_window_blocks | 600 blocks | §12.1 |  | Window for a named miner to force_ack a permissionless force_open before expire refunds escrow. yellowpaper §12.1, Appendix C.3. |
+| min_force_open_escrow_for_failed_ack | 0.05 FLOP | §12.1 | D-0423 | Minimum force_open escrow that makes an expired, unacked request increment the named miner's FailedAcks counter. |
+
+**Derived TOPLOC band (governance-set per model/precision; #685, #705)**
 
 | Parameter | Value | § | Decision | Description |
 | --- | --- | --- | --- | --- |
@@ -3537,7 +3574,10 @@ Enforced parameters (`params/flop-protocol-params.yaml`); every value below is m
 | --- | --- | --- | --- | --- |
 | da_ephemeral_retention_blocks | 1_209_600 blocks | §5.3 | D-0412 | Retention W (14 d) for Ephemeral DA blobs (quotes/proofs/transcripts/I-O); bounds the session challenge window. yellowpaper §5.3. |
 | da_shard_count | 6 count | §5.3 | D-0402 | DA erasure-coding shard count R = 6, Reed-Solomon rate 1/2 (k = 3+3, any 3 reconstruct). yellowpaper §5.3. |
-| da_min_replication_factor | 3 count | §5.3 | D-0402 | DA Reed-Solomon reconstruction threshold k = 3 (any k of R shards reconstruct); hard floor for the governable da_shard_count so R **Voucher test fixture**
+| da_min_replication_factor | 3 count | §5.3 | D-0402 | DA Reed-Solomon reconstruction threshold k = 3 (any k of R shards reconstruct); hard floor for the governable da_shard_count so R < k (unreconstructable) is unreachable. yellowpaper §5.3. |
+| da_lease_deposit_per_byte | 200 FLOP per 10^9 bytes (= 2e-7 FLOP/byte) | §5.3 | D-0412 | D-0412 refundable anti-spam deposit for leased DA (model weights): deposit = bytes × DepositPerByte, held on the publisher (never validator revenue), returned in full on prune/withdrawal. |
+
+**Voucher test fixture**
 
 | Parameter | Value | § | Decision | Description |
 | --- | --- | --- | --- | --- |
@@ -3585,7 +3625,10 @@ Enforced parameters (`params/flop-protocol-params.yaml`); every value below is m
 | slash_liveness_percent | 1 percent | §13.2 | D-0409 | Liveness fault slash (jail > 300 blk). yellowpaper §13.2. |
 | slash_equivocation_lone_percent | 50 percent | §13.2 | D-0420 | Lone equivocation slash (correlated Eth2-style curve; +50% returned after 180 d, ≥1/3 correlated → 100%). yellowpaper §13.2. |
 | session_key_expiry_days | 10 days | §6.2 | | Target-cadence conversion of the 864,000-block session-key limit (yellowpaper §6.2): approximately 10 d at uninterrupted 1 s blocks, not a wall-clock upper bound; checked against the runtime and blocks_per_day. |
-| blackout_revoke_blocks | 86_400 blocks | §8 | | Performance-vesting blackout: capacity **Cross-language names (canonical ⇄ Rust ⇄ Lean ⇄ Quint).** The same protocol value carries a different identifier per language by convention; values agree where a language pins the real (non-demo) figure. Enforced rows are value-gated against the Rust site by `check_params.py`.
+| blackout_revoke_blocks | 86_400 blocks | §8 | | Performance-vesting blackout: capacity < 10% for 86,400 continuous blocks (~1 d) revokes the grant (1.0× slash). yellowpaper §8. |
+| performance_score_weights | 40/30/20/10 percent | §15.4 |  | Composite validator performance score: 40% uptime + 30% block_rate + 20% accuracy + 10% latency (parts-per-10,000); the rotation-floor input. yellowpaper §15.4/§15.5. |
+
+**Cross-language names (canonical ⇄ Rust ⇄ Lean ⇄ Quint).** The same protocol value carries a different identifier per language by convention; values agree where a language pins the real (non-demo) figure. Enforced rows are value-gated against the Rust site by `check_params.py`.
 
 | Parameter | Rust (runtime) | Lean (lean-proofs) | Quint (formal-specs) |
 | --- | --- | --- | --- |
@@ -3679,7 +3722,11 @@ Enforced parameters (`params/flop-protocol-params.yaml`); every value below is m
 | Parameter | Value | § | D-id |
 | --- | --- | --- | --- |
 | Block interval / runtime length envelope | 1 s / 5 MiB maximum, 75% Normal; no measured capacity profile | 2.1 / 5.2 | D-0401, D-0502 |
-| Finality / BFT tolerance | deterministic once ordered; no latency target / strictly 300 blk) / extended-downtime 5 % (kick > 24 h); Equivocation correlated — lone 50 % (+50 % returned after 180 d) → ≥⅓ correlated 100 %; Collusion / EvidenceForgery / TEE / DoubleSpend 100 % + eject + blacklist | 11 / 13.2 | D-0409, D-0420 |
+| Finality / BFT tolerance | deterministic once ordered; no latency target / strictly < ⅓ Byzantine committee seats | 2.1 | D-0401, D-0501, D-0502 |
+| Committee selection | PoI-gated: stake + recent accepted verification duty (hp-consensus::select_committee; R15.4c) | 2.1 / 2.3 / 15.4 | D-0401, D-0439 |
+| Consensus engine | BABE block authoring + stake-BFT-DAG AlephBFT finality; pallet_aleph runtime index 104 reports LastFinalized to AlephFinalizedPrefix | 2 | D-0401 |
+| Miner/checker Sybil cost / identity | ≥10k FLOP base + capacity deposit + attested inventory + active renewable cap | 2.4 | D-0418, D-0433 |
+| Validator slashing | Liveness 1 % (jail > 300 blk) / extended-downtime 5 % (kick > 24 h); Equivocation correlated — lone 50 % (+50 % returned after 180 d) → ≥⅓ correlated 100 %; Collusion / EvidenceForgery / TEE / DoubleSpend 100 % + eject + blacklist | 11 / 13.2 | D-0409, D-0420 |
 | Unbonding slash-lock | no unbond completion while a session/dispute/audit is open; unlock cooldown ≥ dispute window + resolution (miner [LIVE]; validator freeze and margin composition E.57) | 6.1 / 13 | D-0419 |
 | Validator rotation | RotationIntervalBlocks; stake-ordered, gated by a verified-work + liveness minimum-performance floor; eject/promote = 50, cooldown ~7 d | 6.1 / 13.2 | D-0416, D-0409 |
 | G_n / F_eff | F_eff/10⁹; deterministic reference-work accounting (hp_poui::flop_meter), distinct from physical instruction measurement | 4.1 / 4.2 | D-0405, D-0501 |
@@ -3694,7 +3741,10 @@ Enforced parameters (`params/flop-protocol-params.yaml`); every value below is m
 | Compute channel (session settle) | 2 primary cooperative lifecycle inclusions, plus evidence/dispute calls; bytes and verification grow with turns; escrow = reserved capacity paid to the miner (no under-use refund, no settlement fee); dispute window 7 d ≤ DA W = 14 d; dispute-response window 2 h; top_up_escrow | 12.1 / 12.2 | D-0403 |
 | Tx model / composability | account + monotonic u32 nonce (2-D lanes optional, not adopted); UTXO-native not adopted; opcode-like composability via a declarative spend-condition layer (Miniscript-style) + multisig/proxy/timelock/HTLC; UTXO side-rail = future micropayment option | 6.3 / 6.4 | D-0401, D-0417 |
 | Calibrated host capacity | empirical timed work; HARD ≤ 90% of summed (SKU,count) ceiling; seven-day lease | 7 | D-0433 |
-| UnlockRate / Blackout | R_p² / The open/unset values referenced above are specified as numbered fill-in stubs in
+| UnlockRate / Blackout | R_p² / <10% for 86,400 blocks → revoke | 8 | — |
+| T_lock | pair-specific; default 7,200 FLOP blocks vs 3,600 s counter duration has zero unallocated inclusion budget | 10 | — |
+
+The open/unset values referenced above are specified as numbered fill-in stubs in
 [Appendix E — Open Specification Items](#appendix-e--open-specification-items).
 
 ## Appendix B — Sources
@@ -3813,7 +3863,19 @@ fees/escrows are **transfers**; burns and Foundation receipts are **sinks**.
 | Protocol-runway subsidy (+16 FLOP/block era 0; halves 16 → 8 → 4 → 2 → 1 with the reward) | protocol mint | Labs 8 · Foundation 8 — not participant revenue | terminates Day 3650 (era 5), where the reward floors; 1,955,231,984 FLOP total (315,359,999 produced blocks 1..=315,359,999) |
 | Chain inclusion fee = base fee + encoded-length fee + adjusted-weight fee | tx sender | 100% to block author (tx_fee_author_share_percent_live, AllFeesToAuthor); tips 100% author | 0% burn (tx_fee_burn_percent_live = 0%, BurnFees, D-0529) |
 | Session escrow settle | agent | miner 85% (inference_fee_miner_share_ppt) · validators 15% (inference_fee_validator_share_ppt, of which audit_fee_split_ppm = 1% funds the audit pool; validator remainder allocated equally per active seat as funded claimable credits for D-0545 profile 1; legacy channels preserve their historical terms) | — |
-| Session under-use (measured The base fee converts the extrinsic base weight with `WeightToFee`; the encoded-length fee uses
+| Session under-use (measured < reserved) | — | no refund — escrow is the price | — |
+| Session non-delivery / upheld fraud | (escrow) | refund to agent | — |
+| Failed/early close penalty φ·(E−P) | (escrow) | — | FLOP Foundation (FLOPFoundationAccount, zero burn per D-0529), never miner |
+| DA ephemeral (quotes/proofs/transcripts/I-O) | — (path-gated) | — | no charge |
+| DA leased-weights anti-spam deposit bytes × DepositPerByte | publisher | held, returned in full on prune/withdrawal — never revenue | — |
+| Protocol/model DA byte fee (§5.3) | — | — | none — validator duty funded by reward share |
+| Paid application storage (§5.4) | reservation payer | protocol-assigned validators at the epoch tariff: per-write setup after activation receipts plus fixed-term reserved capacity released per epoch against audit and checkpoint state | take-or-pay: deletion frees capacity for reuse, never refunds; remaining term transferable; separate fault remedies; no mint or service-fee burn |
+| Paid application retrieval (§5.4) | authorized reader/payer | serving validators, by payer-signed cumulative service-lane vouchers over activated writes, acknowledged bytes and requests | unused allowance refunded; no mint or service-fee burn |
+| Paid-storage metadata deposit / provider collateral | payer / validator | separate holds, never service revenue | release / objective fault disposition under E.54 |
+| Slashing proceeds (all fault paths) | slashed operator / sponsor | FLOP Foundation (FLOPFoundationAccount) | 0% burn (100% transfer, D-0529) |
+| Slash loss waterfall | slashed operator (+ any E.32 sponsor backing; third-party delegation prohibited per D-0530) | operator self-stake first, then any E.32 sponsors at the fault rate | Foundation (FLOPFoundationAccount) |
+
+The base fee converts the extrinsic base weight with `WeightToFee`; the encoded-length fee uses
 [`tx_length_to_fee`](#param-tx_length_to_fee), and the adjusted-weight fee applies the targeted fee
 multiplier (floor 1) to `WeightToFee` of dispatch weight, using
 [`tx_weight_to_fee`](#param-tx_weight_to_fee). The tip is additional to the inclusion fee. The
@@ -4353,7 +4415,7 @@ validator attestation, transcript leaf, agent receipt v1, and per-turn agent ack
 | model_hash | content-v1: the content root below; verity-v1: dm-verity Merkle root of the packed image (4 KB blocks) | measured commitment (§3.3 R3.2a); registry-pinned per (model, precision); opaque H256 on chain |
 | content root (content-v1) | SHA256(‖ over files: u32BE(len(path)) ‖ path ‖ SHA256(file)), over every regular file, relative POSIX UTF-8 paths in byte order | modelpack content_root |
 | packed image | the same files in the same order, each zero-padded to a 4,096 B boundary | verity-v1 dm-verity input; the ModelWeightsRef DA blob |
-| DA file table v1 | UTF-8 JSON {"format":"flop-model-files/v1","image":,"files":[{"path","size","sha256"}, …]}: keys in that order, no whitespace, files in content-root order, ≤ 16 MiB | Leased sibling of the image (R3.2c); hashes to the content root |
+| DA file table v1 | UTF-8 JSON {"format":"flop-model-files/v1","image":`<image DA commitment, 64 lowercase hex>`,"files":[{"path","size","sha256"}, …]}: keys in that order, no whitespace, files in content-root order, ≤ 16 MiB | Leased sibling of the image (R3.2c); hashes to the content root |
 | output_hash | commitment to the inference output | bound into report_data + ValidatorAttestation |
 | decode_policy_hash v1 | SHA256("FLOP_DECODE_POLICY_HASH_V1" ‖ SCALE(DecodePolicy)) | DecodePolicy = version:u16(1), class, tokenizer_hash, SamplingParams, stop_conditions_hash, output_transform, class_policy_hash; class tags TextGeneration=0, ImageDenoise=1, Rollout=2, ControlLoop=3, Other(u16)=4; output-transform tags Identity=0, TransformId(H256)=1 |
 | SamplingParams | temperature_milli:u32, top_p_ppm:u32, top_k:u32, repetition_penalty_ppm:u32, beam_width:u16, seed:u64 | fixed-width SCALE in this order; integer policy avoids float encodings |
@@ -4487,7 +4549,7 @@ domain bytes, and cross-language vectors **MUST** be fixed by E.54 before activa
 
 | Record | Ordered representation | Identity and lifetime |
 | --- | --- | --- |
-| FcuServiceProfile | version:u8; model_hash, measured_root, decode_policy_hash, meter_profile_hash, chunk_policy_hash, timing_policy_hash, remedy_policy_hash:H256; precision:u8; min_chunk_gn, max_chunk_gn, max_context_tokens, max_output_tokens:u128; max_concurrency:u32; acceptance_budget_ms:u64 | SCALE transport; immutable identity is Blake2-256 of the UTF-8 JSON tuple ["flop-fcu-profile-v1",1,,precision,,max_concurrency,,"1000"] |
+| FcuServiceProfile | version:u8; model_hash, measured_root, decode_policy_hash, meter_profile_hash, chunk_policy_hash, timing_policy_hash, remedy_policy_hash:H256; precision:u8; min_chunk_gn, max_chunk_gn, max_context_tokens, max_output_tokens:u128; max_concurrency:u32; acceptance_budget_ms:u64 | SCALE transport; immutable identity is Blake2-256 of the UTF-8 JSON tuple `["flop-fcu-profile-v1",1,<seven lowercase fixed-width 0x hashes>,precision,<four unsigned decimal strings>,max_concurrency,<acceptance decimal string>,"1000"]` |
 | FcuProfileQualification | evidence_hash:H256; witness_keys:[[u8;32];2]; max_delivered_entries:u64; pilot_qualified:bool; economics_qualified:bool | Immutable revision indexed by (profile_hash,evidence_hash); two distinct nonzero witness keys; positive retained-history bound; sold reservations retain their revision |
 | FcuProfileStatus | SCALE enum Admitted=0, Retired=1, EmergencyPaused=2 | Retirement retains sold execution eligibility; emergency pause denies new execution authority without deleting monetary claims |
 | Inclusion UTC stamp | (inclusion_block,utc_ms:u64) | Written by the validated Timestamp inherent for that block; a prior block's stamp cannot supply current purchase time; serving authority authenticates the containing block through verified node BFT finality |

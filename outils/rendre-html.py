@@ -237,9 +237,14 @@ PAGES = (
 )
 
 
+TOUT_RELU = False  # mis à jour par main() : le menu ne dit plus « en cours » quand tout est relu
+
+
 def menu(ici: str) -> str:
     liens = []
     for nom, titre in PAGES:
+        if TOUT_RELU:
+            titre = titre.replace(" (en cours)", "")
         classe = ' class="ici"' if nom == ici else ""
         liens.append(f'<a href="{nom}"{classe}>{html.escape(titre)}</a>')
     liens.append(f'<a href="{mentions.DEPOT}">Dépôt GitHub</a>')
@@ -282,7 +287,7 @@ def accueil(bilan: dict, introductions: int) -> str:
 | | |
 | --- | --- |
 | **[Pages d'introduction](FLOP-fr.html)** | Présentation générale, agents, mineurs, vérification : {introductions} pages traduites, en un seul document. |
-| **[Spécification](SPECIFICATION-fr.html)** — en cours | Le *yellow paper*, version 0.5.0. **{avancement.phrase(bilan)}.** Seuls les morceaux relus sont publiés. |
+| **[Spécification](SPECIFICATION-fr.html)** — {avancement.MENTION_COMPLET if avancement.complet(bilan) else 'en cours'} | Le *yellow paper*, version 0.5.0. **{avancement.phrase(bilan)}.** Seuls les morceaux relus sont publiés. |
 | **[Provenance](PROVENANCE.html)** | Pour chaque morceau acheté : la date, le mineur, le canal de calcul, le coût, et un lien vers l'explorateur du testnet. Les morceaux traduits sans achat y sont listés à part. |
 
 ## Comment la spécification est traduite
@@ -321,6 +326,8 @@ def main() -> int:
     liste = avancement.morceaux()
     bilan = avancement.bilan(liste)
     etat_spec = avancement.phrase(bilan).replace("—", "·")
+    global TOUT_RELU
+    TOUT_RELU = avancement.complet(bilan)
 
     # Les pages d'introduction.
     introductions = len(list((RACINE / "fr").glob("*.md")))
@@ -336,14 +343,15 @@ def main() -> int:
     spec = RACINE / "SPECIFICATION-fr.md"
     if spec.exists():
         ecrire("SPECIFICATION-fr.html", spec.read_text(encoding="utf-8"),
-               "Traduction non officielle · en cours, inachevée", jauge_part(bilan["pourcent"]), etat_spec)
+               "Traduction non officielle · " + (avancement.MENTION_COMPLET if avancement.complet(bilan)
+                                                else "en cours, inachevée"), jauge_part(bilan["pourcent"]), etat_spec)
 
     provenance = RACINE / "PROVENANCE.md"
     if provenance.exists():
         ecrire("PROVENANCE.html", provenance.read_text(encoding="utf-8"),
                "Testnet FLOP · achats d'inférence", jauge_part(bilan["pourcent"]), etat_spec)
 
-    ecrire("index.html", accueil(bilan, introductions), "Traduction non officielle · en cours",
+    ecrire("index.html", accueil(bilan, introductions), "Traduction non officielle · " + (avancement.MENTION_COMPLET if avancement.complet(bilan) else "en cours"),
            jauge_part(bilan["pourcent"]), "Spécification : " + etat_spec)
     return 0
 

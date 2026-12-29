@@ -8,6 +8,11 @@ Un morceau n'est compté comme « relu » que si trois choses sont vraies à la 
 est volontairement sévère : un premier jet rangé mais pas encore relu ne compte pas, et un
 premier jet repris sans la moindre retouche ne compterait pas non plus.
 
+Seule exception, nommée ici pour rester visible : les morceaux de `CONFIRMES_SANS_RETOUCHE`.
+Ce sont des tableaux d'identifiants, où seul l'en-tête se traduit ; le premier jet y était
+déjà juste, la relecture face à l'anglais n'a rien eu à changer. Ils comptent comme relus
+tant que le vérificateur n'y trouve aucun écart.
+
     python3 outils/avancement.py
 """
 
@@ -20,6 +25,9 @@ from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
 MOTS_SPEC = None  # calculé à la demande
+
+# Morceaux relus face à l'anglais et laissés identiques au premier jet (relecture du 29 décembre 2026).
+CONFIRMES_SANS_RETOUCHE = {"133", "134"}
 
 
 def _verificateur():
@@ -46,7 +54,7 @@ def morceaux() -> list:
         brut = brut_chemin.read_text(encoding="utf-8") if brut_chemin.exists() else None
         fiche = {"numero": int(source.stem), "nom": source.stem, "mots_en": len(en.split()),
                  "fr": fr, "a_un_premier_jet": brut is not None,
-                 "jet_en_anglais": False, "part_conservee": None, "ecarts": 0}
+                 "jet_en_anglais": False, "part_conservee": None, "ecarts": 0, "sans_retouche": False}
         if brut is not None:
             # Un mineur rend parfois le passage tel quel, en anglais : ce n'est pas une traduction.
             fiche["jet_en_anglais"] = ressemblance(brut, en) > 0.6
@@ -54,7 +62,11 @@ def morceaux() -> list:
             fiche["etat"] = "à traduire"
         else:
             fiche["ecarts"] = len(verif.comparer(source.stem, en, fr))
-            if brut is not None and fr.strip() == brut.strip():
+            identique = brut is not None and fr.strip() == brut.strip()
+            if identique and source.stem in CONFIRMES_SANS_RETOUCHE and not fiche["ecarts"]:
+                fiche["etat"] = "relu"
+                fiche["sans_retouche"] = True
+            elif identique:
                 fiche["etat"] = "premier jet, pas encore relu"
             elif fiche["ecarts"]:
                 fiche["etat"] = "relecture en cours"
@@ -75,6 +87,15 @@ def bilan(liste: list | None = None) -> dict:
     mots_relus = min(sum(m["mots_en"] for m in relus), total_mots)
     return {"morceaux": len(liste), "relus": len(relus), "mots": total_mots, "mots_relus": mots_relus,
             "pourcent": 100 * mots_relus / total_mots if total_mots else 0.0}
+
+
+def complet(b: dict) -> bool:
+    """Tous les morceaux sont-ils relus ? Les documents changent alors de mention."""
+    return b["morceaux"] > 0 and b["relus"] == b["morceaux"]
+
+
+# Mention affichée quand tout est relu : dit ce qui a été fait, et ce qui ne l'a pas été.
+MENTION_COMPLET = "relue une fois, sans seconde lecture"
 
 
 def nombre(n: int) -> str:

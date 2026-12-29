@@ -131,11 +131,33 @@ def comparer(nom: str, en: str, fr: str) -> list:
         )
 
     # Ni le code ni les numéros de version (0.5.0) ne sont des nombres à convertir.
+    def sans_colonne_de_renvois(texte: str) -> str:
+        """Dans un tableau dont une colonne s'intitule « § », cette colonne ne porte que des numéros de section
+        (« 2.1 / 5.2 ») : ce ne sont pas des nombres à convertir, on la vide des deux côtés."""
+        lignes, colonne = texte.split("\n"), None
+        for i, ligne in enumerate(lignes):
+            if not ligne.lstrip().startswith("|"):
+                colonne = None
+                continue
+            cases = ligne.split("|")
+            if colonne is None:
+                colonne = next((k for k, c in enumerate(cases) if c.strip() == "§"), -1)
+            if colonne > 0 and colonne < len(cases) and re.fullmatch(r"[\s\d./,–-]*", cases[colonne]):
+                cases[colonne] = " "
+                lignes[i] = "|".join(cases)
+        return "\n".join(lignes)
+
     def prose(texte: str) -> str:
+        texte = sans_colonne_de_renvois(texte)
+        texte = re.sub(r"(?ms)^```.*?^```", " ", texte)                        # blocs de code : gardent l'écriture anglaise
         texte = re.sub(r"\b\d+\.\d+\.\d+\b", " ", CODE.sub(" ", texte))
         texte = ARXIV.sub(" ", texte)                                         # identifiants arXiv
+        texte = re.sub(r"\b[A-Za-z]+-\d+(?:\.\d+)+", " ", texte)              # noms de modèle : Llama-3.1-8B
         texte = re.sub(r"§\s*\d+(?:\.\d+)*", " ", texte)                       # renvois : §3.3, §12
+        texte = re.sub(r"\bv\d+(?:\.\d+)+", " ", texte)                       # versions : v0.5
+        texte = re.sub(r"(?i)\bsection\s+\d+(?:\.\d+)+", " ", texte)          # renvois en toutes lettres : section 9.5
         texte = re.sub(r"(?m)^#+\s*\d+(?:\.\d+)*\.?", " ", texte)             # titres numérotés : ### 1.1
+        texte = re.sub(r"\[\d+(?:\.\d+)*\.?(?= )", "[", texte)               # entrées du sommaire : [1.2 Titre](#…)
         texte = re.sub(r"\bR\d+\.\d+[a-z]?\b", " ", texte)                    # règles numérotées : R1.2a, R15.4b
         return re.sub(r"\b[A-Z]\.\d+\b", " ", texte)                          # entrées d'annexe : E.33, F.1
 

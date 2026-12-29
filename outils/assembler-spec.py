@@ -87,9 +87,10 @@ def main() -> int:
                    lambda r: r.group(0) if r.group(2) in ancres else r.group(1), texte)
 
     document = "\n".join([
-        "# Spécification du protocole FLOP — traduction française en cours",
+        "# Spécification du protocole FLOP — traduction française"
+        + ("" if avancement.complet(bilan) else " en cours"),
         "",
-        f"> {mentions.BANDEAU} **Traduction inachevée : {avancement.phrase(bilan)}.** Seuls les "
+        f"> {mentions.BANDEAU} **{'Traduction ' + avancement.MENTION_COMPLET if avancement.complet(bilan) else 'Traduction inachevée'} : {avancement.phrase(bilan)}.** Seuls les "
         "morceaux relus figurent ici, dans l'ordre de l'original ; les passages manquants sont "
         "signalés. Pour la plupart des morceaux, le premier jet est acheté à un mineur du testnet "
         "FLOP, puis contrôlé, relu et corrigé ; les plus courts sont traduits directement. Le détail, "
@@ -99,7 +100,9 @@ def main() -> int:
         "",
         "---",
         "",
-        mentions.PIED_SPECIFICATION,
+        mentions.PIED_SPECIFICATION.replace("non officielle et inachevée", "non officielle, "
+                                            + avancement.MENTION_COMPLET)
+        if avancement.complet(bilan) else mentions.PIED_SPECIFICATION,
         "",
     ])
     (RACINE / "SPECIFICATION-fr.md").write_text(document, encoding="utf-8")

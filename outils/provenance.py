@@ -39,6 +39,103 @@ def lire_fiches(dossier: Path) -> list:
     return fiches
 
 
+def lire_chapitres(dossier: Path) -> list:
+    """Fiches `chap-*-q*.json` (un canal pour plusieurs morceaux, depuis le 24/12/2026). On n'y lit que le
+    chapitre, le numéro et le rôle de la question, l'état, la date, l'achat, et dans `blocs` le seul numéro de
+    morceau : ni la consigne, ni le contexte, ni la réponse."""
+    fiches = []
+    for chemin in sorted(dossier.glob("chap-*-q*.json")):
+        d = json.loads(chemin.read_text(encoding="utf-8"))
+        achat = d.get("achat") or {}
+        fiches.append({
+            "tache": chemin.stem, "chapitre": d.get("chapitre"), "question": d.get("question"), "role": d.get("role"),
+            "fini": d.get("fini"), "fait_le": d.get("fait_le"), "echecs_payants": d.get("echecs_payants"),
+            "achat": {c: achat.get(c) for c in ("cout", "sequestre", "canal", "mineur")} if achat else None,
+            # Le canal a-t-il aussi servi à autre chose que la traduction ? (noms des tâches du groupe seulement)
+            "partage": any(not str(n).startswith("chap-") for n in achat.get("groupe") or []),
+            "morceaux": sorted({b["morceau"] for b in d.get("blocs") or [] if isinstance(b.get("morceau"), int)}),
+        })
+    return fiches
+
+
+def section_chapitres(chapitres: list, etats: dict) -> tuple[list, set]:
+    """Les lignes de la section « achetés par chapitre », et les numéros de morceaux concernés."""
+    faites = [f for f in chapitres if f["fini"] == "fait" and f["achat"] and f["achat"].get("canal")]
+    par_morceau: dict = {}
+    for f in faites:
+        if f["role"] == "traduction":
+            for n in f["morceaux"]:
+                par_morceau.setdefault(n, []).append(f)
+    if not par_morceau:
+        return [], set()
+    canaux: dict = {}
+    for f in faites:
+        c = canaux.setdefault(f["achat"]["canal"], {"mineur": f["achat"]["mineur"], "sequestre": f["achat"]["sequestre"],
+                                                   "cout": Decimal(0), "chapitres": set(), "questions": 0, "partage": False})
+        c["cout"] += Decimal(f["achat"]["cout"] or 0)
+        c["chapitres"].add(f["chapitre"])
+        c["questions"] += 1
+        c["partage"] = c["partage"] or f["partage"]
+    total = sum((c["cout"] for c in canaux.values()), Decimal(0))
+    rates = sum(int(f["echecs_payants"] or 0) for f in chapitres)
+    lignes = [
+        "",
+        "## Morceaux achetés par chapitre",
+        "",
+        "Depuis le 24 décembre 2026, l'agent n'achète plus un morceau par canal : il ouvre **un canal de calcul "
+        "pour un chapitre entier** (plusieurs morceaux qui se suivent), donne le texte anglais une fois, puis demande "
+        "la traduction passage par passage, un tableau de contrôle et une correction. Un morceau long est donc "
+        "traduit en plusieurs questions, parfois sur deux canaux quand le premier s'est fermé en route.",
+        "",
+        f"- Canaux ouverts pour ces chapitres : **{len(canaux)}**, auprès de "
+        f"{len({c['mineur'] for c in canaux.values()})} mineurs différents.",
+        f"- Coût noté dans les fiches de ces chapitres : **{flop(total)} FLOP de test**. Le coût d'un canal est noté "
+        "une seule fois, sur la première tâche du canal ; quand cette tâche n'est pas une tâche de traduction, il "
+        "n'apparaît pas ici (« non noté ici » dans le tableau des canaux). Ce total est donc un minimum, et il ne se "
+        "répartit pas morceau par morceau.",
+        f"- Achats payés n'ayant produit aucun texte, d'après ces fiches : **{rates}**.",
+        "",
+        "| morceau | reçu le | mineur | canal de calcul | mots (EN) | premier jet conservé | état |",
+        "| --- | --- | --- | --- | ---: | ---: | --- |",
+    ]
+    for n in sorted(par_morceau):
+        m = etats.get(n, {})
+        siens = par_morceau[n]
+        vus: dict = {}
+        for f in siens:
+            vus.setdefault(f["achat"]["canal"], f["achat"]["mineur"])
+        if m.get("etat", "à traduire") == "à traduire":
+            conserve, etat = "—", "premier jet incomplet (une réponse coupée), pas encore rangé"
+        elif not m.get("a_un_premier_jet"):
+            conserve = "rien — premier jet incomplet (une réponse coupée), non utilisé"
+            etat = f"{m['etat']} (traduit à la main)"
+        else:
+            conserve = "rien — rendu en anglais" if m.get("jet_en_anglais") else (
+                pourcent(m["part_conservee"]) if m.get("part_conservee") is not None else "—")
+            etat = m["etat"] + (", sans retouche" if m.get("sans_retouche") else "")
+        lignes.append(
+            f"| {n:03d} | {date_paris(max(f['fait_le'] for f in siens))} "
+            f"| {' ; '.join(f'[`{court(x)}`]({EXPLORATEUR}/mining/{x})' for x in dict.fromkeys(vus.values()))} "
+            f"| {' ; '.join(f'[`{court(x)}`]({EXPLORATEUR}/channels/{x})' for x in vus)} "
+            f"| {avancement.nombre(m.get('mots_en', 0))} | {conserve} | {etat} |")
+    lignes += [
+        "",
+        "### Canaux de ces chapitres",
+        "",
+        "« Partagé » : le même canal a aussi servi à des tâches qui ne sont pas de la traduction (glossaires, "
+        "résumés) ; son coût couvre alors plus que la traduction.",
+        "",
+        "| canal de calcul | mineur | chapitres | questions de traduction, de contrôle et de correction | séquestre | coût noté (FLOP de test) | partagé |",
+        "| --- | --- | --- | ---: | ---: | ---: | --- |",
+    ]
+    for canal, c in canaux.items():
+        lignes.append(
+            f"| `{canal}` | `{c['mineur']}` | {', '.join(x.removeprefix('chap-') for x in sorted(c['chapitres']))} "
+            f"| {c['questions']} | {flop(Decimal(c['sequestre'] or 0))} "
+            f"| {flop(c['cout']) if c['cout'] else 'non noté ici'} | {'oui' if c['partage'] else 'non'} |")
+    return lignes, set(par_morceau)
+
+
 def flop(montant: Decimal) -> str:
     """0.812135732460000000 → « 0,812136 »."""
     return f"{montant:.6f}".replace(".", ",")
@@ -57,8 +154,9 @@ def pourcent(part: float) -> str:
     return f"{round(100 * part)} %"
 
 
-def rediger(fiches: list) -> str:
+def rediger(fiches: list, chapitres: list = ()) -> str:
     etats = {m["numero"]: m for m in avancement.morceaux()}
+    lignes_chapitres, par_chapitre = section_chapitres(list(chapitres), etats)
     bilan = avancement.bilan(list(etats.values()))
     reussies = [f for f in fiches if f["fini"] == "fait" and f["achat"]]
     abandonnees = [f for f in fiches if str(f["fini"] or "").startswith("abandonnée")]
@@ -66,7 +164,7 @@ def rediger(fiches: list) -> str:
     total = sum((Decimal(f["achat"]["cout"]) for f in reussies), Decimal(0))
     rates = sum(int(f["echecs_payants"] or 0) for f in fiches)
     mineurs = sorted({f["achat"]["mineur"] for f in reussies})
-    achetes = {f["morceau"] for f in reussies}
+    achetes = {f["morceau"] for f in reussies} | par_chapitre
     # Présents dans morceaux/fr/ sans aucun achat réussi : traduits à la main.
     sans_achat = [m for m in etats.values() if m["etat"] != "à traduire" and m["numero"] not in achetes]
 
@@ -94,7 +192,10 @@ def rediger(fiches: list) -> str:
         "",
         "Ce que cela ne dit pas : l'inférence achetée fournit un brouillon, pas la traduction finale. "
         "La colonne « premier jet conservé » mesure la ressemblance, mot à mot, entre le premier jet "
-        "et le texte relu : 100 % voudrait dire qu'aucun mot n'a été retouché.",
+        "et le texte relu : 100 % voudrait dire qu'aucun mot n'a été retouché. C'est le cas de deux "
+        "morceaux, 133 et 134 : ce sont des tableaux d'identifiants, où seul l'en-tête se traduit ; "
+        "le premier jet y était déjà juste, et la relecture face à l'anglais n'a rien eu à changer. "
+        "Ils sont comptés comme relus et marqués « relu, sans retouche ».",
         "",
         "**Les quatre pages d'introduction** (`fr/intro-agent.md`, `fr/intro-miner.md`, "
         "`fr/intro-verification.md`, `fr/teaser.md`) **n'ont pas été traduites par inférence achetée "
@@ -129,6 +230,11 @@ def rediger(fiches: list) -> str:
                 "morceau a été faite à la main.")
         elif m.get("part_conservee") is not None:
             conserve = pourcent(m["part_conservee"])
+        elif m and m.get("etat") != "à traduire" and not m.get("a_un_premier_jet"):
+            conserve = "rien — parties manquantes, non utilisé"
+            notes.append(
+                f"- **Morceau {f['morceau']:03d}** : toutes les parties achetées ne sont pas arrivées ; le premier jet, "
+                "incomplet, n'a pas été utilisé et le morceau a été traduit à la main.")
         else:
             conserve = "—"
         if f.get("partie"):
@@ -145,22 +251,25 @@ def rediger(fiches: list) -> str:
             f"| [`{court(achat['mineur'])}`]({EXPLORATEUR}/mining/{achat['mineur']}) "
             f"| [`{court(achat['canal'])}`]({EXPLORATEUR}/channels/{achat['canal']}) "
             f"| {flop(Decimal(achat['sequestre']))} | {flop(Decimal(achat['cout']))} "
-            f"| {avancement.nombre(m.get('mots_en', 0))} | {conserve} | {m.get('etat', '?')} |")
+            f"| {avancement.nombre(m.get('mots_en', 0))} | {conserve} | {m.get('etat', '?') + (', sans retouche' if m.get('sans_retouche') else '')} |")
     lignes += ["", "### Remarques", ""] + (notes or ["Aucune."])
+    lignes += lignes_chapitres
 
     lignes += [
         "",
         "## Morceaux traduits à la main, sans achat",
         "",
-        "Ces morceaux n'ont fait l'objet d'aucun achat d'inférence : ils sont trop courts pour "
-        "justifier un achat, et ont été traduits directement. Ils n'ont donc ni mineur, ni canal, ni coût.",
+        "Ces morceaux n'ont fait l'objet d'aucun achat d'inférence réussi et ont été traduits directement : "
+        "les uns sont trop courts pour justifier un achat ; les autres sont les derniers morceaux isolés, "
+        "restés sans premier jet à la fin des achats, pour lesquels ouvrir un canal chacun aurait coûté "
+        "plus que le travail rendu (décision du 29 décembre 2026). Ils n'ont donc ni mineur, ni canal, ni coût.",
         "",
         "| morceau | mots (EN) | provenance | état |",
         "| --- | ---: | --- | --- |",
     ]
     for m in sans_achat:
         lignes.append(f"| {m['nom']} | {avancement.nombre(m['mots_en'])} "
-                      f"| traduit à la main, sans achat (morceau trop court pour justifier un achat) | {m['etat']} |")
+                      f"| traduit à la main, sans achat ({'morceau trop court pour justifier un achat' if m['mots_en'] < 150 else 'morceau isolé, non acheté'}) | {m['etat']} |")
     if not sans_achat:
         lignes.append("| — | — | aucun | — |")
 
@@ -222,9 +331,11 @@ def principal(arguments: list) -> int:
     if not fiches:
         print(f"Aucune fiche yp-*.json dans {dossier} : PROVENANCE.md n'est pas touché.")
         return 1
-    (RACINE / "PROVENANCE.md").write_text(rediger(fiches), encoding="utf-8")
+    chapitres = lire_chapitres(dossier)
+    (RACINE / "PROVENANCE.md").write_text(rediger(fiches, chapitres), encoding="utf-8")
     reussies = [f for f in fiches if f["fini"] == "fait" and f["achat"]]
-    print(f"PROVENANCE.md — {len(fiches)} fiches lues, {len(reussies)} achats ayant produit un premier jet")
+    print(f"PROVENANCE.md — {len(fiches)} fiches lues, {len(reussies)} achats ayant produit un premier jet ; "
+          f"{len(chapitres)} fiches de chapitre lues")
     return 0
 
 

@@ -16,7 +16,7 @@ Traduction française des documents de FLOP Network, tenue à jour et vérifiabl
 > ainsi.
 
 <!-- avancement:debut -->
-**Spécification : 52 morceaux relus sur 192 — 14 848 mots de l'original sur 55 612, soit 26,7 %.**
+**Spécification : 192 morceaux relus sur 192 — 57 011 mots de l'original sur 57 011, soit 100,0 %.**
 <!-- avancement:fin -->
 
 ## Lire
@@ -25,7 +25,7 @@ Traduction française des documents de FLOP Network, tenue à jour et vérifiabl
 | --- | --- | --- |
 | Accueil | [bgeorgeseth.github.io/flop-yellowpaper-fr](https://bgeorgeseth.github.io/flop-yellowpaper-fr/) | ce fichier |
 | Les quatre pages d'introduction | [FLOP-fr.html](https://bgeorgeseth.github.io/flop-yellowpaper-fr/FLOP-fr.html) | [FLOP-fr.md](FLOP-fr.md) |
-| La spécification — **en cours** | [SPECIFICATION-fr.html](https://bgeorgeseth.github.io/flop-yellowpaper-fr/SPECIFICATION-fr.html) | [SPECIFICATION-fr.md](SPECIFICATION-fr.md) |
+| La spécification — **relue une fois, sans seconde lecture** | [SPECIFICATION-fr.html](https://bgeorgeseth.github.io/flop-yellowpaper-fr/SPECIFICATION-fr.html) | [SPECIFICATION-fr.md](SPECIFICATION-fr.md) |
 | La provenance des premiers jets | [PROVENANCE.html](https://bgeorgeseth.github.io/flop-yellowpaper-fr/PROVENANCE.html) | [PROVENANCE.md](PROVENANCE.md) |
 
 Les pages `.html` se lisent aussi hors ligne, une fois le dépôt téléchargé.
@@ -41,7 +41,7 @@ Sources figées le 9 décembre 2026. Les quatre pages d'introduction suivent leu
 | `intro/verification` | 1 160 | ✅ traduite |
 | `intro/miner` | 1 003 | ✅ traduite |
 | `teaser` | 3 397 | ✅ traduite |
-| spécification complète (*yellow paper*) | 55 486 | en cours — découpée en 192 morceaux, voir le compteur ci-dessus |
+| spécification complète (*yellow paper*) | 55 486 | ✅ traduite, relue une fois, sans seconde lecture — découpée en 192 morceaux, voir le compteur ci-dessus |
 
 ## Comment la spécification est traduite
 
@@ -86,6 +86,14 @@ récupération, la date que la page revendique elle-même, et l'empreinte SHA-25
 L'empreinte porte sur le texte extrait, pas sur le HTML reçu : deux récupérations à
 quelques minutes d'écart donnent deux HTML différents, le CDN réordonnant les déclarations
 de polices. Le texte, lui, est stable au bit près.
+
+**Une exception, la spécification.** La récupération de la page avait avalé tout ce qui se
+trouvait entre un `<` et le `>` suivant (une trentaine de passages, environ 1 500 mots).
+Ces passages ont été repris les 10 et 29 décembre 2026 du texte officiel
+(`yellowpaper.md` du dépôt `flop-labs/yellowpaper`, v0.5.0), dans 14 morceaux de
+`morceaux/en/` et dans `en/yellowpaper.md`. L'empreinte de la spécification dans
+`SOURCE.json` est donc celle de la page telle qu'elle a été récupérée, pas celle du fichier
+réparé. Un défaut reste connu : la dernière ligne du tableau du morceau 190 est tronquée.
 
 **Les termes ne dérivent pas.** [`GLOSSAIRE.md`](GLOSSAIRE.md) fixe une traduction unique
 par terme, à décider avant de l'employer. Les identifiants du protocole (`HARD`, `PoI`,
